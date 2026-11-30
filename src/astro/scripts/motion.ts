@@ -65,6 +65,49 @@ interface VisualSample {
   rect: DOMRect
   opacity: number
 }
+function ancestorOpacity(element: HTMLElement): number {
+  let opacity = 1
+  let current = element.parentElement
+  while (current) {
+    opacity *= Number(getComputedStyle(current).opacity)
+    if (opacity <= 0.001) return 0
+    current = current.parentElement
+  }
+  return opacity
+}
+function effectiveOpacity(element: HTMLElement): number {
+  return Number(getComputedStyle(element).opacity) * ancestorOpacity(element)
+}
+function localStartOpacity(element: HTMLElement, targetEffectiveOpacity: number): number {
+  const parentOpacity = ancestorOpacity(element)
+  if (parentOpacity <= 0.001) return 1
+  return Math.min(1, targetEffectiveOpacity / parentOpacity)
+}
+function cloneWithAnimatedState(element: HTMLElement): HTMLElement {
+  const clone = element.cloneNode(true) as HTMLElement
+  if (!running.size) return clone
+  for (const animated of running.keys()) {
+    if (animated === element || !element.contains(animated)) continue
+    const path: number[] = []
+    let cursor: HTMLElement | null = animated
+    while (cursor && cursor !== element) {
+      const parent: HTMLElement | null = cursor.parentElement
+      if (!parent) { path.length = 0; break }
+      path.push([...parent.children].indexOf(cursor))
+      cursor = parent
+    }
+    let target: Element | null = clone
+    for (let i = path.length - 1; i >= 0 && target; i--) {
+      target = target.children[path[i]!] ?? null
+    }
+    if (target instanceof HTMLElement) {
+      const style = getComputedStyle(animated)
+      target.style.opacity = style.opacity
+      if (style.transform && style.transform !== 'none') target.style.transform = style.transform
+    }
+  }
+  return clone
+}
 function sampleActiveGhosts(): Map<HTMLElement, VisualSample> {
   const samples = new Map<HTMLElement, VisualSample>()
   if (!activeGhosts.size) return samples
@@ -73,7 +116,7 @@ function sampleActiveGhosts(): Map<HTMLElement, VisualSample> {
     if (!layer.isConnected || !clone.isConnected) continue
     let layerOp = layerOpacities.get(layer)
     if (layerOp === undefined) {
-      layerOp = Number(getComputedStyle(layer).opacity)
+      layerOp = effectiveOpacity(layer)
       layerOpacities.set(layer, layerOp)
     }
     const opacity = layerOp * Number(getComputedStyle(clone).opacity)
@@ -109,13 +152,15 @@ interface GhostSnapshot {
   element: HTMLElement
   clone: HTMLElement
   rect: DOMRect
-  opacity: string
+  opacity: number
   wrapperClass?: string
 }
 function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
   if (!snapshots.length) return
   const clip = visibleBounds(host)
   if (clip.width <= 0 || clip.height <= 0) return
+  const hostOpacity = effectiveOpacity(host)
+  if (hostOpacity <= 0.001) return
   const layer = document.createElement('div')
   layer.dataset.motionGhostLayer = ''
   layer.inert = true
@@ -146,7 +191,8 @@ function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
       margin: '0',
       boxSizing: 'border-box',
       pointerEvents: 'none',
-      opacity: snap.opacity,
+      transform: 'none',
+      opacity: String(Math.min(1, snap.opacity / hostOpacity)),
     })
     if (snap.wrapperClass) {
       let wrapper = wrappers.get(snap.wrapperClass)
@@ -217,13 +263,13 @@ export function transitionView(options: {
   for (const { element, wrapperClass } of options.departing()) {
     if (rawSnapshots.length >= motion.maxGhosts) break
     if (element.hidden || !visible(element)) continue
-    const opacity = Number(getComputedStyle(element).opacity)
+    const opacity = effectiveOpacity(element)
     if (opacity <= 0.001) continue
     rawSnapshots.push({
       element,
-      clone: element.cloneNode(true) as HTMLElement,
+      clone: cloneWithAnimatedState(element),
       rect: element.getBoundingClientRect(),
-      opacity: String(opacity),
+      opacity,
       wrapperClass,
     })
   }
@@ -240,11 +286,12 @@ export function transitionView(options: {
         const next = element.getBoundingClientRect()
         const dx = prior.rect.left - next.left
         const dy = prior.rect.top - next.top
-        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || prior.opacity < 0.99) {
+        const startOpacity = localStartOpacity(element, prior.opacity)
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || startOpacity < 0.99) {
           play(
             element,
             [
-              { opacity: prior.opacity, transform: `translate(${dx}px, ${dy}px)` },
+              { opacity: startOpacity, transform: `translate(${dx}px, ${dy}px)` },
               { opacity: 1, transform: 'translate(0, 0)' },
             ],
             { duration: motion.viewEnter, easing: motion.smooth },
@@ -282,16 +329,16 @@ export function transitionFilter(options: {
     if (!item.hidden && visible(item)) {
       before.set(item, {
         rect: item.getBoundingClientRect(),
-        opacity: Number(getComputedStyle(item).opacity),
-        clone: item.cloneNode(true) as HTMLElement,
+        opacity: effectiveOpacity(item),
+        clone: cloneWithAnimatedState(item),
       })
     }
   }
   const beforeEmpty = options.empty && !options.empty.hidden && visible(options.empty)
     ? {
         rect: options.empty.getBoundingClientRect(),
-        opacity: Number(getComputedStyle(options.empty).opacity),
-        clone: options.empty.cloneNode(true) as HTMLElement,
+        opacity: effectiveOpacity(options.empty),
+        clone: cloneWithAnimatedState(options.empty),
       }
     : null
   settleExits()
@@ -306,7 +353,7 @@ export function transitionFilter(options: {
         element: item,
         clone: snap.clone,
         rect: snap.rect,
-        opacity: String(snap.opacity),
+        opacity: snap.opacity,
         wrapperClass: beforeContainerClass,
       })
     }
@@ -316,7 +363,7 @@ export function transitionFilter(options: {
       element: options.empty,
       clone: beforeEmpty.clone,
       rect: beforeEmpty.rect,
-      opacity: String(beforeEmpty.opacity),
+      opacity: beforeEmpty.opacity,
     })
   }
   spawnGhosts(options.host, departing)
@@ -329,11 +376,12 @@ export function transitionFilter(options: {
       const next = item.getBoundingClientRect()
       const dx = prior.rect.left - next.left
       const dy = prior.rect.top - next.top
-      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || prior.opacity < 0.99) {
+      const startOpacity = localStartOpacity(item, prior.opacity)
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || startOpacity < 0.99) {
         play(
           item,
           [
-            { transform: `translate(${dx}px, ${dy}px)`, opacity: prior.opacity },
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: startOpacity },
             { transform: 'translate(0, 0)', opacity: 1 },
           ],
           { duration: motion.filterEnter, easing: motion.smooth },
@@ -357,11 +405,12 @@ export function transitionFilter(options: {
       const next = options.empty.getBoundingClientRect()
       const dx = priorEmpty.rect.left - next.left
       const dy = priorEmpty.rect.top - next.top
-      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || priorEmpty.opacity < 0.99) {
+      const startOpacity = localStartOpacity(options.empty, priorEmpty.opacity)
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || startOpacity < 0.99) {
         play(
           options.empty,
           [
-            { transform: `translate(${dx}px, ${dy}px)`, opacity: priorEmpty.opacity },
+            { transform: `translate(${dx}px, ${dy}px)`, opacity: startOpacity },
             { transform: 'translate(0, 0)', opacity: 1 },
           ],
           { duration: motion.filterEnter, easing: motion.smooth },

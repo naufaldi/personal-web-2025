@@ -742,4 +742,197 @@ describe('collection view and filter motion (#79, #80)', () => {
 
     expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0, strandedOpacity: 0 })
   })
+
+  test('P3: cross-control view/filter transitions preserve effective opacity and rect across fading parents', () => {
+    browser('set', 'viewport', '1440', '900')
+    browser('open', `${origin}/projects?view=index`)
+    const result = evaluate<{
+      boardFadeFilter: {
+        boardOpacityBefore: number
+        boardTransformBefore: string
+        softBeforeOpacity: number
+        softGhostAfterOpacity: number
+        softBeforeTop: number
+        softGhostAfterTop: number
+        softBeforeLeft: number
+        softGhostAfterLeft: number
+        expBeforeOpacity: number
+        expAfterOpacity: number
+        expBeforeTop: number
+        expAfterTop: number
+        expBeforeLeft: number
+        expAfterLeft: number
+      }
+      returningWhileParentFading: {
+        boardOpacityBefore: number
+        softGhostBeforeOpacity: number
+        softReturnedAfterOpacity: number
+        softGhostBeforeTop: number
+        softReturnedAfterTop: number
+        expBeforeOpacity: number
+        expGhostAfterOpacity: number
+        expBeforeTop: number
+        expGhostAfterTop: number
+      }
+      filterToIndexGhostDescendant: {
+        expBeforeOpacity: number
+        expGhostCloneAfterOpacity: number
+        expBeforeTop: number
+        expGhostCloneAfterTop: number
+      }
+      settled: { ghostCount: number; inertCount: number; animations: number; strandedOpacity: number }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const effOpacity = (el) => {
+        let op = 1;
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          op *= Number(getComputedStyle(cur).opacity);
+          cur = cur.parentElement;
+        }
+        return op;
+      };
+      const ghostClones = () => {
+        const layer = document.querySelector('[data-motion-ghost-layer]');
+        if (!layer) return [];
+        const list = [];
+        for (const ch of layer.children) {
+          if (ch.tagName === 'DIV' && ch.style.inset === '0px' && ch.children.length) list.push(...ch.children);
+          else list.push(ch);
+        }
+        return list;
+      };
+
+      const toggle = document.querySelector('[data-view-toggle]');
+      const board = document.querySelector('[data-board]');
+      const softwareBtn = document.querySelector('[data-editorial-filter="Software"]');
+      const experimentsBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      const softCard = board.querySelector('[data-feature-category="Software"]');
+      const expCard = board.querySelector('[data-feature-category="Experiments"]');
+
+      // 1. Unfiltered Projects index -> Back to collection -> (~35ms into board fade) -> Experiments
+      click(toggle);
+      await pause(50);
+      const boardAnim = board.getAnimations()[0];
+      if (boardAnim && (boardAnim.currentTime === null || boardAnim.currentTime < 25 || boardAnim.currentTime > 120)) {
+        boardAnim.currentTime = 51;
+      }
+      const softBeforeRect = softCard.getBoundingClientRect();
+      const expBeforeRect = expCard.getBoundingClientRect();
+      const softBeforeOpacity = effOpacity(softCard);
+      const expBeforeOpacity = effOpacity(expCard);
+      const boardOpacityBefore = Number(getComputedStyle(board).opacity);
+      const boardTransformBefore = getComputedStyle(board).transform;
+
+      click(experimentsBtn);
+      const softGhost = ghostClones()[0];
+      const softGhostRect = softGhost.getBoundingClientRect();
+      const expAfterRect = expCard.getBoundingClientRect();
+      const boardFadeFilter = {
+        boardOpacityBefore,
+        boardTransformBefore,
+        softBeforeOpacity,
+        softGhostAfterOpacity: effOpacity(softGhost),
+        softBeforeTop: softBeforeRect.top,
+        softGhostAfterTop: softGhostRect.top,
+        softBeforeLeft: softBeforeRect.left,
+        softGhostAfterLeft: softGhostRect.left,
+        expBeforeOpacity,
+        expAfterOpacity: effOpacity(expCard),
+        expBeforeTop: expBeforeRect.top,
+        expAfterTop: expAfterRect.top,
+        expBeforeLeft: expBeforeRect.left,
+        expAfterLeft: expAfterRect.left,
+      };
+
+      // 2. While board is still fading in and Software ghost is fading out -> click Software
+      await pause(25);
+      const bAnim2 = board.getAnimations()[0];
+      if (bAnim2 && (bAnim2.currentTime === null || bAnim2.currentTime < 65 || bAnim2.currentTime > 150)) {
+        bAnim2.currentTime = 80;
+      }
+      const softGhostBefore = ghostClones()[0];
+      const softGhostBeforeRect = softGhostBefore.getBoundingClientRect();
+      const softGhostBeforeOpacity = effOpacity(softGhostBefore);
+      const expBefore2Rect = expCard.getBoundingClientRect();
+      const expBefore2Opacity = effOpacity(expCard);
+      const boardOpacityBefore2 = Number(getComputedStyle(board).opacity);
+
+      click(softwareBtn);
+      const expGhost = ghostClones()[0];
+      const expGhostRect = expGhost.getBoundingClientRect();
+      const softReturnedRect = softCard.getBoundingClientRect();
+      const returningWhileParentFading = {
+        boardOpacityBefore: boardOpacityBefore2,
+        softGhostBeforeOpacity,
+        softReturnedAfterOpacity: effOpacity(softCard),
+        softGhostBeforeTop: softGhostBeforeRect.top,
+        softReturnedAfterTop: softReturnedRect.top,
+        expBeforeOpacity: expBefore2Opacity,
+        expGhostAfterOpacity: effOpacity(expGhost),
+        expBeforeTop: expBefore2Rect.top,
+        expGhostAfterTop: expGhostRect.top,
+      };
+      await pause(360);
+
+      // 3. Equivalent transition: Software -> Experiments (~35ms into card fade) -> Open index
+      click(experimentsBtn);
+      await pause(45);
+      const expAnim = expCard.getAnimations()[0];
+      if (expAnim && (expAnim.currentTime === null || expAnim.currentTime < 25 || expAnim.currentTime > 110)) {
+        expAnim.currentTime = 51;
+      }
+      const expBefore3Opacity = effOpacity(expCard);
+      const expBefore3Top = expCard.getBoundingClientRect().top;
+
+      click(toggle);
+      const boardGhost = ghostClones()[0];
+      const expGhostClone = [...boardGhost.querySelectorAll('article')].find(el => !el.hasAttribute('hidden'));
+      const filterToIndexGhostDescendant = {
+        expBeforeOpacity: expBefore3Opacity,
+        expGhostCloneAfterOpacity: expGhostClone ? effOpacity(expGhostClone) : -1,
+        expBeforeTop: expBefore3Top,
+        expGhostCloneAfterTop: expGhostClone ? expGhostClone.getBoundingClientRect().top : -1,
+      };
+      await pause(360);
+
+      const dir = document.querySelector('[data-directory]');
+      const visibleAfter = [...dir.querySelectorAll('[data-record]:not([hidden])')];
+      return {
+        boardFadeFilter,
+        returningWhileParentFading,
+        filterToIndexGhostDescendant,
+        settled: {
+          ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+          inertCount: document.querySelectorAll('[inert]').length,
+          animations: document.getAnimations().length,
+          strandedOpacity: visibleAfter.filter(el => effOpacity(el) < 0.99).length,
+        },
+      };
+    })()`)
+
+    expect(result.boardFadeFilter.boardOpacityBefore).toBeGreaterThan(0.05)
+    expect(result.boardFadeFilter.boardOpacityBefore).toBeLessThan(0.9)
+    expect(result.boardFadeFilter.boardTransformBefore).not.toBe('none')
+    expect(Math.abs(result.boardFadeFilter.softGhostAfterOpacity - result.boardFadeFilter.softBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.boardFadeFilter.softGhostAfterTop - result.boardFadeFilter.softBeforeTop)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.boardFadeFilter.softGhostAfterLeft - result.boardFadeFilter.softBeforeLeft)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.boardFadeFilter.expAfterOpacity - result.boardFadeFilter.expBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.boardFadeFilter.expAfterTop - result.boardFadeFilter.expBeforeTop)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.boardFadeFilter.expAfterLeft - result.boardFadeFilter.expBeforeLeft)).toBeLessThanOrEqual(1)
+
+    expect(result.returningWhileParentFading.boardOpacityBefore).toBeGreaterThan(0.05)
+    expect(result.returningWhileParentFading.boardOpacityBefore).toBeLessThan(0.95)
+    expect(Math.abs(result.returningWhileParentFading.softReturnedAfterOpacity - result.returningWhileParentFading.softGhostBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.returningWhileParentFading.softReturnedAfterTop - result.returningWhileParentFading.softGhostBeforeTop)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.returningWhileParentFading.expGhostAfterOpacity - result.returningWhileParentFading.expBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.returningWhileParentFading.expGhostAfterTop - result.returningWhileParentFading.expBeforeTop)).toBeLessThanOrEqual(1)
+
+    expect(result.filterToIndexGhostDescendant.expBeforeOpacity).toBeGreaterThan(0.05)
+    expect(result.filterToIndexGhostDescendant.expBeforeOpacity).toBeLessThan(0.9)
+    expect(Math.abs(result.filterToIndexGhostDescendant.expGhostCloneAfterOpacity - result.filterToIndexGhostDescendant.expBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.filterToIndexGhostDescendant.expGhostCloneAfterTop - result.filterToIndexGhostDescendant.expBeforeTop)).toBeLessThanOrEqual(1)
+
+    expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0, strandedOpacity: 0 })
+  })
 })
