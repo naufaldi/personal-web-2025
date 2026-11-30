@@ -6,7 +6,6 @@ import cursorAudience from '@/assets/collected/events/cursor-aug-audience.webp'
 import codexWorking from '@/assets/collected/events/codex-build-working.webp'
 import codexGroup from '@/assets/collected/events/codex-build-group.webp'
 import community from '@/assets/collected/community.jpg'
-import idswTeam from '@/assets/collected/events/idsw-2026-team.webp'
 import devdayPanel from '@/assets/collected/events/devday-2026-panel.webp'
 
 export const COMMUNITY_FILTERS = [
@@ -171,7 +170,6 @@ export const olderHostedCount = hostedTimeline.length - hostedBoard.length
 
 /** Documentary photos from the event organisers' Drive albums, shown on the Hosted events board. */
 export const hostedBoardPhotos: Record<string, { image: ImageMetadata; alt: string }> = {
-  'idsw-2026': { image: idswTeam, alt: 'IDSW 2026 speakers and event crew in lanyards posing together backstage' },
   'luma-devday-exchange-jakarta': { image: devdayPanel, alt: 'Panel seated on stage in front of the DevDay screen at DevDay Exchange Community: Jakarta' },
 }
 

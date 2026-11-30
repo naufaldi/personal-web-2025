@@ -307,7 +307,7 @@ describe('community collection mapping and integrity', () => {
     for (const entry of hostedTimeline) {
       expect(entry.isHostedEvent || entry.isOrganizedEvent).toBe(true)
     }
-    expect(Object.keys(hostedBoardPhotos)).toEqual(['idsw-2026', 'luma-devday-exchange-jakarta'])
+    expect(Object.keys(hostedBoardPhotos)).toEqual(['luma-devday-exchange-jakarta'])
     for (const photo of Object.values(hostedBoardPhotos)) expect(photo.alt.length).toBeGreaterThan(20)
     expect(() =>
       buildHostedTimeline(buildCommunityEntries([

@@ -81,7 +81,7 @@ describe('Astro static migration contract', () => {
     const hostedBoardIds = [...community.matchAll(/data-hosted-board="([^"]+)"/g)].map((match) => match[1])
     expect(hostedBoardIds).toEqual(['idsw-2026', 'luma-devday-exchange-jakarta', 'luma-astraflow', 'luma-grok', 'luma-astra', 'luma-enterprise'])
     expect(community).not.toContain('data-hosted-board="openai-sea-lab-2026"')
-    expect(community).toContain('idsw-2026-team')
+    expect(community).not.toContain('idsw-2026-team')
     expect(community).toContain('devday-2026-panel')
     expect(community).toContain('11 older hosted events')
     expect(community).toContain('id="engagement-idsw-2026" data-record data-category="Hosted events|Community"')

@@ -24,12 +24,7 @@ The Hosted events filter derives its board from the data, not a handpicked list.
 
 IDSW 2026 (21–22 November 2026) is marked `organized`. It appears under Hosted events labelled "Organizing team · Community", with the role "Organizing team (marketing, social media, documentation & event operations)". It does not claim sole hosting or MC duties. DevDay Exchange Community: Jakarta (15 November 2026) keeps its listed co-hosts.
 
-| Original | Drive folder | Placement |
-| --- | --- | --- |
-| DSCF8043.JPG ([file](https://drive.google.com/file/d/1VwUHwFyL-5h2ldRsJW3-tvNdazGOW5Ba/view)) | IDSW 2026 Day 2 (`1t_h5cEZ2cfx4Sd9RxWDd_rT-3xuoheYI`) | IDSW board card: speakers and event crew backstage (`idsw-2026-team.webp`) |
-| DMD06925.JPG ([file](https://drive.google.com/file/d/13Aybom-RILWL9M2CeIFYlzlN-TCfOrjx/view)) | Codex Dev Day 2nd Cam (`1Q7dZwqU5WQboH8qqv5J__jo4SDhpv0xc`), shared by the event organizers | DevDay board card: panel on stage in front of the DevDay screen (`devday-2026-panel.webp`) |
-
-Both photos were visually checked against their event. Each was resized to 1800px wide, stripped of metadata, and converted to WebP at quality 80. No Drive sharing permissions were changed. Two images were rejected: DSCF6961 shows a single Day 1 speaker, and DSCF8045 is a portrait duplicate of the group shot. No registration data or attendee lists were used.
+The DevDay panel photograph comes from the November event album and is served as a local WebP with embedded metadata removed.
 
 ## Selected photographs
 
