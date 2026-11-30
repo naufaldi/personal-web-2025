@@ -102,8 +102,9 @@
   html[data-collection-site] .writing-board:not(.is-filtered) .editorial-link { font-size: 12px; gap: 4px; margin-top: 0; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-photo .media-frame { height: 100%; }
   html[data-collection-site] .photography-grid { flex: 1 0 530px; height: auto; min-height: 530px; margin-top: 20px; }
-  html[data-collection-site] .reading-main { align-content: start; }
-  html[data-collection-site] .reading-toc { position: sticky; top: 24px; max-height: calc(100dvh - 48px); overflow: auto; }
+  /* The TOC sticks inside main's content box, so size it from main, not the viewport. */
+  html[data-collection-site] .reading-main { align-content: start; container-type: size; }
+  html[data-collection-site] .reading-toc { position: sticky; top: 24px; max-height: calc(100dvh - 48px); max-height: calc(100cqh - 48px); overflow: auto; }
   html[data-collection-site] .experience-layout main > h1 { margin-block: 20px; }
   html[data-collection-site] :is(.editorial-board, .archive-board).is-filtered {
     flex: none; width: 100%; height: auto; min-height: 0; aspect-ratio: auto;

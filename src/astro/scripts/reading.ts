@@ -31,10 +31,19 @@ if (projectsReturn) {
   document.querySelectorAll<HTMLAnchorElement>('.reading-intro a[href="/projects"], .reading-end a[href="/projects"]')
     .forEach(link => { link.href = projectsReturn })
 }
+// Keep the active entry visible inside a scrollable desktop TOC without moving the page.
+function revealInContents(link: HTMLAnchorElement) {
+  if (!toc || compactReading.matches || toc.scrollHeight <= toc.clientHeight || toc.matches(':focus-within')) return
+  const box = toc.getBoundingClientRect()
+  const entry = link.getBoundingClientRect()
+  if (entry.top < box.top) toc.scrollTop -= box.top - entry.top + 24
+  else if (entry.bottom > box.bottom) toc.scrollTop += entry.bottom - box.bottom + 24
+}
 function updateCurrentHeading() {
   const threshold = compactReading.matches ? 120 : (readingMain?.getBoundingClientRect().top ?? 0) + 80
   const passed = sections.filter(({ heading }) => heading.getBoundingClientRect().top <= threshold)
   const current = passed[passed.length - 1] ?? sections[0]
+  if (current && !current.link.hasAttribute('aria-current')) revealInContents(current.link)
   sections.forEach(({ link }) => {
     if (link === current?.link) link.setAttribute('aria-current', 'location')
     else link.removeAttribute('aria-current')
