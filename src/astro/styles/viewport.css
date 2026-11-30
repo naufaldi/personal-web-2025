@@ -86,21 +86,34 @@
   html[data-collection-site] .company-board:not(.is-filtered) .company-paper { flex: 1; min-height: 0; padding: 14px; gap: 8px; }
   html[data-collection-site] .company-board:not(.is-filtered) .company-paper h2 { font-size: 20px; line-height: 1.2; }
   html[data-collection-site] .company-board:not(.is-filtered) figcaption .editorial-link { min-height: 32px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .archive-margin { display: none; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 12px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-1 { grid-area: 8 / 2 / 31 / 6; display: block !important; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-1 .writing-copy { height: 100%; min-height: 0; padding: 16px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-1 .writing-copy h2 { font-size: clamp(24px, 2.5vw, 36px); margin-block: 12px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-1 .writing-excerpt { font-size: 14px; line-height: 1.5; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-2 { grid-area: 1 / 7 / 16 / 10; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-3 { grid-area: 1 / 10 / 16 / 13; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-4 { grid-area: 17 / 7 / 31 / 10; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact-5 { grid-area: 17 / 10 / 31 / 13; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-life { grid-area: 17 / 1 / 31 / 2; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy h2 { font-size: 18px; margin-block: 8px; }
+  /* Writing: asymmetric 5/4/3 board. Rows follow content, so long titles never clip and WRITING keeps its own row. */
+  html[data-collection-site] .writing-board:not(.is-filtered) { grid-template-rows: auto 1fr auto; gap: 20px 24px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .archive-title { grid-area: 1 / 1 / 2 / 10; align-self: end; }
+  html[data-collection-site] .writing-board:not(.is-filtered) :is(.archive-margin, .writing-life) { display: none; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact { gap: 12px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--lead { grid-area: 2 / 1 / 3 / 6; align-self: start; display: block; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--feature { grid-area: 2 / 6 / 4 / 10; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--aside { grid-area: 1 / 10 / 3 / 13; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--mentorship { grid-area: 3 / 1 / 4 / 6; align-self: end; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--note { grid-area: 3 / 10 / 4 / 13; align-self: end; display: block; }
+  html[data-collection-site] .writing-board:not(.is-filtered) > :is(.writing-artifact--lead, .writing-artifact--mentorship, .writing-artifact--note) { min-height: auto; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(120px, 40vh - 160px, 260px); }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy { flex: none; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy h2 { font-size: clamp(18px, 1.6vw, 22px); margin-block: 8px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(32px, min(3.4vw, 6vh), 52px); margin-block: 12px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-excerpt { font-size: 14px; margin-bottom: 8px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { font-size: 16px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy .text-caption { font-size: 11px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .editorial-link { font-size: 12px; gap: 4px; margin-top: 0; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-photo .media-frame { height: 100%; }
+  @media (max-width: 79.999rem) {
+    html[data-collection-site] .writing-board:not(.is-filtered) { gap: 16px 20px; }
+    html[data-collection-site] .writing-board:not(.is-filtered) > .archive-title { font-size: clamp(64px, min(9vw, 15vh), 120px); }
+    html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--feature .writing-excerpt { display: none; }
+  }
+  /* Narrow and short (the toolbar wraps to two rows): the lead keeps its title and drops the excerpt. */
+  @media (max-width: 79.999rem) and (max-height: 47.999rem) {
+    html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: none; }
+  }
   html[data-collection-site] .photography-grid { flex: 1 0 530px; height: auto; min-height: 530px; margin-top: 20px; }
   /* The TOC sticks inside main's content box, so size it from main, not the viewport. */
   html[data-collection-site] .reading-main { align-content: start; container-type: size; }
@@ -135,10 +148,12 @@
   html[data-collection-site] :is(.editorial-board, .archive-board).is-filtered :is(.archive-caption, .company-caption, figcaption) {
     position: static; flex: none; width: auto; padding: 8px 0 0; margin: 0; font-size: 12px; line-height: 1.4;
   }
-  html[data-collection-site] .writing-board.is-filtered .writing-photo { margin-bottom: 12px; }
-  html[data-collection-site] .writing-board.is-filtered .writing-copy h2,
-  html[data-collection-site] .writing-board.is-filtered .writing-artifact-1 h2 { font-size: clamp(20px, 2vw, 28px); margin-block: 8px; }
-  html[data-collection-site] .writing-board.is-filtered .writing-artifact-1 .writing-copy { min-height: 0; padding: 16px; }
+  html[data-collection-site] .writing-board.is-filtered .writing-artifact { gap: 12px; }
+  html[data-collection-site] .writing-board.is-filtered .writing-copy h2 { font-size: clamp(20px, 2vw, 28px); margin-block: 8px; }
+  /* Sparse results use the row: one match becomes a wide card (media beside copy), two share it. */
+  html[data-collection-site] .writing-board.is-filtered:not(:has(> [data-feature-category]:not([hidden]) ~ [data-feature-category]:not([hidden]))) > [data-feature-category]:not([hidden]) { grid-column: 1 / span 8; }
+  html[data-collection-site] .writing-board.is-filtered:not(:has(> [data-feature-category]:not([hidden]) ~ [data-feature-category]:not([hidden]))) > [data-feature-category]:not([hidden]):has(.writing-photo) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  html[data-collection-site] .writing-board.is-filtered:has(> [data-feature-category]:not([hidden]) ~ [data-feature-category]:not([hidden])):not(:has(> [data-feature-category]:not([hidden]) ~ [data-feature-category]:not([hidden]) ~ [data-feature-category]:not([hidden]))) > [data-feature-category]:not([hidden]) { grid-column: span 6; }
   html[data-collection-site] .company-board.is-filtered .company-paper { min-height: clamp(160px, 34dvh, 320px); padding: 16px; gap: 12px; }
   html[data-collection-site] .company-board.is-filtered .company-paper h2 { font-size: clamp(20px, 2vw, 28px); line-height: 1.2; }
   html[data-collection-site] .company-paper .text-caption { font-size: 12px; }
