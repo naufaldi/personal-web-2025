@@ -1,4 +1,4 @@
-import { isModifierOnlyKey, isNativeLinkAction, isVisible, motion, setDisclosure, settleMotion, settleExits, transitionFilter, transitionView } from './motion'
+import { isModifierOnlyKey, isNativeLinkAction, isVisible, motion, setDisclosure, settleMotion, transitionFilter, transitionView } from './motion'
 import { decodeFragment } from './fragments'
 const root = document.querySelector<HTMLElement>('[data-editorial]')
 if (root) {
@@ -89,7 +89,6 @@ if (root) {
     decorateProjectLinks()
   }
   function filter(animate: boolean) {
-    settleExits()
     const inIndex = !directory.hidden
     transitionFilter({
       host: root!,
@@ -118,7 +117,6 @@ if (root) {
   const directoryIntro = directoryChildren.filter(el => !el.hasAttribute('data-record'))
   function view(index: boolean, animate = false) {
     if (board.hidden === index) return
-    settleExits()
     transitionView({
       host: root!,
       departing: () => {

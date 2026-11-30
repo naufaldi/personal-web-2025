@@ -349,34 +349,54 @@ describe('collection view and filter motion (#79, #80)', () => {
     expect(community).toEqual({ emptyVisible: true, emptyAnimated: true, backGhostsCleared: true })
   })
 
-  test('keyboard and reduced-motion switches stay immediate with zero ghosts', () => {
+  test('keyboard and reduced-motion switches stay immediate with zero ghosts and zero measurements', () => {
     browser('open', `${origin}/projects`)
-    const keyboard = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number }>(`(() => {
+    const keyboard = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number; rects: number; styles: number }>(`(() => {
       const keyClick = ${keyClick};
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
-      keyClick(document.querySelector('[data-view-toggle]'));
-      const viewAnims = document.getAnimations().length;
-      const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
-      keyClick(document.querySelector('[data-editorial-filter="Software"]'));
-      const filterAnims = document.getAnimations().length;
-      const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
-      return { viewAnims, viewGhosts, filterAnims, filterGhosts };
+      const origRect = Element.prototype.getBoundingClientRect;
+      const origStyle = window.getComputedStyle;
+      let rects = 0; let styles = 0;
+      Element.prototype.getBoundingClientRect = function() { rects++; return origRect.apply(this, arguments); };
+      Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: function() { styles++; return origStyle.apply(this, arguments); } });
+      try {
+        keyClick(document.querySelector('[data-view-toggle]'));
+        const viewAnims = document.getAnimations().length;
+        const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+        keyClick(document.querySelector('[data-editorial-filter="Software"]'));
+        const filterAnims = document.getAnimations().length;
+        const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+        return { viewAnims, viewGhosts, filterAnims, filterGhosts, rects, styles };
+      } finally {
+        Element.prototype.getBoundingClientRect = origRect;
+        Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: origStyle });
+      }
     })()`)
-    expect(keyboard).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0 })
+    expect(keyboard).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0, rects: 0, styles: 0 })
 
     browser('set', 'media', 'light', 'reduced-motion')
     browser('open', `${origin}/projects`)
-    const reduced = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number }>(`(() => {
+    const reduced = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number; rects: number; styles: number }>(`(() => {
       const click = ${click}; ${pointer}
-      click(document.querySelector('[data-view-toggle]'));
-      const viewAnims = document.getAnimations().length;
-      const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
-      click(document.querySelector('[data-editorial-filter="Experiments"]'));
-      const filterAnims = document.getAnimations().length;
-      const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
-      return { viewAnims, viewGhosts, filterAnims, filterGhosts };
+      const origRect = Element.prototype.getBoundingClientRect;
+      const origStyle = window.getComputedStyle;
+      let rects = 0; let styles = 0;
+      Element.prototype.getBoundingClientRect = function() { rects++; return origRect.apply(this, arguments); };
+      Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: function() { styles++; return origStyle.apply(this, arguments); } });
+      try {
+        click(document.querySelector('[data-view-toggle]'));
+        const viewAnims = document.getAnimations().length;
+        const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+        click(document.querySelector('[data-editorial-filter="Experiments"]'));
+        const filterAnims = document.getAnimations().length;
+        const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+        return { viewAnims, viewGhosts, filterAnims, filterGhosts, rects, styles };
+      } finally {
+        Element.prototype.getBoundingClientRect = origRect;
+        Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: origStyle });
+      }
     })()`)
-    expect(reduced).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0 })
+    expect(reduced).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0, rects: 0, styles: 0 })
   })
 
   test('mid-transition view reversal, compact layout, Books/Manhwa/Community filters, and zero-measurement search', () => {
@@ -517,5 +537,209 @@ describe('collection view and filter motion (#79, #80)', () => {
       }
     })()`)
     expect(searchCheck).toEqual({ rects: 0, styles: 0, animations: 0, ghosts: 0 })
+  })
+
+  test('P1: outgoing ghosts stay renderable in views and filters without exposing hidden descendants', () => {
+    browser('set', 'viewport', '1440', '900')
+    browser('open', `${origin}/projects`)
+    const result = evaluate<{
+      boardToIndex: { cloneCount: number; allRenderable: boolean; hiddenDescendantsCount: number; allHiddenDescendantsNone: boolean }
+      filteredBoardToIndex: { cloneCount: number; allRenderable: boolean; hiddenDescendantsCount: number; allHiddenDescendantsNone: boolean }
+      indexToBoard: { cloneCount: number; allRenderable: boolean; allHiddenDescendantsNone: boolean }
+      softToExp: { cloneCount: number; allRenderable: boolean; allHiddenDescendantsNone: boolean }
+      expToSoft: { cloneCount: number; allRenderable: boolean; allHiddenDescendantsNone: boolean }
+      settled: { ghostCount: number; inertCount: number; animations: number }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const toggle = document.querySelector('[data-view-toggle]');
+      const softwareBtn = document.querySelector('[data-editorial-filter="Software"]');
+      const experimentsBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      const summarize = () => {
+        const layer = document.querySelector('[data-motion-ghost-layer]');
+        if (!layer) return { cloneCount: 0, allRenderable: false, hiddenDescendantsCount: 0, allHiddenDescendantsNone: true };
+        const layerOp = Number(getComputedStyle(layer).opacity);
+        const clones = [];
+        for (const ch of layer.children) {
+          if (ch.tagName === 'DIV' && ch.style.inset === '0px' && ch.children.length) clones.push(...ch.children);
+          else clones.push(ch);
+        }
+        const rows = clones.map(c => {
+          const cs = getComputedStyle(c); const r = c.getBoundingClientRect();
+          const hiddenDesc = [...c.querySelectorAll('[hidden]')];
+          return {
+            ok: !c.hasAttribute('hidden') && cs.display !== 'none' && r.width > 0 && r.height > 0 && layerOp * Number(cs.opacity) > 0.05,
+            hiddenCount: hiddenDesc.length,
+            hiddenOk: hiddenDesc.every(h => getComputedStyle(h).display === 'none'),
+          };
+        });
+        return {
+          cloneCount: rows.length,
+          allRenderable: rows.length > 0 && rows.every(r => r.ok),
+          hiddenDescendantsCount: rows.reduce((s, r) => s + r.hiddenCount, 0),
+          allHiddenDescendantsNone: rows.every(r => r.hiddenOk),
+        };
+      };
+      click(toggle); await pause(30); const boardToIndex = summarize(); await pause(350);
+      click(toggle); await pause(30); const indexToBoard = summarize(); await pause(350);
+      click(softwareBtn); await pause(350);
+      click(toggle); await pause(30); const filteredBoardToIndex = summarize(); await pause(350);
+      click(experimentsBtn); await pause(30); const softToExp = summarize(); await pause(350);
+      click(softwareBtn); await pause(30); const expToSoft = summarize(); await pause(350);
+      return {
+        boardToIndex, filteredBoardToIndex, indexToBoard, softToExp, expToSoft,
+        settled: {
+          ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+          inertCount: document.querySelectorAll('[inert]').length,
+          animations: document.getAnimations().length,
+        },
+      };
+    })()`)
+
+    expect(result.boardToIndex.cloneCount).toBe(1)
+    expect(result.boardToIndex.allRenderable).toBe(true)
+    expect(result.boardToIndex.hiddenDescendantsCount).toBeGreaterThan(0)
+    expect(result.boardToIndex.allHiddenDescendantsNone).toBe(true)
+
+    expect(result.filteredBoardToIndex.cloneCount).toBe(1)
+    expect(result.filteredBoardToIndex.allRenderable).toBe(true)
+    expect(result.filteredBoardToIndex.hiddenDescendantsCount).toBeGreaterThan(result.boardToIndex.hiddenDescendantsCount)
+    expect(result.filteredBoardToIndex.allHiddenDescendantsNone).toBe(true)
+
+    expect(result.indexToBoard.cloneCount).toBeGreaterThanOrEqual(4)
+    expect(result.indexToBoard.allRenderable).toBe(true)
+    expect(result.indexToBoard.allHiddenDescendantsNone).toBe(true)
+
+    expect(result.softToExp.cloneCount).toBeGreaterThan(0)
+    expect(result.softToExp.allRenderable).toBe(true)
+    expect(result.softToExp.allHiddenDescendantsNone).toBe(true)
+
+    expect(result.expToSoft.cloneCount).toBeGreaterThan(0)
+    expect(result.expToSoft.allRenderable).toBe(true)
+    expect(result.expToSoft.allHiddenDescendantsNone).toBe(true)
+
+    expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0 })
+  })
+
+  test('P2: <=35ms view and filter reversals retarget from current on-screen opacity and position', () => {
+    browser('set', 'viewport', '1440', '900')
+    browser('open', `${origin}/projects`)
+    const result = evaluate<{
+      viewReversalBoard: { beforeOpacity: number; afterOpacity: number; beforeTop: number; afterTop: number; boardHidden: boolean; urlHasIndex: boolean; expanded: string | null; delays: number[] }
+      viewReversalIndex: { beforeOpacity: number; afterOpacities: number[]; beforeTops: number[]; afterTops: number[]; indexVisible: boolean; urlHasIndex: boolean; focusedHeading: boolean; delays: number[] }
+      filterReversal: { beforeOpacity: number; afterOpacities: number[]; beforeTops: number[]; afterTops: number[]; selected: string | null; urlCategory: string | null; delays: number[] }
+      settled: { ghostCount: number; inertCount: number; animations: number; strandedOpacity: number }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const toggle = document.querySelector('[data-view-toggle]');
+      const board = document.querySelector('[data-board]');
+      const dir = document.querySelector('[data-directory]');
+      const softwareBtn = document.querySelector('[data-editorial-filter="Software"]');
+      const experimentsBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      const timingOf = (a) => a.effect.getTiming();
+      const ghosts = () => {
+        const layer = document.querySelector('[data-motion-ghost-layer]');
+        if (!layer) return [];
+        const op = Number(getComputedStyle(layer).opacity);
+        const list = [];
+        for (const ch of layer.children) {
+          if (ch.tagName === 'DIV' && ch.style.inset === '0px' && ch.children.length) list.push(...ch.children);
+          else list.push(ch);
+        }
+        return list.map(c => ({ tag: c.tagName, opacity: op * Number(getComputedStyle(c).opacity), top: c.getBoundingClientRect().top }));
+      };
+
+      // board -> index -> board within 35ms
+      click(toggle); await pause(30);
+      const bBefore = ghosts()[0];
+      click(toggle);
+      const viewReversalBoard = {
+        beforeOpacity: bBefore?.opacity ?? 0,
+        afterOpacity: Number(getComputedStyle(board).opacity),
+        beforeTop: bBefore?.top ?? -1,
+        afterTop: board.getBoundingClientRect().top,
+        boardHidden: board.hidden,
+        urlHasIndex: location.search.includes('view=index'),
+        expanded: toggle.getAttribute('aria-expanded'),
+        delays: board.getAnimations().map(a => Number(timingOf(a).delay)),
+      };
+      await pause(350);
+
+      // index -> board -> index within 35ms
+      click(toggle); await pause(350);
+      click(toggle); await pause(30);
+      const iBefore = ghosts().filter(g => g.tag === 'DETAILS').slice(0, 3);
+      click(toggle);
+      const iRows = [...dir.querySelectorAll('[data-record]:not([hidden])')].slice(0, 3);
+      const viewReversalIndex = {
+        beforeOpacity: iBefore[0]?.opacity ?? 0,
+        afterOpacities: iRows.map(el => Number(getComputedStyle(el).opacity)),
+        beforeTops: iBefore.map(g => g.top),
+        afterTops: iRows.map(el => el.getBoundingClientRect().top),
+        indexVisible: !dir.hidden,
+        urlHasIndex: location.search.includes('view=index'),
+        focusedHeading: document.activeElement === dir.querySelector('h2'),
+        delays: iRows.flatMap(el => el.getAnimations().map(a => Number(timingOf(a).delay))),
+      };
+      await pause(350);
+
+      // Software -> Experiments -> Software within 35ms
+      click(softwareBtn); await pause(350);
+      click(experimentsBtn); await pause(30);
+      const fBefore = ghosts().slice(0, 3);
+      click(softwareBtn);
+      const fRows = [...dir.querySelectorAll('[data-record]:not([hidden])')].slice(0, 3);
+      const filterReversal = {
+        beforeOpacity: fBefore[0]?.opacity ?? 0,
+        afterOpacities: fRows.map(el => Number(getComputedStyle(el).opacity)),
+        beforeTops: fBefore.map(g => g.top),
+        afterTops: fRows.map(el => el.getBoundingClientRect().top),
+        selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+        urlCategory: new URLSearchParams(location.search).get('category'),
+        delays: fRows.flatMap(el => el.getAnimations().map(a => Number(timingOf(a).delay))),
+      };
+      await pause(350);
+
+      const visibleAfter = [...dir.querySelectorAll('[data-record]:not([hidden])')];
+      return {
+        viewReversalBoard, viewReversalIndex, filterReversal,
+        settled: {
+          ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+          inertCount: document.querySelectorAll('[inert]').length,
+          animations: document.getAnimations().length,
+          strandedOpacity: visibleAfter.filter(el => Number(getComputedStyle(el).opacity) < 0.99).length,
+        },
+      };
+    })()`)
+
+    expect(result.viewReversalBoard.boardHidden).toBe(false)
+    expect(result.viewReversalBoard.urlHasIndex).toBe(false)
+    expect(result.viewReversalBoard.expanded).toBe('false')
+    expect(result.viewReversalBoard.beforeOpacity).toBeGreaterThan(0.1)
+    expect(Math.abs(result.viewReversalBoard.afterOpacity - result.viewReversalBoard.beforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.viewReversalBoard.afterTop - result.viewReversalBoard.beforeTop)).toBeLessThanOrEqual(1)
+    expect(result.viewReversalBoard.delays.every(d => d === 0)).toBe(true)
+
+    expect(result.viewReversalIndex.indexVisible).toBe(true)
+    expect(result.viewReversalIndex.urlHasIndex).toBe(true)
+    expect(result.viewReversalIndex.focusedHeading).toBe(true)
+    expect(result.viewReversalIndex.beforeOpacity).toBeGreaterThan(0.1)
+    expect(result.viewReversalIndex.afterOpacities.length).toBe(3)
+    for (let i = 0; i < 3; i++) {
+      expect(Math.abs(result.viewReversalIndex.afterOpacities[i]! - result.viewReversalIndex.beforeOpacity)).toBeLessThan(0.08)
+      expect(Math.abs(result.viewReversalIndex.afterTops[i]! - result.viewReversalIndex.beforeTops[i]!)).toBeLessThanOrEqual(1)
+    }
+    expect(result.viewReversalIndex.delays.every(d => d === 0)).toBe(true)
+
+    expect(result.filterReversal.selected).toBe('Software')
+    expect(result.filterReversal.urlCategory).toBe('Software')
+    expect(result.filterReversal.beforeOpacity).toBeGreaterThan(0.1)
+    expect(result.filterReversal.afterOpacities.length).toBe(3)
+    for (let i = 0; i < 3; i++) {
+      expect(Math.abs(result.filterReversal.afterOpacities[i]! - result.filterReversal.beforeOpacity)).toBeLessThan(0.08)
+      expect(Math.abs(result.filterReversal.afterTops[i]! - result.filterReversal.beforeTops[i]!)).toBeLessThanOrEqual(1)
+    }
+    expect(result.filterReversal.delays.every(d => d === 0)).toBe(true)
+
+    expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0, strandedOpacity: 0 })
   })
 })
