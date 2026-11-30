@@ -3,8 +3,14 @@ import { mentorSpeakerEngagements, type MentorSpeakerItem } from '../src/data/me
 import {
   COMMUNITY_FILTERS,
   buildCommunityEntries,
+  buildHostedTimeline,
   communityEntries,
+  eventDateValue,
   featuredCommunity,
+  hostedBoard,
+  hostedBoardPhotos,
+  hostedTimeline,
+  olderHostedCount,
 } from '../src/data/communityCollection'
 
 describe('community collection mapping and integrity', () => {
@@ -20,8 +26,11 @@ describe('community collection mapping and integrity', () => {
     ])
   })
 
-  test('maps ambassador roles 19, 20, 21, 22 with verified titles, dates, and linked events', () => {
+  test('maps ambassador roles 21, 20, 19 in order with verified titles, dates, and Luma calendar events', () => {
     const byId = new Map(communityEntries.map((entry) => [entry.id, entry]))
+
+    expect(communityEntries.filter((entry) => entry.isAmbassador).map((entry) => entry.id)).toEqual(['21', '20', '19'])
+    expect(byId.has('22')).toBe(false)
 
     const codex = byId.get('21')!
     expect(codex.eventName).toBe('Codex Developer Ambassador')
@@ -29,31 +38,39 @@ describe('community collection mapping and integrity', () => {
     expect(codex.isAmbassador).toBe(true)
     expect(codex.isHostedEvent).toBe(false)
     expect(codex.filterCategories).toEqual(['Ambassador roles'])
+    expect(codex.calendar).toEqual({ name: 'Codex Community Events' })
     expect(codex.hostedEvents.map((e) => e.id)).toEqual([
       'luma-devday-exchange-jakarta',
       'luma-astra',
+      'luma-codex-june',
     ])
 
-    const cursor = byId.get('20')!
-    expect(cursor.eventName).toBe('Cursor Developer Ambassador')
-    expect(cursor.date).toBe('January 2026 - Present')
-    expect(cursor.isAmbassador).toBe(true)
-    expect(cursor.hostedEvents).toEqual([])
+    const spacexsi = byId.get('20')!
+    expect(spacexsi.eventName).toBe('Bot Ambassador SpaceXSI')
+    expect(spacexsi.date).toBe('Current')
+    expect(spacexsi.brief).toContain('Cursor')
+    expect(spacexsi.brief).toContain('Grok Bot')
+    expect(spacexsi.isAmbassador).toBe(true)
+    expect(spacexsi.isHostedEvent).toBe(false)
+    expect(spacexsi.filterCategories).toEqual(['Ambassador roles'])
+    expect(spacexsi.fragmentAliases).toEqual(['22'])
+    expect(spacexsi.calendar).toEqual({ name: 'SpaceXSI Jakarta', url: 'https://luma.com/spacexai-jakarta' })
+    expect(spacexsi.hostedEvents.map((e) => e.id)).toEqual([
+      'luma-grok',
+      'luma-cursor-aug',
+      'luma-cafe',
+      'luma-cursor-jan',
+      'luma-cursor-dec',
+      '13',
+    ])
 
     const minimax = byId.get('19')!
     expect(minimax.eventName).toBe('MiniMax Developer Ambassador')
-    expect(minimax.date).toBe('December 2025 - Present')
+    expect(minimax.date).toBe('December 2025 · 6 months')
+    expect(minimax.date).not.toMatch(/present|current|ongoing/i)
+    expect(minimax.brief).toContain('helped')
     expect(minimax.isAmbassador).toBe(true)
     expect(minimax.hostedEvents).toEqual([])
-
-    const spacexai = byId.get('22')!
-    expect(spacexai.eventName).toBe('SpaceXAI Ambassador')
-    expect(spacexai.date).toBe('')
-    expect(spacexai.date).not.toMatch(/present|ongoing/i)
-    expect(spacexai.isAmbassador).toBe(true)
-    expect(spacexai.isHostedEvent).toBe(false)
-    expect(spacexai.filterCategories).toEqual(['Ambassador roles'])
-    expect(spacexai.hostedEvents.map((e) => e.id)).toEqual(['luma-grok'])
   })
 
   test('marks all 16 dated host/co-host events as hosted irrespective of format and links only verified roles', () => {
@@ -125,12 +142,30 @@ describe('community collection mapping and integrity', () => {
     expect(grok.category).toBe('Workshops')
     expect(grok.filterCategories).toEqual(['Hosted events', 'Workshops'])
     expect(grok.kindLabel).toBe('Hosted event · Workshops')
-    expect(grok.ambassadorRole?.id).toBe('22')
+    expect(grok.eventName).toBe('Grok Bot Meetup Jakarta')
+    expect(grok.brief).toContain('as a SpaceXAI Ambassador')
+    expect(grok.ambassadorRole?.id).toBe('20')
+    expect(grok.ambassadorRole?.calendar?.name).toBe('SpaceXSI Jakarta')
     expect(grok.links?.website).toBe('https://luma.com/spacexai-zb6b')
 
-    const uninferredIds = expectedHostedIds.filter(
-      (id) => id !== 'luma-devday-exchange-jakarta' && id !== 'luma-astra' && id !== 'luma-grok',
-    )
+    const calendarLinks: Record<string, [string, string, string]> = {
+      'luma-cursor-aug': ['20', 'Cursor Meetup Jakarta: From PRD to Deployment', 'https://luma.com/4qe99i6e'],
+      'luma-cafe': ['20', 'Cafe Cursor Jakarta', 'https://luma.com/e8w0ktq6'],
+      'luma-cursor-jan': ['20', 'Cursor Jakarta Meetup', 'https://luma.com/cursor-jkt'],
+      'luma-cursor-dec': ['20', 'Cursor Meetup Jakarta: Agentic AI Workflows', 'https://luma.com/k0ixcofb'],
+      '13': ['20', 'Agentic AI for Builders: From Prompt to Autonomous Coding Loop', 'https://luma.com/lrq146dp'],
+      'luma-codex-june': ['21', 'Codex Community Meetup Jakarta', 'https://luma.com/1gtp0tux'],
+    }
+    for (const [id, [roleId, title, url]] of Object.entries(calendarLinks)) {
+      const entry = byId.get(id)!
+      expect(entry.ambassadorRole?.id).toBe(roleId)
+      expect(entry.eventName).toBe(title)
+      expect(entry.links?.website).toBe(url)
+    }
+
+    const linkedIds = new Set(['luma-devday-exchange-jakarta', 'luma-astra', 'luma-grok', ...Object.keys(calendarLinks)])
+    const uninferredIds = expectedHostedIds.filter((id) => !linkedIds.has(id))
+    expect(uninferredIds).toEqual(['luma-astraflow', 'luma-enterprise', 'luma-codex-build', 'luma-models', 'luma-video', 'luma-nix', '14'])
     for (const id of uninferredIds) {
       expect(byId.get(id)!.ambassadorRole).toBeUndefined()
     }
@@ -159,11 +194,13 @@ describe('community collection mapping and integrity', () => {
     expect(idsw.date).toBe('21–22 November 2026')
     expect(idsw.type).toBe('voluntary')
     expect(idsw.category).toBe('Community')
-    expect(idsw.filterCategories).toEqual(['Community'])
-    expect(idsw.kindLabel).toBe('Community')
+    expect(idsw.filterCategories).toEqual(['Hosted events', 'Community'])
+    expect(idsw.kindLabel).toBe('Organizing team · Community')
     expect(idsw.role).toBe('Organizing team (marketing, social media, documentation & event operations)')
     expect(idsw.venue).toBeUndefined()
     expect(idsw.isHostedEvent).toBe(false)
+    expect(idsw.isOrganizedEvent).toBe(true)
+    expect(seaLab.isOrganizedEvent).toBe(false)
     expect(idsw.isAmbassador).toBe(false)
     expect(idsw.ambassadorRole).toBeUndefined()
     expect(idsw.links?.linkedin).toBe(novRecapUrl)
@@ -230,5 +267,52 @@ describe('community collection mapping and integrity', () => {
         { id: 'dup', eventName: 'Two', brief: 'Brief', date: '2026', type: 'speaker' },
       ]),
     ).toThrow(/Duplicate/)
+
+    expect(() =>
+      buildCommunityEntries([
+        { id: 'r1', eventName: 'Role', brief: 'Role brief', date: '', type: 'voluntary', entryKind: 'ambassador', fragmentAliases: ['e1'] },
+        { id: 'e1', eventName: 'Event', brief: 'Event brief', date: '1 May 2026', type: 'speaker' },
+      ]),
+    ).toThrow(/Fragment alias/)
+
+    expect(() =>
+      buildCommunityEntries([
+        { id: 'o1', eventName: 'Event', brief: 'Brief', date: '1 May 2026', type: 'voluntary', hosted: true, organized: true },
+      ]),
+    ).toThrow(/Organizing-team/)
+  })
+
+  test('parses event dates, sorting day ranges by their last day', () => {
+    expect(eventDateValue('15 November 2026')).toBe(Date.UTC(2026, 10, 15))
+    expect(eventDateValue('21–22 November 2026')).toBe(Date.UTC(2026, 10, 22))
+    expect(eventDateValue('December 2025')).toBe(Date.UTC(2025, 11, 1))
+    expect(eventDateValue('Current')).toBeUndefined()
+  })
+
+  test('derives the hosted board newest first from hosted and organizing-team records', () => {
+    const ids = hostedTimeline.map((entry) => entry.id)
+    expect(ids.length).toBe(17)
+    expect(ids).not.toContain('openai-sea-lab-2026')
+    expect(hostedBoard.map((entry) => entry.id)).toEqual([
+      'idsw-2026',
+      'luma-devday-exchange-jakarta',
+      'luma-astraflow',
+      'luma-grok',
+      'luma-astra',
+      'luma-enterprise',
+    ])
+    expect(olderHostedCount).toBe(11)
+    const values = hostedTimeline.map((entry) => eventDateValue(entry.date)!)
+    expect(values).toEqual([...values].sort((a, b) => b - a))
+    for (const entry of hostedTimeline) {
+      expect(entry.isHostedEvent || entry.isOrganizedEvent).toBe(true)
+    }
+    expect(Object.keys(hostedBoardPhotos)).toEqual(['idsw-2026', 'luma-devday-exchange-jakarta'])
+    for (const photo of Object.values(hostedBoardPhotos)) expect(photo.alt.length).toBeGreaterThan(20)
+    expect(() =>
+      buildHostedTimeline(buildCommunityEntries([
+        { id: 'h1', eventName: 'Event', brief: 'Brief', date: 'Soon', type: 'voluntary', hosted: true },
+      ])),
+    ).toThrow(/parseable date/)
   })
 })

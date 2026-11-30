@@ -422,6 +422,11 @@ const renderLlmsFull = (
     .slice(0, 10)
     .map((item) => `- ${item.eventName}: ${item.brief}`)
     .join('\n')
+  // Ambassador roles sit outside the newest-ten slice, so list them explicitly with their status.
+  const ambassadorLines = mentorSpeakerEngagements
+    .filter((item) => item.entryKind === 'ambassador')
+    .map((item) => `- ${item.eventName} (${item.date}): ${item.brief}`)
+    .join('\n')
 
   const bookCount = readBooks.length + currentlyReadingBooks.length + wishlistBooks.length
   const manhwaCount =
@@ -471,6 +476,10 @@ ${blogSections}
 ## Speaking and mentoring
 
 ${engagementLines}
+
+## Ambassador roles
+
+${ambassadorLines}
 
 ## Personal sections
 

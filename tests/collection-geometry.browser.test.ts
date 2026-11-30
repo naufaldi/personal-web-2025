@@ -326,10 +326,19 @@ for (const [width, height] of [[1440, 900], [1280, 720], [1024, 768]]) {
         expect(filtered.docOverflow).toBeLessThanOrEqual(1)
         expectSameRect(filtered.controls, board.controls, `${route.path} filtered controls`)
         if (route.path === '/speaker' && route.filter === 'Ambassador roles') {
-          expect(filtered.visibleFeatures).toBe(0)
-          expect(filtered.visibleRecords).toBe(4)
-          expect(filtered.emptyVisible).toBe(true)
-          expect(filtered.emptyRect!.bottom).toBeLessThanOrEqual(filtered.controls!.top + 1)
+          // The role cards render directly on the board; no empty fallback.
+          expect(filtered.visibleFeatures).toBe(3)
+          expect(filtered.visibleRecords).toBe(3)
+          expect(filtered.emptyVisible).toBe(false)
+          // Community has no featured artifacts: a genuine sparse board keeps the empty state above the toolbar.
+          evaluate(`document.querySelector('[data-editorial-filter="Community"]').click()`)
+          browser('wait', '150')
+          const sparse = snap()
+          expect(sparse.visibleFeatures).toBe(0)
+          expect(sparse.visibleRecords).toBeGreaterThan(0)
+          expect(sparse.emptyVisible).toBe(true)
+          expect(sparse.emptyRect!.bottom).toBeLessThanOrEqual(sparse.controls!.top + 1)
+          expectSameRect(sparse.controls, board.controls, `${route.path} sparse controls`)
         }
       }
 

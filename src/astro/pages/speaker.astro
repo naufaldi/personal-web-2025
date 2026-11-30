@@ -3,7 +3,7 @@ import EmptyState from '../components/EmptyState.astro'
 import Document from '../layouts/Document.astro'
 import CollectionHeader from '../components/CollectionHeader.astro'
 import Photo from '../components/CollectionPhoto.astro'
-import { COMMUNITY_FILTERS, communityEntries, featuredCommunity, communityPhotos } from '@/data/communityCollection'
+import { COMMUNITY_FILTERS, communityEntries, featuredCommunity, communityPhotos, ambassadorRoles, isCurrentRole, hostedBoard, hostedBoardPhotos, hostedTimeline, olderHostedCount } from '@/data/communityCollection'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
@@ -28,7 +28,8 @@ const communityImageSizes = (placement: string) => placement === 'mentoring'
       <div class="editorial-board company-board" data-board>
         <h1 class="editorial-title font-display">IN GOOD<br />COMPANY</h1>
         <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-vermilion">01</span><br />Ambassadors<br />Hosted events<br />Mentoring</p>
-        {featuredCommunity.map(({ entry, placement, image, alt, label }, index) => <figure class={`company-${placement}`} data-feature-category={entry.filterValue}>
+        {/* Handpicked artifacts leave the Hosted events board to the derived newest-first results below. */}
+        {featuredCommunity.map(({ entry, placement, image, alt, label }, index) => <figure class={`company-${placement}`} data-feature-category={entry.filterCategories.filter(value => value !== 'Hosted events').join('|')}>
           <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}`}>
             {image ? <Photo image={image} alt={alt!} eager={index < 2} sizes={communityImageSizes(placement)} /> : <div class:list={['company-paper', { 'company-poster': placement === 'workshop' }]}>
               <p class="font-mono text-caption">{entry.kindLabel} /</p>
@@ -42,30 +43,69 @@ Conversations.`}</h2>
             <span class="company-caption">{entry.isHostedEvent ? `Hosted · ${entry.category}` : entry.category} /<br />{label}<br />{image && <span class="archive-caption">{communityPhotos[entry.id] ? entry.date : 'Community photo archive'}</span>}<span class="editorial-link font-mono text-nav">View details ↗</span></span>
           </a>
         </figure>)}
+        {ambassadorRoles.map(entry => {
+          const current = isCurrentRole(entry)
+          return <figure class:list={['company-role', { 'company-role-past': !current }]} data-feature-category={entry.filterValue} data-feature-filtered-only data-role-status={current ? 'current' : 'past'} hidden>
+            <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}, ${current ? 'current' : 'past'} ambassador role`}>
+              <div class="company-paper company-role-card">
+                <p class="font-mono text-caption"><span class="entry-kind-ambassador">Ambassador role</span> / <span class="company-role-status">{current ? 'Current' : 'Past'}</span></p>
+                <h2>{entry.eventName}</h2>
+                <p class="font-mono text-caption">{entry.date}<br />{entry.hostedEvents.length > 0
+                  ? `${entry.hostedEvents.length} ${entry.calendar ? 'calendar' : 'hosted'} ${entry.hostedEvents.length === 1 ? 'event' : 'events'}${entry.calendar ? ` · ${entry.calendar.name}` : ''}`
+                  : 'No linked events'}</p>
+              </div>
+              <span class="company-caption">{current ? 'Current role' : 'Past role'} /<br /><span class="editorial-link font-mono text-nav">View details ↗</span></span>
+            </a>
+          </figure>
+        })}
+        {hostedBoard.map(entry => {
+          const photo = hostedBoardPhotos[entry.id]
+          const relation = entry.isOrganizedEvent ? 'Organizing team' : 'Hosted'
+          return <figure class="company-hosted" data-feature-category="Hosted events" data-feature-filtered-only data-hosted-board={entry.id} hidden>
+            <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}, ${entry.date}, ${relation.toLowerCase()}`}>
+              {photo ? <Photo image={photo.image} alt={photo.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw" /> : <div class="company-paper company-role-card">
+                <p class="font-mono text-caption"><span class="entry-kind-hosted">{relation}</span> / {entry.category}</p>
+                <h2>{entry.eventName}</h2>
+                <p class="font-mono text-caption">{entry.date}</p>
+              </div>}
+              <span class="company-caption">{relation} · {entry.date} /<br />{photo && <span class="company-hosted-title">{entry.eventName}</span>}<span class="archive-caption">{entry.role}</span><span class="editorial-link font-mono text-nav">View details ↗</span></span>
+            </a>
+          </figure>
+        })}
+        {olderHostedCount > 0 && <figure class="company-hosted company-hosted-more" data-feature-category="Hosted events" data-feature-filtered-only hidden>
+          <a href="#index" data-open-index aria-label={`Open the index for ${olderHostedCount} older hosted events`}>
+            <div class="company-paper company-role-card">
+              <p class="font-mono text-caption"><span class="entry-kind-hosted">Hosted events</span> / Earlier</p>
+              <h2>{olderHostedCount} older hosted events</h2>
+              <p class="font-mono text-caption">{hostedTimeline[hostedTimeline.length - 1].date} – {hostedTimeline[hostedBoard.length].date}<br />All {hostedTimeline.length} are in the index</p>
+            </div>
+            <span class="company-caption">Earlier events /<br /><span class="editorial-link font-mono text-nav">Open index ↗</span></span>
+          </a>
+        </figure>}
       </div>
       <EmptyState />
       <section class="editorial-index" id="index" aria-labelledby="community-index-heading" data-directory>
         <h2 class="font-display text-reading-title" id="community-index-heading" tabindex="-1">People, ideas, conversations.</h2>
         <p class="text-body reading-copy">Ambassador roles, hosted events, talks, workshops, mentoring, and voluntary community work. A record of building and learning with other people.</p>
-        {communityEntries.map(entry => <details id={`engagement-${entry.id}`} data-record data-category={entry.filterValue}>
+        {communityEntries.map(entry => <details id={`engagement-${entry.id}`} data-record data-category={entry.filterValue} data-role-status={entry.isAmbassador ? (isCurrentRole(entry) ? 'current' : 'past') : undefined} data-fragment-aliases={entry.fragmentAliases?.map(alias => `engagement-${alias}`).join(' ')}>
           <summary>
             <span class="font-mono text-caption">
-              <span class:list={[{ 'entry-kind-ambassador': entry.isAmbassador, 'entry-kind-hosted': entry.isHostedEvent }]}>{entry.kindLabel}</span>
+              <span class:list={[{ 'entry-kind-ambassador': entry.isAmbassador, 'entry-kind-hosted': entry.isHostedEvent || entry.isOrganizedEvent }]}>{entry.kindLabel}</span>
               {entry.date && <><br />{entry.date}</>}
             </span>
             <span class="index-title-group">
               <span class="text-heading index-title">{entry.eventName}</span>
-              {entry.ambassadorRole && <span class="font-mono text-caption index-relation">Hosted as {entry.ambassadorRole.eventName}</span>}
-              {entry.hostedEvents.length > 0 && <span class="font-mono text-caption index-relation">{entry.hostedEvents.length === 1 ? '1 hosted event' : `${entry.hostedEvents.length} hosted events`} · {entry.hostedEvents.map(event => event.eventName).join(', ')}</span>}
+              {entry.ambassadorRole && <span class="font-mono text-caption index-relation">{entry.ambassadorRole.calendar ? `${entry.ambassadorRole.calendar.name} calendar event · ${entry.ambassadorRole.eventName}` : `Hosted as ${entry.ambassadorRole.eventName}`}</span>}
+              {entry.hostedEvents.length > 0 && <span class="font-mono text-caption index-relation">{entry.hostedEvents.length} {entry.calendar ? 'calendar' : 'hosted'} {entry.hostedEvents.length === 1 ? 'event' : 'events'} · {entry.hostedEvents.map(event => event.eventName).join(', ')}</span>}
             </span>
           </summary>
           <div>
             {entry.role && <p class="font-mono text-caption">{entry.role}{entry.venue && <> / {entry.venue}</>}</p>}
-            {entry.ambassadorRole && <p class="font-mono text-caption entry-relation">Ambassador role: <a class="editorial-link font-mono text-nav" href={`#engagement-${entry.ambassadorRole.id}`} data-reveal={`engagement-${entry.ambassadorRole.id}`}>{entry.ambassadorRole.eventName} ↗</a></p>}
+            {entry.ambassadorRole && <p class="font-mono text-caption entry-relation">Ambassador role: <a class="editorial-link font-mono text-nav" href={`#engagement-${entry.ambassadorRole.id}`} data-reveal={`engagement-${entry.ambassadorRole.id}`}>{entry.ambassadorRole.eventName} ↗</a>{entry.ambassadorRole.calendar && <> · listed on the {entry.ambassadorRole.calendar.name} Luma calendar</>}</p>}
             <p class="text-body">{entry.brief}</p>
             {entry.topics && entry.topics.length > 0 && <ul class="event-topics text-body">{entry.topics.map(topic => <li>{topic}</li>)}</ul>}
             {entry.hostedEvents.length > 0 && <div class="entry-relations">
-              <p class="font-mono text-caption">Hosted events under this role</p>
+              <p class="font-mono text-caption">{entry.calendar ? <>Events on the {entry.calendar.url ? <a class="editorial-link font-mono text-nav" href={entry.calendar.url}>{entry.calendar.name} Luma calendar ↗</a> : `${entry.calendar.name} Luma calendar`}</> : 'Hosted events under this role'}</p>
               <ul class="entry-relation-list">
                 {entry.hostedEvents.map(event => <li><a class="editorial-link font-mono text-nav" href={`#engagement-${event.id}`} data-reveal={`engagement-${event.id}`}>{event.eventName}{event.date ? ` (${event.date})` : ''} ↗</a></li>)}
               </ul>

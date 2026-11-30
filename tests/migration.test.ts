@@ -46,15 +46,26 @@ describe('Astro static migration contract', () => {
     expect(experience).not.toContain('<astro-island')
     expect(community.match(/data-record/g)).toHaveLength(mentorSpeakerEngagements.length)
     for (const entry of mentorSpeakerEngagements) expect(community).toContain(`id="engagement-${entry.id}"`)
-    for (let id = 1; id <= 22; id++) expect(community).toContain(`id="engagement-${id}"`)
+    for (let id = 1; id <= 21; id++) expect(community).toContain(`id="engagement-${id}"`)
+    // Role 22 merged into role 20; its old fragment resolves through an alias, not a duplicate record.
+    expect(community).not.toContain('id="engagement-22"')
+    expect(community).toContain('data-fragment-aliases="engagement-22"')
+    const roleOrder = ['21', '20', '19'].map(id => community.indexOf(`id="engagement-${id}"`))
+    expect(roleOrder).toEqual([...roleOrder].sort((a, b) => a - b))
+    expect(community).toContain('Bot Ambassador SpaceXSI')
+    expect(community).toContain('December 2025 · 6 months')
+    expect(community).toContain('https://luma.com/spacexai-jakarta')
+    expect(community).toContain('6 calendar events')
+    expect(community).toContain('3 calendar events')
     expect(community).toContain('data-editorial-filter="Ambassador roles"')
     expect(community).toContain('data-editorial-filter="Hosted events"')
     expect(community).toContain('data-reveal="engagement-21"')
     expect(community).toContain('data-reveal="engagement-luma-devday-exchange-jakarta"')
     expect(community).toContain('data-reveal="engagement-luma-astra"')
-    expect(community).toContain('data-reveal="engagement-22"')
+    expect(community).toContain('data-reveal="engagement-20"')
+    expect(community).not.toContain('data-reveal="engagement-22"')
     expect(community).toContain('data-reveal="engagement-luma-grok"')
-    expect(community).toContain('2 hosted events')
+    expect(community).toContain('data-reveal="engagement-luma-codex-june"')
     expect(community).toContain('https://luma.com/dtu7sxtr')
     expect(community).toContain('https://luma.com/c0socj8g')
     expect(community.match(/id="engagement-luma-astraflow"/g)).toHaveLength(1)
@@ -63,7 +74,27 @@ describe('Astro static migration contract', () => {
     expect(community).toContain('https://luma.com/keng8c0n')
     expect(community).toContain('cursor-aug-speaker')
     expect(community).toContain('codex-build-group')
-    expect(community.match(/data-feature-category/g)).toHaveLength(5)
+    // 5 handpicked features, 3 ambassador role cards, 6 newest hosted results, 1 older-hosted index card.
+    expect(community.match(/data-feature-category/g)).toHaveLength(5 + 3 + 6 + 1)
+    // Role cards and hosted results are board features that render only under their filter.
+    expect(community.match(/data-feature-filtered-only/g)).toHaveLength(3 + 6 + 1)
+    const hostedBoardIds = [...community.matchAll(/data-hosted-board="([^"]+)"/g)].map((match) => match[1])
+    expect(hostedBoardIds).toEqual(['idsw-2026', 'luma-devday-exchange-jakarta', 'luma-astraflow', 'luma-grok', 'luma-astra', 'luma-enterprise'])
+    expect(community).not.toContain('data-hosted-board="openai-sea-lab-2026"')
+    expect(community).toContain('idsw-2026-team')
+    expect(community).toContain('devday-2026-panel')
+    expect(community).toContain('11 older hosted events')
+    expect(community).toContain('id="engagement-idsw-2026" data-record data-category="Hosted events|Community"')
+    expect(community).toContain('Organizing team · Community')
+    const llmsFull = await readFile('public/llms-full.txt', 'utf8')
+    const rolesSection = llmsFull.split('## Ambassador roles')[1]?.split('\n## ')[0] ?? ''
+    expect(rolesSection.match(/^- .+$/gm)?.map((line) => line.split(':')[0])).toEqual([
+      '- Codex Developer Ambassador (April 2026 - Present)',
+      '- Bot Ambassador SpaceXSI (Current)',
+      '- MiniMax Developer Ambassador (December 2025 · 6 months)',
+    ])
+    expect(community.match(/class="company-role[^"]*"[^>]*data-role-status="current"/g)).toHaveLength(2)
+    expect(community.match(/class="company-role[^"]*"[^>]*data-role-status="past"/g)).toHaveLength(1)
     for (const summary of summaries(community)) {
       expect(summary).not.toMatch(/<h[1-6][\s>]/)
       expect(summary).toContain('index-title')

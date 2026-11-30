@@ -389,6 +389,12 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - OpenAI Build Week Community Hackathon Jakarta: A one-day build sprint around useful AI workflows for people in Indonesia. The programme combines a Codex introduction, individual building time, mentor check-ins and demonstrations of working prototypes.
 - Stop Reading, Start Vibeing: Which AI Model Wins for Developers? #1: A hands-on comparison of AI models using developer tasks. Participants explore how cost, speed, context and output quality affect the journey from an idea through documentation, planning, coding, review and iteration.
 
+## Ambassador roles
+
+- Codex Developer Ambassador (April 2026 - Present): Developer ambassador work for Codex, focused on helping developers understand coding-agent workflows, verification habits, and practical AI-assisted software delivery.
+- Bot Ambassador SpaceXSI (Current): Ambassador work covering Cursor and Grok Bot with the SpaceXSI Jakarta community, sharing agentic coding practices, personal AI assistant workflows, and practical ways builders can use AI tools in real projects.
+- MiniMax Developer Ambassador (December 2025 · 6 months): Developer ambassador work for MiniMax, where I helped builders understand AI development workflows, product capabilities, and practical adoption through community sharing.
+
 ## Personal sections
 
 - Books page lists 6 titles across read, currently reading, and wishlist sections.

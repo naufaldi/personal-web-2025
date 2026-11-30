@@ -14,7 +14,13 @@ export interface MentorSpeakerItem {
   category?: 'Workshops' | 'Talks' | 'Mentoring' | 'Community'
   entryKind?: 'ambassador'
   hosted?: boolean
+  /** Served on the organizing team (not sole host or MC); listed with hosted events. */
+  organized?: boolean
   ambassadorRoleId?: string
+  /** Luma calendar that lists the events linked to an ambassador role. */
+  calendar?: { name: string; url?: string }
+  /** Retired record ids whose #engagement-<id> fragments resolve to this record. */
+  fragmentAliases?: string[]
   role?: string
   venue?: string
   topics?: string[]
@@ -28,6 +34,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "IDSW 2026",
     "date": "21–22 November 2026",
     "category": "Community",
+    "organized": true,
     "role": "Organizing team (marketing, social media, documentation & event operations)",
     "brief": "I served on the organizing team for IDSW 2026, supporting marketing, social media, documentation, and event operations across the conference.",
     "type": "voluntary",
@@ -107,7 +114,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "date": "4 October 2026",
     "category": "Workshops",
     "hosted": true,
-    "ambassadorRoleId": "22",
+    "ambassadorRoleId": "20",
     "role": "Co-host and speaker",
     "venue": "Ganara Art FX Sudirman, Jakarta",
     "brief": "I co-hosted and spoke at this hands-on, phone-first Grok Bot workshop in Jakarta as a SpaceXAI Ambassador. We walked through using a personal AI assistant from a smartphone for everyday tasks, lightweight automation, and practical workflows beyond coding, alongside community case studies and Q&A.",
@@ -138,6 +145,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     "id": "luma-cursor-aug",
+    "ambassadorRoleId": "20",
     "eventName": "Cursor Meetup Jakarta: From PRD to Deployment",
     "date": "1 August 2026",
     "category": "Workshops",
@@ -195,6 +203,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     "id": "luma-codex-june",
+    "ambassadorRoleId": "21",
     "eventName": "Codex Community Meetup Jakarta",
     "date": "13 June 2026",
     "category": "Talks",
@@ -252,6 +261,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     "id": "luma-cafe",
+    "ambassadorRoleId": "20",
     "eventName": "Cafe Cursor Jakarta",
     "date": "5 April 2026",
     "category": "Community",
@@ -270,6 +280,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     "id": "luma-cursor-jan",
+    "ambassadorRoleId": "20",
     "eventName": "Cursor Jakarta Meetup",
     "date": "24 January 2026",
     "category": "Community",
@@ -288,6 +299,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     "id": "luma-cursor-dec",
+    "ambassadorRoleId": "20",
     "eventName": "Cursor Meetup Jakarta: Agentic AI Workflows",
     "date": "20 December 2025",
     "category": "Talks",
@@ -311,6 +323,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     brief: 'Meetup on how autonomous coding agents run through structured cycles: Plan, Act, Verify, and Iterate. Covered decomposing tasks, multi-step execution, evaluating intermediate outputs, and self-correction toward a defined goal—treating AI as a workflow, not a single-shot generator.',
     date: '27 February 2026',
     hosted: true,
+    ambassadorRoleId: '20',
     role: 'Host and speaker',
     venue: 'Online',
     links: { website: 'https://luma.com/lrq146dp' },
@@ -441,6 +454,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     date: 'April 2026 - Present',
     type: 'voluntary',
     entryKind: 'ambassador',
+    calendar: { name: 'Codex Community Events' },
     links: {
       website: 'https://openai.com/codex',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
@@ -448,37 +462,27 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   },
   {
     id: '20',
-    eventName: 'Cursor Developer Ambassador',
-    brief: 'Developer ambassador work for Cursor, sharing agentic coding practices, editor workflows, and practical ways engineers can use AI-assisted development in real projects.',
-    date: 'January 2026 - Present',
+    eventName: 'Bot Ambassador SpaceXSI',
+    brief: 'Ambassador work covering Cursor and Grok Bot with the SpaceXSI Jakarta community, sharing agentic coding practices, personal AI assistant workflows, and practical ways builders can use AI tools in real projects.',
+    date: 'Current',
     type: 'voluntary',
     entryKind: 'ambassador',
+    calendar: { name: 'SpaceXSI Jakarta', url: 'https://luma.com/spacexai-jakarta' },
+    fragmentAliases: ['22'],
     links: {
-      website: 'https://cursor.com',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
     },
   },
   {
     id: '19',
     eventName: 'MiniMax Developer Ambassador',
-    brief: 'Developer ambassador work for MiniMax, helping builders understand AI development workflows, product capabilities, and practical adoption through community sharing.',
-    date: 'December 2025 - Present',
+    brief: 'Developer ambassador work for MiniMax, where I helped builders understand AI development workflows, product capabilities, and practical adoption through community sharing.',
+    date: 'December 2025 · 6 months',
     type: 'voluntary',
     entryKind: 'ambassador',
     links: {
       website: 'https://www.minimax.io',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
-    },
-  },
-  {
-    id: '22',
-    eventName: 'SpaceXAI Ambassador',
-    brief: 'Listed as SpaceXAI Ambassador on the Grok Bot Meetup Jakarta event page (4 October 2026).',
-    date: '',
-    type: 'voluntary',
-    entryKind: 'ambassador',
-    links: {
-      website: 'https://luma.com/spacexai-zb6b',
     },
   },
   {
