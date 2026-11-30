@@ -103,7 +103,6 @@ Cara Mengganti versi Node
 nvm use 14 
 ```
 
-#   
 Conclusion
 
 NVM Memudahkan kita dalam menggunakan node untuk setiap Web Apps yang memiliki dependencies yang berbeda beda tanpa perlu install dan uninstall node kita.

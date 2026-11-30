@@ -64,7 +64,6 @@ Budibase memberikan beberapa contoh Web Apps yang mampu didevelop dengan menggun
 
 Contoh diatas merupakan dashboard untuk Car Rental Admin Panel Template [https://ikhlas.budibase.app/app/appcar-rental-admin-panel-1](https://ikhlas.budibase.app/app/appcar-rental-admin-panel-1?ref=blog.naufaldi.com)
 
-##   
 **Menggunakan Budibase sebagai Solusi**
 
 Budibase memiliki fokus untuk membuat sebuah Web Apps yang cukup cepat dimana dengan drag and drop, integrasi dengan API yang sudah ada, atau integrasi dengan data yang lain dan dengan tampilan UI Budibase yang cukup sederhana, maka kita bisa membuat Web Apps yang cukup kompleks dengan Budibase.
@@ -75,7 +74,6 @@ Bahkan kalau kita menggunakan database yang dimiliki sama budibase, budibase aka
 
 Contohnya bisa dilihat divideo Official Budibase dibawah ini
 
-##   
 **Next Step After Budibase**
 
 Harusnya, low-code platform bukanlah sebuah solusi akhir apabila Web Apps yang dibangun cukup kompleks. Namun, apabila hanya digunakan untuk internal, jumlah user sedikit, dan selama Budibase mampu mengcover segala kebutuhan kita. Maka cukup menggunakan Budibase.
