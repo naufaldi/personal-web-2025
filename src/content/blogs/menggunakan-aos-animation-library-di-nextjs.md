@@ -18,7 +18,7 @@ Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps N
 
 > **[Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.](https://crypto-landingpage.vercel.app/?ref=blog.naufaldi.com)**
 >
-> Niko Christi, Accountant - Morkisa (Coinbase)
+> Dipa Inhouse
 >
 > Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.
 

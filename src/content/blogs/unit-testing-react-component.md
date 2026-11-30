@@ -91,7 +91,7 @@ Unit Test lebih murah dan cepat, End-to-end lebih mahal dan lambat(proses test l
 
 > **[Write tests. Not too many. Mostly integration.](https://kentcdodds.com/blog/write-tests?ref=blog.naufaldi.com)**
 >
-> Guillermo Rauch rauchg
+> Kent C. Dodds
 >
 > \[Guillermo Rauch\](https://twitter.com/rauchg) \[tweeted\](https://twitter.com/rauchg/status/807626710350839808) this a while back. Let’s take a dive into what it means.
 
