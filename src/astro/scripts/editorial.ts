@@ -2,6 +2,8 @@ import { isModifierOnlyKey, isNativeLinkAction, reflow, setDisclosure, settleMot
 import { decodeFragment } from './fragments'
 const root = document.querySelector<HTMLElement>('[data-editorial]')
 if (root) {
+  const main = root.querySelector<HTMLElement>('main')
+  const controls = root.querySelector<HTMLElement>('.editorial-controls')
   const board = root.querySelector<HTMLElement>('[data-board]')!
   const directory = root.querySelector<HTMLElement>('[data-directory]')!
   const toggle = root.querySelector<HTMLAnchorElement>('[data-view-toggle]')!
@@ -11,6 +13,12 @@ if (root) {
   const filterButtons = [...root.querySelectorAll<HTMLElement>('[data-editorial-filter]')]
   const categories = new Set(filterButtons.map(button => button.dataset.editorialFilter ?? ''))
   const isProjectsArchive = location.pathname.replace(/\/$/, '') === '/projects'
+  function syncControlsHeight() {
+    if (!main || !controls) return
+    const height = Math.ceil(controls.getBoundingClientRect().height)
+    if (height > 0) main.style.setProperty('--editorial-controls-height', `${height}px`)
+  }
+  if (controls && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncControlsHeight).observe(controls)
   let returnTarget: HTMLElement | null = null
   let category = 'All'
   let query = ''
@@ -97,6 +105,7 @@ if (root) {
   }
   directory.hidden = true
   root.querySelectorAll<HTMLElement>('[data-editorial-filters]').forEach(el => { el.hidden = false })
+  syncControlsHeight()
   function view(index: boolean, animate = false) {
     if (board.hidden === index) return
     settleExits()

@@ -8,7 +8,7 @@
   }
   html[data-collection-site] .collection-header { margin-bottom: 12px; gap: 8px; }
   html[data-collection-site] .collection-layout > main { min-height: 0; min-width: 0; overflow: auto; scrollbar-gutter: stable; padding-inline: 8px; scroll-padding-block: 16px; }
-  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px 84px; }
+  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px calc(var(--editorial-controls-height, 112px) + 24px); }
   html[data-collection-site] main:has(> :is(.collection-canvas, [data-board], .photography-grid)) { display: flex; flex-direction: column; }
   html[data-collection-site] main > :is(.editorial-controls, .editorial-index, [data-empty]) { flex: none; }
   html[data-collection-site] [data-editorial] > main > [data-board] { order: 1; }

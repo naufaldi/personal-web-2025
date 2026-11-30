@@ -20,7 +20,7 @@ function evaluate<T>(script: string): T {
   return (JSON.parse(browser('eval', script, '--json')) as { data: { result: T } }).data.result
 }
 afterAll(() => {
-  Bun.spawnSync(['agent-browser', '--session', 'faldi-collection-geometry', 'close'], { stdout: 'pipe', stderr: 'pipe' })
+  Bun.spawnSync([browserCommand(), '--session', 'faldi-collection-geometry', 'close'], { stdout: 'pipe', stderr: 'pipe' })
 })
 type Geometry = {
   navBottom: number
@@ -419,3 +419,188 @@ test('compact screens keep controls above content in both board and index views 
     }
   }
 }, 180000)
+
+type FocusBounds = {
+  tag: string
+  text: string
+  inControls: boolean
+  rectTop: number
+  rectBottom: number
+  focusTop: number
+  focusBottom: number
+  controlsTop: number
+  controlsHeight: number
+  scrollPaddingBottom: number
+}
+
+const focusBoundsScript = `(() => {
+  const el = document.activeElement;
+  const main = document.querySelector('main');
+  const controls = document.querySelector('.editorial-controls');
+  const r = el.getBoundingClientRect();
+  const cs = getComputedStyle(el);
+  const ow = cs.outlineStyle === 'none' ? 0 : (parseFloat(cs.outlineWidth) || 0);
+  const oo = cs.outlineStyle === 'none' ? 0 : (parseFloat(cs.outlineOffset) || 0);
+  const cr = controls.getBoundingClientRect();
+  return {
+    tag: el.tagName,
+    text: (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 60),
+    inControls: controls.contains(el),
+    rectTop: r.top,
+    rectBottom: r.bottom,
+    focusTop: r.top - oo - ow,
+    focusBottom: r.bottom + oo + ow,
+    controlsTop: cr.top,
+    controlsHeight: cr.height,
+    scrollPaddingBottom: parseFloat(getComputedStyle(main).scrollPaddingBottom) || 0,
+  };
+})()`
+
+function expectFocusAboveToolbar(label: string) {
+  const bounds = evaluate<FocusBounds>(focusBoundsScript)
+  expect(bounds.inControls).toBe(false)
+  expect({
+    label,
+    tag: bounds.tag,
+    focusBottom: Number(bounds.focusBottom.toFixed(1)),
+    controlsTop: Number(bounds.controlsTop.toFixed(1)),
+    controlsHeight: Number(bounds.controlsHeight.toFixed(1)),
+    scrollPaddingBottom: bounds.scrollPaddingBottom,
+    occluded: bounds.focusBottom > bounds.controlsTop + 0.5,
+  }).toMatchObject({ occluded: false })
+  return bounds
+}
+
+test('sticky desktop toolbar never occludes focused index rows, expanded links, or filtered board links on Tab/Shift+Tab', () => {
+  // 1. Writing (/blogs) at 1024x768 where the toolbar wraps to 2 rows (112px)
+  browser('set', 'viewport', '1024', '768')
+  open('/blogs')
+  browser('click', '[data-view-toggle]')
+  browser('wait', '150')
+  evaluate(`document.querySelector('[data-record]:not([hidden]) summary').focus()`)
+  let expandedBlogs = false
+  for (let i = 0; i < 10; i++) {
+    const b = expectFocusAboveToolbar(`/blogs 1024x768 Tab#${i}`)
+    expect(b.controlsHeight).toBeGreaterThan(84)
+    expect(b.scrollPaddingBottom).toBeGreaterThanOrEqual(b.controlsHeight + 16)
+    if (!expandedBlogs && b.tag === 'SUMMARY' && b.rectBottom > b.controlsTop - 160) {
+      browser('press', 'Enter')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/blogs 1024x768 expanded summary #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/blogs 1024x768 expanded link #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/blogs 1024x768 next summary after expanded #${i}`)
+      browser('press', 'Shift+Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/blogs 1024x768 Shift+Tab to expanded link #${i}`)
+      browser('press', 'Shift+Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/blogs 1024x768 Shift+Tab to expanded summary #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '80')
+      browser('press', 'Tab')
+      browser('wait', '80')
+      expandedBlogs = true
+    } else {
+      browser('press', 'Tab')
+      browser('wait', '100')
+    }
+  }
+  expect(expandedBlogs).toBe(true)
+
+  // 2. Projects (/projects) at short desktop height (1280x550)
+  browser('set', 'viewport', '1280', '550')
+  open('/projects')
+  browser('click', '[data-view-toggle]')
+  browser('wait', '150')
+  evaluate(`document.querySelector('[data-record]:not([hidden]) summary').focus()`)
+  let expandedProjects = false
+  for (let i = 0; i < 8; i++) {
+    const b = expectFocusAboveToolbar(`/projects 1280x550 Tab#${i}`)
+    if (!expandedProjects && b.tag === 'SUMMARY' && b.rectBottom > b.controlsTop - 160) {
+      browser('press', 'Enter')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/projects 1280x550 expanded summary #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/projects 1280x550 expanded link #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/projects 1280x550 next summary after expanded #${i}`)
+      browser('press', 'Shift+Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/projects 1280x550 Shift+Tab to expanded link #${i}`)
+      browser('press', 'Shift+Tab')
+      browser('wait', '120')
+      expectFocusAboveToolbar(`/projects 1280x550 Shift+Tab to expanded summary #${i}`)
+      browser('press', 'Tab')
+      browser('wait', '80')
+      browser('press', 'Tab')
+      browser('wait', '80')
+      expandedProjects = true
+    } else {
+      browser('press', 'Tab')
+      browser('wait', '100')
+    }
+  }
+  expect(expandedProjects).toBe(true)
+
+  // 3. Overflowing filtered board traversal on wrapped toolbar (/blogs Technical @ 1024x768) and short desktop (/speaker Workshops @ 1280x550)
+  for (const { path, filter, w, h } of [
+    { path: '/blogs', filter: 'Technical', w: 1024, h: 768 },
+    { path: '/speaker', filter: 'Workshops', w: 1280, h: 550 },
+  ]) {
+    browser('set', 'viewport', String(w), String(h))
+    open(path)
+    evaluate(`document.querySelector('[data-editorial-filter="${filter}"]').click()`)
+    browser('wait', '150')
+    const linkCount = evaluate<number>(`[...document.querySelectorAll('[data-board] a')].filter(a => a.offsetParent !== null).length`)
+    expect(linkCount).toBeGreaterThan(0)
+    evaluate(`[...document.querySelectorAll('[data-board] a')].filter(a => a.offsetParent !== null)[0].focus()`)
+    for (let i = 0; i < linkCount; i++) {
+      expectFocusAboveToolbar(`${path} (${filter}) ${w}x${h} board Tab#${i}`)
+      if (i + 1 < linkCount) {
+        browser('press', 'Tab')
+        browser('wait', '100')
+      }
+    }
+  }
+}, 120000)
+
+test('no-JS native #index link stays reachable and scrolls index heading above sticky toolbar', () => {
+  browser('network', 'route', '**/*.js', '--abort')
+  try {
+    for (const [path, w, h] of [['/blogs', 1024, 768], ['/projects', 1280, 550]] as const) {
+      browser('set', 'viewport', String(w), String(h))
+      open(path)
+      const hit = evaluate<{ hitMatches: boolean; jsHidden: boolean }>(`(() => {
+        const toggle = document.querySelector('[data-view-toggle]');
+        const r = toggle.getBoundingClientRect();
+        const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return {
+          hitMatches: toggle.contains(el),
+          jsHidden: Boolean(document.querySelector('[data-editorial-filters]')?.hidden),
+        };
+      })()`)
+      expect(hit).toEqual({ hitMatches: true, jsHidden: true })
+
+      browser('click', '[data-view-toggle]')
+      browser('wait', '150')
+      const landed = evaluate<{ hash: string; visibleAboveToolbar: boolean }>(`(() => {
+        const main = document.querySelector('main').getBoundingClientRect();
+        const controls = document.querySelector('.editorial-controls').getBoundingClientRect();
+        const heading = document.querySelector('#index h2').getBoundingClientRect();
+        return {
+          hash: location.hash,
+          visibleAboveToolbar: heading.top >= main.top && heading.bottom <= controls.top,
+        };
+      })()`)
+      expect(landed).toEqual({ hash: '#index', visibleAboveToolbar: true })
+    }
+  } finally {
+    browser('network', 'unroute', '**/*.js')
+  }
+}, 60000)
