@@ -60,3 +60,14 @@
 .event-gallery .media-frame { aspect-ratio: 4 / 3; }
 .event-gallery figcaption { margin-top: 12px; }
 @media (max-width: 47.999rem) { .event-gallery { grid-template-columns: 1fr; } }
+
+.entry-kind-ambassador { color: var(--color-vermilion); font-weight: 600; }
+.entry-kind-hosted { color: var(--color-ink); font-weight: 600; }
+.index-title-group { display: flex; flex-direction: column; gap: 4px; }
+.index-relation { color: var(--color-ink-muted); }
+.entry-relation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: var(--color-ink-muted); }
+.entry-relation .editorial-link { margin-top: 0; margin-right: 0; color: var(--color-ink); }
+.entry-relations { margin-block: 16px; padding-top: 12px; border-top: 1px solid var(--color-hairline); }
+.entry-relations > p { margin-bottom: 4px; color: var(--color-ink-muted); }
+.entry-relation-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; }
+.entry-relation-list .editorial-link { margin-top: 0; margin-right: 0; }
