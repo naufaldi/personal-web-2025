@@ -89,6 +89,32 @@ test('reading scroll, section tracking, history, and hash navigation use the mai
   expect(evaluate<boolean>(`scrollY === 0`)).toBe(true)
 })
 
+for (const [width, height] of [[1280, 720], [1440, 900], [1920, 1080]]) {
+  test(`sticky desktop contents stays inside the main scroller at ${width}x${height}`, () => {
+    browser('set', 'viewport', String(width), String(height))
+    for (const path of ['/blogs/k3s-compromise-incident-report', '/blogs/competitive-programming-for-software-engineer']) {
+      browser('open', origin + path)
+      const result = evaluate<{ fits: boolean; lastHit: boolean; currentVisible: boolean }>(`(async () => {
+        await document.fonts.ready;
+        const main = document.querySelector('main'), toc = document.querySelector('.reading-toc');
+        main.scrollTop = (main.scrollHeight - main.clientHeight) * 0.6;
+        await new Promise(resolve => setTimeout(resolve, 250));
+        const visibleBottom = main.getBoundingClientRect().top + main.clientHeight;
+        const box = toc.getBoundingClientRect();
+        const current = toc.querySelector('[aria-current]').getBoundingClientRect();
+        toc.scrollTop = toc.scrollHeight;
+        const last = [...toc.querySelectorAll('a')].at(-1), rect = last.getBoundingClientRect();
+        return {
+          fits: box.bottom <= visibleBottom + 1,
+          lastHit: rect.bottom <= visibleBottom + 1 && document.elementFromPoint(rect.left + 8, rect.top + rect.height / 2)?.closest('a') === last,
+          currentVisible: current.top >= box.top - 1 && current.bottom <= box.bottom + 1,
+        };
+      })()`)
+      expect({ path, ...result }).toEqual({ path, fits: true, lastHit: true, currentVisible: true })
+    }
+  }, 60000)
+}
+
 test('compact reading contents starts closed while no-JS navigation remains available', () => {
   browser('set', 'viewport', '390', '740')
   browser('open', origin + '/blogs/state-management-in-reactjs')
