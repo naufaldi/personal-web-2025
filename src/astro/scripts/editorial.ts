@@ -5,6 +5,7 @@ if (root) {
   const board = root.querySelector<HTMLElement>('[data-board]')!
   const directory = root.querySelector<HTMLElement>('[data-directory]')!
   const toggle = root.querySelector<HTMLAnchorElement>('[data-view-toggle]')!
+  const toggleLabel = toggle.querySelector<HTMLElement>('[data-view-toggle-label]') ?? toggle
   const status = root.querySelector<HTMLElement>('[data-editorial-status]')!
   const records = [...root.querySelectorAll<HTMLDetailsElement>('[data-record]')]
   const filterButtons = [...root.querySelectorAll<HTMLElement>('[data-editorial-filter]')]
@@ -102,7 +103,7 @@ if (root) {
     reflow([...features, ...records], animate, () => {
       board.hidden = index
       directory.hidden = !index
-      toggle.textContent = index ? 'Back to collection ↗' : 'Open index ↗'
+      toggleLabel.textContent = index ? '← Back to collection' : 'Open index ↗'
       toggle.setAttribute('aria-expanded', String(index))
       status.textContent = index ? 'Index view.' : 'Collection view.'
       updateEmpty()
