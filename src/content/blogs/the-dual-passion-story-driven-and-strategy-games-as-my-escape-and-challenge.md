@@ -66,29 +66,3 @@ The reason I love strategy games is not just for the gameplay but for the lesson
 Yet, there’s a downside. Sometimes, I get too obsessed. It turns into an addiction or even feels like a chore. I find myself constantly chasing big achievements in the game, which can drain the fun out of it. I become so focused on not losing that it almost feels like a curse—it's no longer enjoyable, but I still feel compelled to achieve something.
 
 Isn’t that ironic?
-
-Bagikan[](https://twitter.com/share?text=The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge&url=https://blog.naufaldi.com/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge//&title=The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge "LinkedIn")[](/cdn-cgi/l/email-protection#6e511d1b0c040b0d1a533a060b4e2a1b0f024e3e0f1d1d070100544e3d1a011c17432a1c07180b004e0f000a4e3d1a1c0f1a0b09174e290f030b1d4e0f1d4e23174e2b1d0d0f1e0b4e0f000a4e2d060f02020b00090b480f031e550c010a1753061a1a1e5441410c02010940080f020a0740161714411a060b430a1b0f02431e0f1d1d070100431d1a011c17430a1c07180b00430f000a431d1a1c0f1a0b091743090f030b1d430f1d430317430b1d0d0f1e0b430f000a430d060f02020b00090b41 "Email")
-
-Topik [Culture](/tag/culture/) [Story](/tag/story/)
-
-[
-
-## NextJS Leaflet : Adding Geoman to Leaflet
-
-Geoman is a powerful library that enables the creation and editing of…
-
-27 Sep 2024
-
-
-
-](/nextjs-leaflet-add-geoman/)[
-
-## Reflection on a Senior Frontend Engineer Interview
-
-Of course, everything failed, even because the recruiter froze hiring or the…
-
-02 Apr 2024
-
-
-
-](/reflection-interview-senior-frontend-engineer/)

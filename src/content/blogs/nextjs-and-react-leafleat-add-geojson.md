@@ -326,29 +326,3 @@ Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by 
 ![Image](https://opengraph.githubassets.com/4e3b0e572b945670ea94885b3785aa558f395990615d44c86dcc5b9ce4754994/naufaldi/nextjs-leaflet)
 
 ](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/geojson/index.tsx?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=NextJS and React Leafleat : Add GeoJSON&url=https://blog.naufaldi.com/geojson-leafleat-add-geojson/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/geojson-leafleat-add-geojson/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/geojson-leafleat-add-geojson//&title=NextJS and React Leafleat : Add GeoJSON "LinkedIn")[](/cdn-cgi/l/email-protection#9fa0eceafdf5fafceba2d1fae7ebd5ccbffef1fbbfcdfafefcebbfd3fafef9f3fafeebbfa5bfdefbfbbfd8faf0d5ccd0d1b9fef2efa4fdf0fbe6a2f7ebebefa5b0b0fdf3f0f8b1f9fef3fbf6b1e7e6e5b0f8faf0f5ecf0f1b2f3fafef9f3fafeebb2fefbfbb2f8faf0f5ecf0f1b0 "Email")
-
-Topik [Documentation](/tag/documentation/) [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/) [Getting Started](/tag/getting-started/)
-
-[
-
-## Reflection on a Senior Frontend Engineer Interview
-
-Of course, everything failed, even because the recruiter froze hiring or the…
-
-02 Apr 2024
-
-
-
-](/reflection-interview-senior-frontend-engineer/)[
-
-## Technical Guide : Setup NextJS with Leaflet
-
-Setup NextJS you can create next js with create-next-js-app npx create-next-app nextjs-leaflet…
-
-04 Jan 2024
-
-
-
-](/technical-guide-setup-nextjs-with-leaflet/)

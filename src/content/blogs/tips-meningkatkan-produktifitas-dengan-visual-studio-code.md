@@ -123,29 +123,3 @@ Sebenarnya untuk meningkatkan produktivitas lebih baik menggunakan banyak eksten
 ](https://karyakarsa.com/naufaldisatriya/kursus-pengen?ref=blog.naufaldi.com)
 
 karena salah satu kehebatan VSCode itu di extension dan eksistem yang benar-benar mendukung untuk "melakukan segala sesuatu di text editor".
-
-Bagikan[](https://twitter.com/share?text=Tips Meningkatkan Produktifitas dengan Visual Studio Code&url=https://blog.naufaldi.com/tips-meningkatkan-produktifitas-dengan-visual-studio-code/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/tips-meningkatkan-produktifitas-dengan-visual-studio-code/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/tips-meningkatkan-produktifitas-dengan-visual-studio-code//&title=Tips Meningkatkan Produktifitas dengan Visual Studio Code "LinkedIn")[](/cdn-cgi/l/email-protection#fdc28e889f97989e89c0a9948d8eddb0989394939a969c89969c93ddad8f9299889689949b94899c8edd9998939a9c93ddab948e889c91ddae8988999492ddbe929998db9c908dc69f929984c09589898dc7d2d29f91929ad39b9c919994d3858487d289948d8ed090989394939a969c89969c93d08d8f9299889689949b94899c8ed09998939a9c93d08b948e889c91d08e8988999492d09e929998d2 "Email")
-
-Topik
-
-[
-
-## Rekomendasi Library React untuk Membuat Table
-
-Beberapa waktu lalu, saya mendapatkan tugas untuk bisa memvisualisasi data dari Backend…
-
-06 Jan 2022
-
-
-
-](/rekomendasi-library-react-untuk-membuat-table/)[
-
-## Menggunakan Debian Package / PPA daripada Snap Package
-
-Beberapa waktu lalu saat saya menggunakan ubuntu, saya mencoba untuk melakukan install…
-
-18 Okt 2021
-
-
-
-](/menggunakan-deb-ppa-daripada-snapd/)

@@ -132,29 +132,3 @@ Recruitment should be based on skill, not superstition. Decisions should reflect
 If you know a good candidate , someone you’ve worked with, someone whose performance you’ve seen firsthand, lift them up. Recommend them. Speak up not because of how they look or some vague "energy," but because you know how they work. That’s how meritocracy is built: on real experience, not mystic filters.
 
 Keep sharing. Keep telling the truth. But let’s stop accepting bad practices as “just how it is.” Let’s raise the bar, because if we all do our part, we all move better.
-
-Bagikan[](https://twitter.com/share?text=Share the Truth, Don’t Normalize the Problem&url=https://blog.naufaldi.com/share-the-truth-dont-normalize-the-problem/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/share-the-truth-dont-normalize-the-problem/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/share-the-truth-dont-normalize-the-problem//&title=Share the Truth, Don’t Normalize the Problem "LinkedIn")[](/cdn-cgi/l/email-protection#1f206c6a7d757a7c6b224c777e6d7a3f6b777a3f4b6d6a6b77333f5b7071fd9f866b3f51706d727e7376657a3f6b777a3f4f6d707d737a72397e726f247d707b6622776b6b6f2530307d73707831797e737b7631676665306c777e6d7a326b777a326b6d6a6b77327b70716b3271706d727e7376657a326b777a326f6d707d737a7230 "Email")
-
-Topik [Culture](/tag/culture/) [Opini](/tag/opini/) [Insight](/tag/insight/)
-
-[
-
-## Building Strong Relationships with Your Engineering Manager (From a Developer’s Perspective)
-
-There’s still too little discussion about how to effectively work with…
-
-13 Jun 2025
-
-
-
-](/relationship-with-engineer-manager/)[
-
-## From Fetcher Function to Custom Hook: A Practical Guide with React Query
-
-1\. Introduction Data fetching in React often starts simple. A classic example…
-
-13 Mei 2025
-
-
-
-](/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-quer/)

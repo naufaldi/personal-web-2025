@@ -65,29 +65,3 @@ Core concepts
 \[Cooming Soon\]
 
 # Example Leaflet :
-
-Bagikan[](https://twitter.com/share?text=Unveiling the Power of Leaflet: A Frontend Engineer's Guide to Interactive Maps&url=https://blog.naufaldi.com/introduction-to-leaflet/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/introduction-to-leaflet/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/introduction-to-leaflet//&title=Unveiling the Power of Leaflet: A Frontend Engineer's Guide to Interactive Maps "LinkedIn")[](/cdn-cgi/l/email-protection#6f501c1a0d050a0c1b523a01190a06030601084f1b070a4f3f00180a1d4f00094f230a0e09030a1b554f2e4f291d00011b0a010b4f2a010806010a0a1d494c175d58541c4f281a060b0a4f1b004f26011b0a1d0e0c1b06190a4f220e1f1c490e021f540d000b1652071b1b1f5540400d03000841090e030b06411716154006011b1d000b1a0c1b060001421b0042030a0e09030a1b40 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Documentation](/tag/documentation/) [Insight](/tag/insight/)
-
-[
-
-## Technical Guide : Setup NextJS with Leaflet
-
-Setup NextJS you can create next js with create-next-js-app npx create-next-app nextjs-leaflet…
-
-04 Jan 2024
-
-
-
-](/technical-guide-setup-nextjs-with-leaflet/)[
-
-## Understanding Guard Clauses in Frontend Development: Enhancing Code Readability and Efficiency
-
-A programming pattern that I've recently come to understand better…
-
-16 Nov 2023
-
-
-
-](/guard-clause-programming-pattern/)

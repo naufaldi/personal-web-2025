@@ -143,29 +143,3 @@ Finally, we integrate the `AddGeomanControls` function into the map component:
 You can find the full example code [here on GitHub](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/components/maps-geoman/index.tsx?ref=blog.naufaldi.com).
 
 That’s it for this simple tutorial on integrating Geoman. In the next part, we’ll cover how to create dynamic maps and save the drawn shapes to a database.
-
-Bagikan[](https://twitter.com/share?text=NextJS Leaflet : Adding Geoman to Leaflet&url=https://blog.naufaldi.com/nextjs-leaflet-add-geoman/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/nextjs-leaflet-add-geoman/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/nextjs-leaflet-add-geoman//&title=NextJS Leaflet : Adding Geoman to Leaflet "LinkedIn")[](/cdn-cgi/l/email-protection#f8c78b8d9a929d9b8cc5b69d808cb2abd8b49d999e949d8cd8c2d8b99c9c91969fd8bf9d97959996d88c97d8b49d999e949d8cde999588c39a979c81c5908c8c88c2d7d79a94979fd69e99949c91d6808182d7969d808c928bd5949d999e949d8cd5999c9cd59f9d97959996d7 "Email")
-
-Topik [Documentation](/tag/documentation/) [NextJS](/tag/nextjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## How to Approach Code Optimization Questions in Interviews: A Frontend Engineer's Guide
-
-Recently, during an interview, I was asked a question that caught me…
-
-07 Okt 2024
-
-
-
-](/guide-to-code-optimization-questions-for-frontend-engineers/)[
-
-## The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge
-
-Currently, there are two types of games that I enjoy: \* Story-driven Games…
-
-26 Sep 2024
-
-
-
-](/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge/)

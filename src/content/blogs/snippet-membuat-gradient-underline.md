@@ -29,29 +29,3 @@ Jangan lupa memberikan property `content` dan `width` untuk lebar `background` s
 Kodenya bisa teman-teman dapatkan di tautan codepen diatas. Semoga membantu!
 
 > [Gradient Underlines](https://css-tricks.com/snippets/css/gradient-underlines/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Snippet Membuat Gradient Underline&url=https://blog.naufaldi.com/membuat-gradient-underline/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membuat-gradient-underline/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membuat-gradient-underline//&title=Snippet Membuat Gradient Underline "LinkedIn")[](/cdn-cgi/l/email-protection#39064a4c5b535c5a4d046a575049495c4d19745c545b4c584d197e4b585d505c574d196c575d5c4b5550575c1f585449025b565d4004514d4d490316165b55565e175f58555d501741404316545c545b4c584d145e4b585d505c574d144c575d5c4b5550575c16 "Email")
-
-Topik [CSS](/tag/css/) [Tutorial](/tag/tutorial/) [Snippet](/tag/snippet/)
-
-[
-
-## Menggunakan AOS Animation Library di NextJS
-
-Problem Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps…
-
-22 Jun 2021
-
-
-
-](/menggunakan-wowjs-dan-anime/)[
-
-## Add Meta Description on NextJS
-
-Meta description adalah salah satu hal yang cukup vital dalam dunia website,…
-
-18 Jun 2021
-
-
-
-](/add-meta-description-on-nextjs/)

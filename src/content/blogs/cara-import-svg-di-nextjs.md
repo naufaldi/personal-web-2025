@@ -163,29 +163,3 @@ How to import SVGs into your NextJS TypeScript project using a custom babel or w
 ![Image](https://miro.medium.com/max/1200/0*Sc5mz4SGyfftQeb_)
 
 ](https://medium.com/frontend-digest/how-to-import-svgs-into-nextjs-8ec6100e613f?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Cara Import SVG di NextJS&url=https://blog.naufaldi.com/cara-import-svg-di-nextjs/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-import-svg-di-nextjs/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-import-svg-di-nextjs//&title=Cara Import SVG di NextJS "LinkedIn")[](/cdn-cgi/l/email-protection#83bcf0f6e1e9e6e0f7bec0e2f1e2a3caeef3ecf1f7a3d0d5c4a3e7eaa3cde6fbf7c9d0a5e2eef3b8e1ece7fabeebf7f7f3b9acace1efece4ade5e2efe7eaadfbfaf9ace0e2f1e2aeeaeef3ecf1f7aef0f5e4aee7eaaeede6fbf7e9f0ac "Email")
-
-Topik
-
-[
-
-## Seputar Custom Scrollbar CSS pada Firefox dan Chrome
-
-Problem Desainer merekomendasikan untuk melakukan custom scrollbar pada salah satu desain di…
-
-23 Nov 2020
-
-
-
-](/seputar-custom-scrollbar/)[
-
-## Membuat Redirect dengan OnClick / After Event di React
-
-Permasalahan Pernah tidak, memiliki sebuah element yang telah dibuat sedemikian rupa, ternyata…
-
-14 Nov 2020
-
-
-
-](/membuat-redirect-onclick-routes/)

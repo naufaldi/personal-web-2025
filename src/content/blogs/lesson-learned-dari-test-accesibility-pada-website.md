@@ -110,29 +110,3 @@ Web Accessibility Initiative (WAI)W3C Web Accessibility Initiative (WAI)
 ![Image](https://www.w3.org/WAI/assets/images/social-sharing-default.jpg)
 
 ](https://www.w3.org/WAI/WCAG2AA-Conformance?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Lesson Learned dari Test Accesibility pada Website&url=https://blog.naufaldi.com/lesson-learned-dari-test-accesibility-pada-website/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/lesson-learned-dari-test-accesibility-pada-website/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/lesson-learned-dari-test-accesibility-pada-website//&title=Lesson Learned dari Test Accesibility pada Website "LinkedIn")[](/cdn-cgi/l/email-protection#dee1adabbcb4bbbdaae392bbadadb1b0fe92bbbfacb0bbbafebabfacb7fe8abbadaafe9fbdbdbbadb7bcb7b2b7aaa7feaebfbabffe89bbbcadb7aabbf8bfb3aee5bcb1baa7e3b6aaaaaee4f1f1bcb2b1b9f0b8bfb2bab7f0a6a7a4f1b2bbadadb1b0f3b2bbbfacb0bbbaf3babfacb7f3aabbadaaf3bfbdbdbbadb7bcb7b2b7aaa7f3aebfbabff3a9bbbcadb7aabbf1 "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Insight](/tag/insight/)
-
-[
-
-## Mencegah Scrolling Saat Modal Terbuka
-
-Permasalahan : Permasalahan yang saya alami adalah ketika membuat sebuah fitur pada landingpage,…
-
-23 Des 2020
-
-
-
-](/prevent-scrolling-when-modal-open/)[
-
-## Membuat Reusable Component dengan Menggunakan TailwindCSS dan Classnames di ReactJS
-
-Pranala Sering kali, ketika kita mengerjakan sebuah website maka kita akan mendapati…
-
-03 Des 2020
-
-
-
-](/membuat-reusable-component-dengan-menggunakan-tailwind-dan-classnames/)

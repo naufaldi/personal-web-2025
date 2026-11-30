@@ -93,29 +93,3 @@ Tulisan kali ini kayaknya santai aja ya, berawal dari tweet-nya bang DimasWibowo
 Semua teknik tentu saja ada kekurangan dan kelebihan, sehingga bijak untuk kita memilih mana diantara beberapa teknik yang ada untuk digunakan, asalkan sudah ada kesepakatan antara pengembang, desainer dan client.
 
 Semoga membantu!
-
-Bagikan[](https://twitter.com/share?text=Pattern Blur Image, memilih antara SVG atau PNG&url=https://blog.naufaldi.com/pattern-blur-memilih-antara-svg-atau-png/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/pattern-blur-memilih-antara-svg-atau-png/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/pattern-blur-memilih-antara-svg-atau-png//&title=Pattern Blur Image, memilih antara SVG atau PNG "LinkedIn")[](/cdn-cgi/l/email-protection#56692523343c3335226b0637222233243876143a2324761f3b3731337a763b333b3f3a3f3e763738223724377605001176372237237606181170373b266d3439322f6b3e2222266c7979343a39317830373a323f782e2f2c79263722223324387b343a23247b3b333b3f3a3f3e7b3738223724377b2520317b372237237b26383179 "Email")
-
-Topik [CSS](/tag/css/) [Insight](/tag/insight/)
-
-[
-
-## Meningkatkan Readability pada Kode
-
-Ketika berkolaborasi dengan pemrogram yang lain, kita harus bisa memahami kode yang…
-
-06 Okt 2021
-
-
-
-](/meningkatkan-readability-pada-kode/)[
-
-## Menggunakan AOS Animation Library di NextJS
-
-Problem Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps…
-
-22 Jun 2021
-
-
-
-](/menggunakan-wowjs-dan-anime/)

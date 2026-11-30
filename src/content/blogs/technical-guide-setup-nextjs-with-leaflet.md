@@ -200,29 +200,3 @@ Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by 
 ![Image](https://opengraph.githubassets.com/cecda923488aa4db32699a054986deed9a23cf5b1d203bbd2319a4e1cee857ad/naufaldi/nextjs-leaflet)
 
 ](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/home/index.tsx?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Technical Guide : Setup NextJS with Leaflet&url=https://blog.naufaldi.com/technical-guide-setup-nextjs-with-leaflet/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/technical-guide-setup-nextjs-with-leaflet/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/technical-guide-setup-nextjs-with-leaflet//&title=Technical Guide : Setup NextJS with Leaflet "LinkedIn")[](/cdn-cgi/l/email-protection#e4db9791868e818790d9b081878c8a8d878588c4a3918d8081c4dec4b781909194c4aa819c90aeb7c4938d908cc4a8818582888190c2858994df868b809dd98c909094decbcb86888b83ca828588808dca9c9d9ecb9081878c8a8d878588c983918d8081c99781909194c98a819c908e97c9938d908cc988818582888190cb "Email")
-
-Topik [Getting Started](/tag/getting-started/) [NextJS](/tag/nextjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## NextJS and React Leafleat : Add GeoJSON
-
-After posting about how to add leafleat in NextJS, in this tutorial…
-
-16 Jan 2024
-
-
-
-](/geojson-leafleat-add-geojson/)[
-
-## Unveiling the Power of Leaflet: A Frontend Engineer's Guide to Interactive Maps
-
-Are you a frontend engineer looking to add interactive maps to your…
-
-30 Nov 2023
-
-
-
-](/introduction-to-leaflet/)

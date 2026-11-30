@@ -102,29 +102,3 @@ Itu hal yang harus kita pikirkan dalam pembuatan Web Apps berbasis ReactJS. Kare
 * * *
 
 Yah, itu aja sih curhatanku mengenai  **_tantangan dan kesulitan sebagai pengembang antarmuka_** , mungkin bagi sebagian orang apa yang saya rasakan ini bukan kesulitan. Namun, setidaknya hal hal tersebutlah yang harus kita antisipasi di proyek - proyek selanjutnya. Setidaknya, saya harus bisa belajar dari masalah tersebut.
-
-Bagikan[](https://twitter.com/share?text=Tantangan dan Kesulitan sebagai Frontend Dev&url=https://blog.naufaldi.com/tantangan-sebagai-frontend-dev/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/tantangan-sebagai-frontend-dev/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/tantangan-sebagai-frontend-dev//&title=Tantangan dan Kesulitan sebagai Frontend Dev "LinkedIn")[](/cdn-cgi/l/email-protection#e3dc90968189868097deb7828d97828d84828dc387828dc3a88690968f8a97828dc39086818284828ac3a5918c8d97868d87c3a78695c5828e93d8818c879ade8b979793d9cccc818f8c84cd85828f878acd9b9a99cc97828d97828d84828dce9086818284828ace85918c8d97868d87ce878695cc "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## Harus ya, mahir menuliskan kode?
-
-Disclaimer : Saya tidak memiliki data real mengenai lulusan IT yang bekerja sebagai…
-
-30 Sep 2020
-
-
-
-](/harus-mahir-menuliskan-kode/)[
-
-## Murahnya Biaya Desain dan Pembuatan Aplikasi
-
-"Desain doang pamflet, sehari jadi bisakan?" "Buatin desain undangan…
-
-27 Sep 2020
-
-
-
-](/murahnya-biaya-desain-dan-kode/)

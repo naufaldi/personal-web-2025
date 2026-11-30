@@ -66,29 +66,3 @@ Ada banyak sekali kata-kata yang mungkin bagi kita terasa asing dan tidak ditemu
 Selain itu, tanpa pemahaman bahasa inggris yang baik, kita tidak akan bisa berkembang dengan cepat karena hanya mengandalkan sumber belajar dari bahasa indonesia saja. Sedangkan bila kita menggunakan sumber bahasa inggris? Ada banyak sekali pengembang, sumber belajar, komunitas yang menggunakan bahasa inggris. Bahkan, konferensi juga menggunakan bahasa inggris dalam pemrograman Javascript, React Conf, dst.
 
 Jadi, masih berpikir bahwa bahasa inggris tidak penting?
-
-Bagikan[](https://twitter.com/share?text=Pentingnya  Bahasa Inggris untuk Pemrogram&url=https://blog.naufaldi.com/pentingnya-bahasa-inggris-untuk-pemrogram/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/pentingnya-bahasa-inggris-untuk-pemrogram/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/pentingnya-bahasa-inggris-untuk-pemrogram//&title=Pentingnya  Bahasa Inggris untuk Pemrogram "LinkedIn")[](/cdn-cgi/l/email-protection#e0df9395828a858394ddb0858e94898e878e9981c0c0a28188819381c0a98e8787928993c0958e94958bc0b0858d928f8792818dc6818d90db828f8499dd88949490dacfcf828c8f87ce86818c8489ce98999acf90858e94898e878e9981cd828188819381cd898e8787928993cd958e94958bcd90858d928f8792818dcf "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## Pelajaran yang Saya Dapatkan Saat Memberikan Mentorship Frontend
-
-Mentorship Frontend Developer…
-
-16 Okt 2020
-
-
-
-](/pelajaran-yang-saya-dapatkan-saat-melakukan-mentorship/)[
-
-## If you’re not paying for the product, then you’re the product
-
-”There are only two industries that call their customers ‘users’: illegal drugs…
-
-30 Sep 2020
-
-
-
-](/if-youre-not-paying-for-the-product-then-youre-the-product/)

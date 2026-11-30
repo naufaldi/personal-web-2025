@@ -96,29 +96,3 @@ Sejujurnya, dokumentasi React ID Swiper sudah cukup bagus. Maksudnya, sangat mud
 Terkahir, juli 2020 pemilik melakukan commit pada branch master. Jadi balik lagi, pilihan mau menggunakan React ID Swiper atau yang lain. Malah, tetap menggunakan React Slick juga tidak ada masalah.
 
 Semoga Membantu!
-
-Bagikan[](https://twitter.com/share?text=Cara Install React ID Swiper untuk Membuat Komponen React Slideshow&url=https://blog.naufaldi.com/cara-install-react-id-swiper-untuk-membuat-komponen-slideshow/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-install-react-id-swiper-untuk-membuat-komponen-slideshow/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-install-react-id-swiper-untuk-membuat-komponen-slideshow//&title=Cara Install React ID Swiper untuk Membuat Komponen React Slideshow "LinkedIn")[](/cdn-cgi/l/email-protection#06397573646c6365723b45677467264f687572676a6a265463676572264f422655716f76637426736872736d264b636b64736772264d696b766968636826546367657226556a6f6263756e697120676b763d6469627f3b6e7272763c2929646a69612860676a626f287e7f7c29656774672b6f687572676a6a2b74636765722b6f622b75716f7663742b736872736d2b6b636b647367722b6d696b76696863682b756a6f6263756e697129 "Email")
-
-Topik [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Cara Setup Tailwind CSS + React Create App (CRA)
-
-Pada kesempatan kali ini, saya mencoba untuk membuat tutorial bagaimana setup / melakukan…
-
-08 Nov 2020
-
-
-
-](/cara-setup-tailwind-css-react-create-app-cra/)[
-
-## Mengatasi Error Module not found: Can't resolve 'swiper/swiper.css' di React ID Swiper
-
-React ID Swiper adalah salah satu library yang saya gunakan untuk membuat…
-
-01 Nov 2020
-
-
-
-](/mengatasi-error-css-react-id-swiper/)

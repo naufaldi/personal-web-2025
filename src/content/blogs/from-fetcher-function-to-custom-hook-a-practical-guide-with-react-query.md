@@ -613,29 +613,3 @@ By separating those layers, you get:
 *   **Components that stay clean and declarative**
 
 Whether you’re scaling a team or just want fewer bugs in your frontend, this is a pattern worth adopting.
-
-Bagikan[](https://twitter.com/share?text=From Fetcher Function to Custom Hook: A Practical Guide with React Query&url=https://blog.naufaldi.com/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-quer/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-quer/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-quer//&title=From Fetcher Function to Custom Hook: A Practical Guide with React Query "LinkedIn")[](/cdn-cgi/l/email-protection#211e5254434b4442551c67534e4c01674455424944530167544f4255484e4f01554e01625452554e4c01694e4e4a1b01600171534042554842404d016654484544015648554901734440425501705444535807404c511a434e45581c495555511b0e0e434d4e460f47404d45480f59585b0e47534e4c0c474455424944530c47544f4255484e4f0c554e0c425452554e4c0c494e4e4a0c400c51534042554842404d0c46544845440c564855490c53444042550c505444530e "Email")
-
-Topik [Documentation](/tag/documentation/) [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [Snippet](/tag/snippet/)
-
-[
-
-## Share the Truth, Don’t Normalize the Problem
-
-This screenshot appeared on my feed and speaks directly to jobseekers. Here’…
-
-11 Jun 2025
-
-
-
-](/share-the-truth-dont-normalize-the-problem/)[
-
-## Laid Off. Burned Out. Then Hired as a Senior Engineer.
-
-How Do I Begin? Maybe I should start with a timeline — something…
-
-06 Mei 2025
-
-
-
-](/laid-off-burned-out-hired-senior-engineer/)

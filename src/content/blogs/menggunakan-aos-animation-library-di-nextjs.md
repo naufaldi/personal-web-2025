@@ -214,29 +214,3 @@ Animate on scroll library
 ![Image](https://michalsnik.github.io/aos/img/github_octocat.png)
 
 ](https://michalsnik.github.io/aos/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Menggunakan AOS Animation Library di NextJS&url=https://blog.naufaldi.com/menggunakan-wowjs-dan-anime/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menggunakan-wowjs-dan-anime/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menggunakan-wowjs-dan-anime//&title=Menggunakan AOS Animation Library di NextJS "LinkedIn")[](/cdn-cgi/l/email-protection#ad92ded8cfc7c8ced990e0c8c3cacad8c3ccc6ccc38dece2fe8decc3c4c0ccd9c4c2c38de1c4cfdfccdfd48dc9c48de3c8d5d9e7fe8bccc0dd96cfc2c9d490c5d9d9dd978282cfc1c2ca83cbccc1c9c483d5d4d782c0c8c3cacad8c3ccc6ccc380dac2dac7de80c9ccc380ccc3c4c0c882 "Email")
-
-Topik [ChakraUI](/tag/chakraui/) [CSS](/tag/css/) [NextJS](/tag/nextjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Pattern Blur Image, memilih antara SVG atau PNG
-
-Sebulan terakhir ini, saya mendapatkan salah satu pekerjaan untuk implementasi sebuah situs…
-
-09 Sep 2021
-
-
-
-](/pattern-blur-memilih-antara-svg-atau-png/)[
-
-## Snippet Membuat Gradient Underline
-
-Masalah Beberapa hari kemarin, saya mendapatkan tugas untuk membuat sebuah warna gradient…
-
-22 Jun 2021
-
-
-
-](/membuat-gradient-underline/)

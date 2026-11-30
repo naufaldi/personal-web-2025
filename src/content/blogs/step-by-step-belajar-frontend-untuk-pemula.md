@@ -315,29 +315,3 @@ TBD
 Typescript
 
 TBD
-
-Bagikan[](https://twitter.com/share?text=Step by Step Belajar Frontend untuk Pemula&url=https://blog.naufaldi.com/step-by-step-belajar-frontend-untuk-pemula/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/step-by-step-belajar-frontend-untuk-pemula/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/step-by-step-belajar-frontend-untuk-pemula//&title=Step by Step Belajar Frontend untuk Pemula "LinkedIn")[](/cdn-cgi/l/email-protection#ccf3bfb9aea6a9afb8f19fb8a9bcecaeb5ec9fb8a9bcec8ea9a0ada6adbeec8abea3a2b8a9a2a8ecb9a2b8b9a7ec9ca9a1b9a0adeaada1bcf7aea3a8b5f1a4b8b8bcf6e3e3aea0a3abe2aaada0a8a5e2b4b5b6e3bfb8a9bce1aeb5e1bfb8a9bce1aea9a0ada6adbee1aabea3a2b8a9a2a8e1b9a2b8b9a7e1bca9a1b9a0ade3 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Firefox Relay, For Anonymous Email
-
-Firefox Relay⁩ email masks protect your true email address from public view,…
-
-19 Sep 2022
-
-
-
-](/firefox-relay-for-email-anonymous/)[
-
-## Menulis untuk Membuat Sejarah
-
-Sejak zaman SMA, saya sangat menyukai menulis. Bahkan saat itu saya memiliki…
-
-02 Sep 2022
-
-
-
-](/menulis-untuk-sejarah/)

@@ -188,29 +188,3 @@ In this article, you will review what GraphQL is, familiarize yourself with impo
 ![Image](https://community-cdn-digitalocean-com.global.ssl.fastly.net/GGKoRg9bd1m8VSdqbTBLLcnb)
 
 ](https://www.digitalocean.com/community/tutorials/an-introduction-to-graphql?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=An Introduction to GraphQL: Benefits and Integration with Next.js Apps&url=https://blog.naufaldi.com/getting-started-with-graphql/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/getting-started-with-graphql/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/getting-started-with-graphql//&title=An Introduction to GraphQL: Benefits and Integration with Next.js Apps "LinkedIn")[](/cdn-cgi/l/email-protection#d6e9a5a3b4bcb3b5a2eb97b8f69fb8a2a4b9b2a3b5a2bfb9b8f6a2b9f691a4b7a6be879aecf694b3b8b3b0bfa2a5f6b7b8b2f69fb8a2b3b1a4b7a2bfb9b8f6a1bfa2bef698b3aea2f8bca5f697a6a6a5f0b7bba6edb4b9b2afebbea2a2a6ecf9f9b4bab9b1f8b0b7bab2bff8aeafacf9b1b3a2a2bfb8b1fba5a2b7a4a2b3b2fba1bfa2befbb1a4b7a6bea7baf9 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Tutorial](/tag/tutorial/) [NextJS](/tag/nextjs/)
-
-[
-
-## Breaking Out of the Shell: A Front-End Engineer's Guide to Growth and Adaptability
-
-Explore 'Breaking Out of the Shell: A Front-End Engineer's Guide to Growth and Adaptability.' Gain insights on professional development, embracing challenges, and the value of diverse experiences in tech.…
-
-15 Nov 2023
-
-
-
-](/breaking-out-of-the-shell-front-end-engineer-guide/)[
-
-## Cara Menghitung Nilai Project Freelance untuk Pemula
-
-Kemarin sudah ada rencana untuk share gimana cara menentukan harga Freelance untuk…
-
-16 Agt 2023
-
-
-
-](/cara-menghitung-nilai-project-freelance-untuk-pemula/)

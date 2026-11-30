@@ -190,29 +190,3 @@ From my perspective, here's what I recommend:
 Remember, these recommendations come from my specific experience - your mileage may vary depending on your exact requirements and constraints!
 
 What navigation approach has worked best for your projects? I'd love to hear your experiences in the comments!
-
-Bagikan[](https://twitter.com/share?text=Tab Navigation vs Route-Based Navigation in React: My Experience with Large Datasets&url=https://blog.naufaldi.com/tab-navigation-vs-route-based-navigation-in-react-my-experience-with-large-datasets/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/tab-navigation-vs-route-based-navigation-in-react-my-experience-with-large-datasets/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/tab-navigation-vs-route-based-navigation-in-react-my-experience-with-large-datasets//&title=Tab Navigation vs Route-Based Navigation in React: My Experience with Large Datasets "LinkedIn")[](/cdn-cgi/l/email-protection#625d111700080701165f360300422c03140b0503160b0d0c42141142300d1716074f2003110706422c03140b0503160b0d0c420b0c42300703011658422f1b42271a1207100b070c010742150b160a422e0310050742260316031107161144030f1259000d061b5f0a161612584d4d000e0d054c04030e060b4c1a1b184d1603004f0c03140b0503160b0d0c4f14114f100d1716074f00031107064f0c03140b0503160b0d0c4f0b0c4f10070301164f0f1b4f071a1207100b070c01074f150b160a4f0e031005074f06031603110716114d "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Catching Up with AI
-
-Ever felt stuck in a project without clear direction? Working alone without…
-
-19 Apr 2025
-
-
-
-](/catching-up-with-ai/)[
-
-## Open Journal : A Day of Reflection and Action
-
-Recap Yesterday Yesterday, I spent most of the day working from the…
-
-21 Feb 2025
-
-
-
-](/open-journal-a-day-of-reflection-and-action/)

@@ -172,29 +172,3 @@ I&#39;m getting blue outline borders around all my clickable components, for exa
 ![Image](https://opengraph.githubassets.com/258ba5407b9b3449a6829f05d551cbbd1854b4cf2d50c327b2b8e50353bbc12a/chakra-ui/chakra-ui/issues/708)
 
 ](https://github.com/chakra-ui/chakra-ui/issues/708?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Outline Blue dan Aksesibilitas pada Chakra UI&url=https://blog.naufaldi.com/outline-blue-dan-accesbility-pada-chakra-ui/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/outline-blue-dan-accesbility-pada-chakra-ui/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/outline-blue-dan-accesbility-pada-chakra-ui//&title=Outline Blue dan Aksesibilitas pada Chakra UI "LinkedIn")[](/cdn-cgi/l/email-protection#88b7fbfdeae2edebfcb5c7fdfce4e1e6eda8cae4fdeda8ece9e6a8c9e3fbedfbe1eae1e4e1fce9fba8f8e9ece9a8cbe0e9e3fae9a8ddc1aee9e5f8b3eae7ecf1b5e0fcfcf8b2a7a7eae4e7efa6eee9e4ece1a6f0f1f2a7e7fdfce4e1e6eda5eae4fdeda5ece9e6a5e9ebebedfbeae1e4e1fcf1a5f8e9ece9a5ebe0e9e3fae9a5fde1a7 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [NextJS](/tag/nextjs/) [ChakraUI](/tag/chakraui/) [Accesibility](/tag/accesibility/) [CSS](/tag/css/)
-
-[
-
-## Add Meta Description on NextJS
-
-Meta description adalah salah satu hal yang cukup vital dalam dunia website,…
-
-18 Jun 2021
-
-
-
-](/add-meta-description-on-nextjs/)[
-
-## Membuat Reusable Component dengan twin.macro, NextJS dan Emotion Bag 1
-
-Salah satu alasan, kenapa saya menggunakan twin.macro dan Emotion daripada menggunakan…
-
-11 Mei 2021
-
-
-
-](/membuat-reusable-component-dengan-twin-macro-tailwindcss-di-nextjs/)

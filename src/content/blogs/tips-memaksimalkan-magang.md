@@ -71,29 +71,3 @@ Ini letak experience yang hanya bisa kita dapatkan saat Magang, bukan saat memba
 * * *
 
 Apa yang ingin saya sampaikan pada artikel ini adalah Goal dari Magang itu, dimana kita mempelajari segala sesuatu yang tidak bisa kita dapatkan saat kita mengerjakan proyek secara mandiri atau membangun portofolio sendiri. Sehingga kita harus bisa memanfaatkan setiap momen magang dengan mendapatkan pengetahuan baru entah masalah teknis atau non teknis.
-
-Bagikan[](https://twitter.com/share?text=Tips Memaksimalkan Magang&url=https://blog.naufaldi.com/tips-memaksimalkan-magang/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/tips-memaksimalkan-magang/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/tips-memaksimalkan-magang//&title=Tips Memaksimalkan Magang "LinkedIn")[](/cdn-cgi/l/email-protection#340b4741565e51574009605d444714795159555f475d5955585f555a14795553555a53125559440f565b504d095c4040440e1b1b56585b531a525558505d1a4c4d4e1b405d444719595159555f475d5955585f555a19595553555a531b "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Opini](/tag/opini/) [Insight](/tag/insight/)
-
-[
-
-## State Management in ReactJS
-
-This blog post delves into challenges of managing app state as a frontend engineer. Learn about importance of state management, recommended solutions like React Context API, and key factors for choosing the right approach. Enhance your state management skills, beginner or experienced.…
-
-21 Jun 2023
-
-
-
-](/memilih-state-management/)[
-
-## Competitive Programming for Software Engineer
-
-Sebuah Tweet cukup menarik muncul diberanda Twitter, salah satu akun menfess terkenal…
-
-20 Apr 2023
-
-
-
-](/competitive-programming-for-software-engineer/)

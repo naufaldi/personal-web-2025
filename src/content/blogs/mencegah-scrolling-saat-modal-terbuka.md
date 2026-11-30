@@ -56,29 +56,3 @@ I have a custom modal component. When it’s open, there is no scrolling whatsoe
 ![Image](https://cdn.sstatic.net/Sites/stackoverflow/Img/apple-touch-icon@2.png?v=73d79a89bded)
 
 ](https://stackoverflow.com/questions/54989513/react-prevent-scroll-when-modal-is-open?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Mencegah Scrolling Saat Modal Terbuka&url=https://blog.naufaldi.com/prevent-scrolling-when-modal-open/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/prevent-scrolling-when-modal-open/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/prevent-scrolling-when-modal-open//&title=Mencegah Scrolling Saat Modal Terbuka "LinkedIn")[](/cdn-cgi/l/email-protection#d7e8a4a2b5bdb2b4a3ea9ab2b9b4b2b0b6bff784b4a5b8bbbbbeb9b0f784b6b6a3f79ab8b3b6bbf783b2a5b5a2bcb6f1b6baa7ecb5b8b3aeeabfa3a3a7edf8f8b5bbb8b0f9b1b6bbb3bef9afaeadf8a7a5b2a1b2b9a3faa4b4a5b8bbbbbeb9b0faa0bfb2b9fabab8b3b6bbfab8a7b2b9f8 "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Repository Github untuk meningkatkan Skill Pemrograman
-
-Meningkatkan skill pemrograman tidak hanya selalu berkutat pada proses pengerjaan proyek secara…
-
-02 Feb 2021
-
-
-
-](/repository-github-untuk-meningkatkan-skill-pemrograman/)[
-
-## Lesson Learned dari Test Accesibility pada Website
-
-Accesibility konsep yang merujuk pada pengembangan dan desain web untuk memastikan kemudahan akses digital atau online bagi semua orang, baik yang mampu maupun memiliki disabilitas.…
-
-09 Des 2020
-
-
-
-](/lesson-learned-dari-test-accesibility-pada-website/)

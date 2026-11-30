@@ -123,29 +123,3 @@ Node Version Manager - POSIX-compliant bash script to manage multiple active nod
 ](https://github.com/nvm-sh/nvm?ref=blog.naufaldi.com#installing-and-updating)
 
 > [How To Install NVM on macOS with Homebrew](https://tecadmin.net/install-nvm-macos-with-homebrew/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=NVM untuk Manajemen Node Version&url=https://blog.naufaldi.com/nvm-untuk-manajemen-node-version/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/nvm-untuk-manajemen-node-version/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/nvm-untuk-manajemen-node-version//&title=NVM untuk Manajemen Node Version "LinkedIn")[](/cdn-cgi/l/email-protection#241b5751464e414750196a726904514a50514f0469454a454e4149414a046a4b404104724156574d4b4a024549541f464b405d194c5050541e0b0b46484b430a424548404d0a5c5d5e0b4a524909514a50514f0949454a454e4149414a094a4b404109524156574d4b4a0b "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Menuliskan Skillset pada CV
-
-Beberapa waktu lalu, di Menfess Codingfess ada submit yang cukup menarik, yaitu…
-
-09 Jul 2022
-
-
-
-](/menuliskan-skillset-pada-cv/)[
-
-## Unit Testing React Component
-
-Mengutip salah satu research, bahwasannya dengan melakukan unit testing, kita akan bisa…
-
-01 Jul 2022
-
-
-
-](/unit-testing-react-component/)

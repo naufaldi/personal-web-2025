@@ -98,29 +98,3 @@ Sehingga, kita bisa memberitahu orang orang bahwa kita sedang berkontribusi keko
 # Kesimpulan
 
 Memberitahu kemampuan kita kepada User / Recruiter itu penting. Namun mempertanggung jawabkan apa yang kita bangun jauh lebih penting. Semua orang juga pernah menggunakan teknologi A,B atau C. Sayangnya, sedalam apa dan se-impact apa teknologi yang digunakan juga berperan terhadap pemahaman kita akan teknologi tersebut.
-
-Bagikan[](https://twitter.com/share?text=Menuliskan Skillset pada CV&url=https://blog.naufaldi.com/menuliskan-skillset-pada-cv/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menuliskan-skillset-pada-cv/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menuliskan-skillset-pada-cv//&title=Menuliskan Skillset pada CV "LinkedIn")[](/cdn-cgi/l/email-protection#536c202631393630276e1e363d263f3a2038323d7300383a3f3f203627732332373273100575323e2368313c372a6e3b272723697c7c313f3c347d35323f373a7d2b2a297c3e363d263f3a2038323d7e20383a3f3f2036277e233237327e30257c "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## First Month To Do List as Software Engineer
-
-Menarik, kalau melihat problem yang dialami teman-teman di Codingfess, yaitu banyak yang…
-
-26 Jul 2022
-
-
-
-](/first-month-to-do-list-as-software-engineer/)[
-
-## NVM untuk Manajemen Node Version
-
-Problem Saat kita bekerja diperusahaan yang cukup besar, besar dalam artian memiliki…
-
-02 Jul 2022
-
-
-
-](/nvm-untuk-manajemen-node-version/)

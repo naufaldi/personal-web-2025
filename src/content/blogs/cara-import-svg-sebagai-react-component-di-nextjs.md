@@ -112,29 +112,3 @@ How to import SVGs into your NextJS TypeScript project using a custom babel or w
 ![Image](https://miro.medium.com/max/1200/0*Sc5mz4SGyfftQeb_)
 
 ](https://medium.com/frontend-digest/how-to-import-svgs-into-nextjs-8ec6100e613f?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Cara Import SVG sebagai React Component di NextJS&url=https://blog.naufaldi.com/cara-import-svg-sebagai-react-component-di-nextjs/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-import-svg-sebagai-react-component-di-nextjs/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-import-svg-sebagai-react-component-di-nextjs//&title=Cara Import SVG sebagai React Component di NextJS "LinkedIn")[](/cdn-cgi/l/email-protection#68571b1d0a020d0b1c552b091a0948210518071a1c483b3e2f481b0d0a090f0901483a0d090b1c482b07051807060d061c480c0148260d101c223b4e090518530a070c1155001c1c185247470a04070f460e09040c0146101112470b091a0945010518071a1c451b1e0f451b0d0a090f0901451a0d090b1c450b07051807060d061c450c0145060d101c021b47 "Email")
-
-Topik [Tutorial](/tag/tutorial/) [NextJS](/tag/nextjs/)
-
-[
-
-## Dunia Programming Tidak Hanya Berkutat seputar Logika dan Matematika
-
-Kemarin lusa, saya mendapatkan permintaan jawaban menarik di Quora Indonesia. Q: Saya…
-
-10 Nov 2020
-
-
-
-](/dunia-programming-tidak-hanya-berkutat-seputar-logika-dan-matematika/)[
-
-## Alasan Import SVG sebagai React Component
-
-Permasalahan Pertama Pernah tidak mencoba untuk merubah warna SVG ? Entah kebutuhannya saat…
-
-09 Nov 2020
-
-
-
-](/alasan-import-svg-sebagai-react-component/)

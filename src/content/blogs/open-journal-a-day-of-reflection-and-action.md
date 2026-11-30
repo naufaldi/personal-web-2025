@@ -46,29 +46,3 @@ Based on my plans for today, here’s what I will focus on:
 *   Work on my part-time job, which I didn’t get to yesterday
 
 I’m considering whether I should work late into the night or sleep early and wake up refreshed. I’ll just see how it goes and adjust as needed.
-
-Bagikan[](https://twitter.com/share?text=Open Journal :  A Day of Reflection and Action&url=https://blog.naufaldi.com/open-journal-a-day-of-reflection-and-action/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/open-journal-a-day-of-reflection-and-action/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/open-journal-a-day-of-reflection-and-action//&title=Open Journal :  A Day of Reflection and Action "LinkedIn")[](/cdn-cgi/l/email-protection#94abe7e1f6fef1f7e0a9dbe4f1fab4defbe1e6faf5f8b4aeb4b4d5b4d0f5edb4fbf2b4c6f1f2f8f1f7e0fdfbfab4f5faf0b4d5f7e0fdfbfab2f5f9e4aff6fbf0eda9fce0e0e4aebbbbf6f8fbf3baf2f5f8f0fdbaecedeebbfbe4f1fab9fefbe1e6faf5f8b9f5b9f0f5edb9fbf2b9e6f1f2f8f1f7e0fdfbfab9f5faf0b9f5f7e0fdfbfabb "Email")
-
-Topik [Unemployed Journal](/tag/unemployed-journal/)
-
-[
-
-## Tab Navigation vs Route-Based Navigation in React: My Experience with Large Datasets
-
-Today I want to share my journey with a common React challenge:…
-
-12 Mar 2025
-
-
-
-](/tab-navigation-vs-route-based-navigation-in-react-my-experience-with-large-datasets/)[
-
-## Open Journal: My Journey After Getting Laid Off #1
-
-Journals of what I learned or built during my unemployment period…
-
-20 Feb 2025
-
-
-
-](/open-journal-my-journey-after-getting-laid-off/)

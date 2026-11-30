@@ -114,29 +114,3 @@ HackerEarth is a global hub of 7.6M+ developers. We help companies accurately as
 Akhir kata, Competitive programming sangat penting bagi seorang software engineer karena dapat membantu meningkatkan keterampilan dan pengetahuan mereka dalam pemrograman. Kegiatan ini dapat membantu mereka untuk menjadi lebih cepat dan efektif dalam menyelesaikan masalah pemrograman yang kompleks.
 
 Selain itu, competitive programming juga dapat membantu software engineer untuk memperluas wawasan mereka tentang berbagai jenis algoritma dan struktur data yang digunakan dalam pemrograman. Dengan menguasai berbagai teknik dan strategi untuk menyelesaikan masalah, software engineer dapat menjadi lebih efektif dalam menulis kode yang berkualitas tinggi dan lebih efisien.
-
-Bagikan[](https://twitter.com/share?text=Competitive Programming for Software Engineer&url=https://blog.naufaldi.com/competitive-programming-for-software-engineer/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/competitive-programming-for-software-engineer/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/competitive-programming-for-software-engineer//&title=Competitive Programming for Software Engineer "LinkedIn")[](/cdn-cgi/l/email-protection#ad92ded8cfc7c8ced990eec2c0ddc8d9c4d9c4dbc88dfddfc2cadfccc0c0c4c3ca8dcbc2df8dfec2cbd9daccdfc88de8c3cac4c3c8c8df8bccc0dd96cfc2c9d490c5d9d9dd978282cfc1c2ca83cbccc1c9c483d5d4d782cec2c0ddc8d9c4d9c4dbc880dddfc2cadfccc0c0c4c3ca80cbc2df80dec2cbd9daccdfc880c8c3cac4c3c8c8df82 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [Opini](/tag/opini/)
-
-[
-
-## Tips Memaksimalkan Magang
-
-#NGL Muncul sebuah pertanyaan sebagai berikut sebagai fe lvl beginner, dapet magang…
-
-21 Apr 2023
-
-
-
-](/tips-memaksimalkan-magang/)[
-
-## Exploring the Latest Trends in Front-End Design
-
-In recent years, front-end design has undergone a rapid evolution, with new…
-
-18 Apr 2023
-
-
-
-](/exploring-the-latest-trends-in-front-end-design/)

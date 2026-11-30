@@ -161,29 +161,3 @@ Hooks for building lightweight, fast and extendable datagrids for React. The bes
 ![Image](https://react-table.tanstack.com/_next/static/images/og-dark-96face4cad6f204cbcc2b548b1276abd.png)
 
 ](https://react-table.tanstack.com/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Rekomendasi Library React untuk Membuat Table&url=https://blog.naufaldi.com/rekomendasi-library-react-untuk-membuat-table/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/rekomendasi-library-react-untuk-membuat-table/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/rekomendasi-library-react-untuk-membuat-table//&title=Rekomendasi Library React untuk Membuat Table "LinkedIn")[](/cdn-cgi/l/email-protection#66591513040c0305125b34030d090b03080207150f462a0f041407141f46340307051246130812130d462b030b04130712463207040a0340070b165d0409021f5b0e1212165c4949040a09014800070a020f481e1f1c4914030d090b03080207150f4b0a0f041407141f4b14030705124b130812130d4b0b030b041307124b1207040a0349 "Email")
-
-Topik [Insight](/tag/insight/) [ReactJS](/tag/reactjs/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Cara Menonaktifkan Scroll Horizontal pada Visual Studio Code
-
-Secara default, VS Code memiliki fitur untuk membuat kode editor kita bisa…
-
-31 Mar 2022
-
-
-
-](/cara-menonaktifkan-scroll-horizontal-pada-visual-studio-code/)[
-
-## Tips Meningkatkan Produktifitas dengan Visual Studio Code
-
-Siapa sih yang tidak menggunakan VS Code? Bahkan menurut survey terbaru dari…
-
-14 Nov 2021
-
-
-
-](/tips-meningkatkan-produktifitas-dengan-visual-studio-code/)

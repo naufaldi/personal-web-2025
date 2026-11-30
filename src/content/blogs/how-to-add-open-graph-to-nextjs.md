@@ -156,29 +156,3 @@ Getting started with Cards
 ![Image](https://cdn.cms-twdigitalassets.com/content/dam/developer-twitter/redesign-2021-images/og-social-card/devwebsite_card_tn.jpg.twimg.768.jpg)
 
 ](https://developer.twitter.com/en/docs/twitter-for-websites/cards/guides/getting-started?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=How to add Open Graph to NextJS&url=https://blog.naufaldi.com/menambahkan-open-graph-pada-web-app-nextjs/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menambahkan-open-graph-pada-web-app-nextjs/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menambahkan-open-graph-pada-web-app-nextjs//&title=How to add Open Graph to NextJS "LinkedIn")[](/cdn-cgi/l/email-protection#330c404651595650470e7b5c4413475c13525757137c43565d13744152435b13475c137d564b47796015525e4308515c574a0e5b474743091c1c515f5c541d55525f575a1d4b4a491c5e565d525e51525b58525d1e5c43565d1e544152435b1e435257521e4456511e5243431e5d564b4759401c "Email")
-
-Topik [Getting Started](/tag/getting-started/) [ReactJS](/tag/reactjs/) [NextJS](/tag/nextjs/) [Insight](/tag/insight/)
-
-[
-
-## Getting Started with Zustand, State Management for Hooks User
-
-Introduction to Zustand State management is an essential aspect of modern web…
-
-05 Jul 2023
-
-
-
-](/getting-started-with-zustand/)[
-
-## State Management in ReactJS
-
-This blog post delves into challenges of managing app state as a frontend engineer. Learn about importance of state management, recommended solutions like React Context API, and key factors for choosing the right approach. Enhance your state management skills, beginner or experienced.…
-
-21 Jun 2023
-
-
-
-](/memilih-state-management/)

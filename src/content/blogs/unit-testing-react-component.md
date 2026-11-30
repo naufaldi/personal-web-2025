@@ -172,29 +172,3 @@ What these mean, why they matter, and why they don’t
 ![Image](https://kentcdodds.com/img/social?type=2&title=Static+vs+Unit+vs+Integration+vs+E2E+Testing+for+Frontend+Apps&preTitle=Check+out+this+article&img=kentcdodds.com%2Fcontent%2Fblog%2Funit-vs-integration-vs-e2e-tests%2Fbanner&url=kentcdodds.com%2Fblog%2Fstatic-vs-unit-vs-integration-vs-e2e-tests)
 
 ](https://kentcdodds.com/blog/static-vs-unit-vs-integration-vs-e2e-tests?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Unit Testing React Component&url=https://blog.naufaldi.com/unit-testing-react-component/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/unit-testing-react-component/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/unit-testing-react-component//&title=Unit Testing React Component "LinkedIn")[](/cdn-cgi/l/email-protection#ebd4989e89818e889fd6be85829fcbbf8e989f82858ccbb98e8a889fcba884869b84858e859fcd8a869bd089848f92d6839f9f9bd1c4c48987848cc58d8a878f82c5939291c49e85829fc69f8e989f82858cc6998e8a889fc68884869b84858e859fc4 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Insight](/tag/insight/) [Opini](/tag/opini/)
-
-[
-
-## NVM untuk Manajemen Node Version
-
-Problem Saat kita bekerja diperusahaan yang cukup besar, besar dalam artian memiliki…
-
-02 Jul 2022
-
-
-
-](/nvm-untuk-manajemen-node-version/)[
-
-## Tools untuk Membuat Dokumentasi
-
-Dokumentasi sering kali terlupakan saat proses pengembangan perangkat lunak, padahal dokumentasi berperan…
-
-08 Apr 2022
-
-
-
-](/tools-membuat-dokumentasi/)

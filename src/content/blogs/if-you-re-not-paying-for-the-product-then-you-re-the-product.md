@@ -84,29 +84,3 @@ Ad Library
 ![Image](https://facebook.com/security/hsts-pixel.gif?c=3.2.5)
 
 ](https://www.facebook.com/ads/library)
-
-Bagikan[](https://twitter.com/share?text=If you’re not paying for the product, then you’re the product&url=https://blog.naufaldi.com/if-youre-not-paying-for-the-product-then-youre-the-product/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/if-youre-not-paying-for-the-product-then-youre-the-product/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/if-youre-not-paying-for-the-product-then-youre-the-product//&title=If you’re not paying for the product, then you’re the product "LinkedIn")[](/cdn-cgi/l/email-protection#b788c4c2d5ddd2d4c38afed197ced8c255372ec5d297d9d8c397c7d6ceded9d097d1d8c597c3dfd297c7c5d8d3c2d4c39b97c3dfd2d997ced8c255372ec5d297c3dfd297c7c5d8d3c2d4c391d6dac78cd5d8d3ce8adfc3c3c78d9898d5dbd8d099d1d6dbd3de99cfcecd98ded19aced8c2c5d29ad9d8c39ac7d6ceded9d09ad1d8c59ac3dfd29ac7c5d8d3c2d4c39ac3dfd2d99aced8c2c5d29ac3dfd29ac7c5d8d3c2d4c398 "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## Pentingnya Bahasa Inggris untuk Pemrogram
-
-Pernah merasa tidak, saat membaca tutorial di stackoverflow meresa kebingungan dengan penjelasan…
-
-05 Okt 2020
-
-
-
-](/pentingnya-bahasa-inggris-untuk-pemrogram/)[
-
-## Harus ya, mahir menuliskan kode?
-
-Disclaimer : Saya tidak memiliki data real mengenai lulusan IT yang bekerja sebagai…
-
-30 Sep 2020
-
-
-
-](/harus-mahir-menuliskan-kode/)

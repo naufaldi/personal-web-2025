@@ -96,29 +96,3 @@ Using Tailwind CSS to style your site in dark mode.
 *   Apakah kamu membutuhkan framework untuk membuat custom component sendiri? Gunakan TailwindCSS
 
 Bagi saya sendiri, TailwindCSS cocok untuk mereka yang membutuhkan styling custom dan tidak membutuhkan ready-component, dan tidak mempusingkan mengenai penamaan class.
-
-Bagikan[](https://twitter.com/share?text=Membandingkan TailwindCSS dengan Framework Lain&url=https://blog.naufaldi.com/membandingkan-tailwindcss-dengan-framework-lain/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membandingkan-tailwindcss-dengan-framework-lain/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membandingkan-tailwindcss-dengan-framework-lain//&title=Membandingkan TailwindCSS dengan Framework Lain "LinkedIn")[](/cdn-cgi/l/email-protection#ac93dfd9cec6c9cfd891e1c9c1cecdc2c8c5c2cbc7cdc28cf8cdc5c0dbc5c2c8efffff8cc8c9c2cbcdc28ceadecdc1c9dbc3dec78ce0cdc5c28acdc1dc97cec3c8d591c4d8d8dc968383cec0c3cb82cacdc0c8c582d4d5d683c1c9c1cecdc2c8c5c2cbc7cdc281d8cdc5c0dbc5c2c8cfdfdf81c8c9c2cbcdc281cadecdc1c9dbc3dec781c0cdc5c283 "Email")
-
-Topik [Insight](/tag/insight/) [CSS](/tag/css/) [TailwindCSS](/tag/tailwindcss/)
-
-[
-
-## Membuat Reusable Component dengan Menggunakan TailwindCSS dan Classnames di ReactJS
-
-Pranala Sering kali, ketika kita mengerjakan sebuah website maka kita akan mendapati…
-
-03 Des 2020
-
-
-
-](/membuat-reusable-component-dengan-menggunakan-tailwind-dan-classnames/)[
-
-## Seputar Custom Scrollbar CSS pada Firefox dan Chrome
-
-Problem Desainer merekomendasikan untuk melakukan custom scrollbar pada salah satu desain di…
-
-23 Nov 2020
-
-
-
-](/seputar-custom-scrollbar/)

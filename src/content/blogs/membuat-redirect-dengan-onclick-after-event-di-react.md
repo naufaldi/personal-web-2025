@@ -79,29 +79,3 @@ I’m new to ReactJS and to React-Router. I have a component that receives throu
 ![Image](https://cdn.sstatic.net/Sites/stackoverflow/Img/apple-touch-icon@2.png?v=73d79a89bded)
 
 ](https://stackoverflow.com/questions/29244731/react-router-how-to-manually-invoke-link?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Membuat Redirect dengan OnClick / After Event di React&url=https://blog.naufaldi.com/membuat-redirect-onclick-routes/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membuat-redirect-onclick-routes/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membuat-redirect-onclick-routes//&title=Membuat Redirect dengan OnClick / After Event di React "LinkedIn")[](/cdn-cgi/l/email-protection#8eb1fdfbece4ebedfab3c3ebe3ecfbeffaaedcebeae7fcebedfaaeeaebe0e9efe0aec1e0cde2e7ede5aea1aecfe8faebfcaecbf8ebe0faaeeae7aedcebefedfaa8efe3feb5ece1eaf7b3e6fafafeb4a1a1ece2e1e9a0e8efe2eae7a0f6f7f4a1e3ebe3ecfbeffaa3fcebeae7fcebedfaa3e1e0ede2e7ede5a3fce1fbfaebfda1 "Email")
-
-Topik
-
-[
-
-## Cara Import SVG di NextJS
-
-Permasalahan Sebenarnya, untuk import SVG,JPG, Webp dan extension image lain, secara…
-
-15 Nov 2020
-
-
-
-](/cara-import-svg-di-nextjs/)[
-
-## Cara Bertanya Permasalahan dalam Pemrogram yang Baik
-
-Permasalahan Sering kali, kite menemukan orang menyanyakan sebuah masalah atas galat di…
-
-13 Nov 2020
-
-
-
-](/cara-bertanya-permasalahan-dalam-pemrogram-yang-baik/)

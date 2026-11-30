@@ -152,29 +152,3 @@ Kenapa menggunakan `react-responsive` atau menggunakan pustaka baru?
 * * *
 
 Kurang lebih, seperti itu cerita saya dalam menangani _responsive design_ di NextJS dengan SSR-nya dan tetap menggunakan `react-responsive` untuk melakukan _Condition Rendering_ pada komponen ReactJS.
-
-Bagikan[](https://twitter.com/share?text=Cara Menangani Responsive di NextJS \( SSR \)&url=https://blog.naufaldi.com/handle-responsive-website-in-nextjs-ssr/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/handle-responsive-website-in-nextjs-ssr/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/handle-responsive-website-in-nextjs-ssr//&title=Cara Menangani Responsive di NextJS \( SSR \) "LinkedIn")[](/cdn-cgi/l/email-protection#4e713d3b2c242b2d3a730d2f3c2f6e032b202f20292f20276e1c2b3d3e21203d27382b6e2a276e002b363a041d6e666e1d1d1c6e67682f233e752c212a3773263a3a3e7461612c22212960282f222a276036373461262f202a222b633c2b3d3e21203d27382b63392b2c3d273a2b63272063202b363a243d633d3d3c61 "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Insight](/tag/insight/) [NextJS](/tag/nextjs/)
-
-[
-
-## Membuat Reusable Component dengan twin.macro, NextJS dan Emotion Bag 1
-
-Salah satu alasan, kenapa saya menggunakan twin.macro dan Emotion daripada menggunakan…
-
-11 Mei 2021
-
-
-
-](/membuat-reusable-component-dengan-twin-macro-tailwindcss-di-nextjs/)[
-
-## List Kumpulan Tailwind UI Kit dan Tailwind UI Block
-
-Ada kalanya, tanpa dengan kita membutuhkan referensi komponen komponen yang digunakan. Ada…
-
-26 Apr 2021
-
-
-
-](/list-kumpulan-tailwind-ui-kit-dan-tailwind-ui-block/)

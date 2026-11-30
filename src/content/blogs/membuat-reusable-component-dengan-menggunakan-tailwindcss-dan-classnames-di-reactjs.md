@@ -163,29 +163,3 @@ Tailwind is a popular utility-first CSS framework that provides low-level class 
 ![Image](https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/679ef6ca-6993-4573-a557-28341ae5cc7d/reusable-react-components-tailwind.png)
 
 ](https://www.smashingmagazine.com/2020/05/reusable-react-components-tailwind/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Membuat Reusable Component dengan Menggunakan TailwindCSS dan Classnames di ReactJS&url=https://blog.naufaldi.com/membuat-reusable-component-dengan-menggunakan-tailwind-dan-classnames/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membuat-reusable-component-dengan-menggunakan-tailwind-dan-classnames/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membuat-reusable-component-dengan-menggunakan-tailwind-dan-classnames//&title=Membuat Reusable Component dengan Menggunakan TailwindCSS dan Classnames di ReactJS "LinkedIn")[](/cdn-cgi/l/email-protection#d1eea2a4b3bbb4b2a5ec9cb4bcb3a4b0a5f183b4a4a2b0b3bdb4f192bebca1bebfb4bfa5f1b5b4bfb6b0bff19cb4bfb6b6a4bfb0bab0bff185b0b8bda6b8bfb5928282f1b5b0bff192bdb0a2a2bfb0bcb4a2f1b5b8f183b4b0b2a59b82f7b0bca1eab3beb5a8ecb9a5a5a1ebfefeb3bdbeb6ffb7b0bdb5b8ffa9a8abfebcb4bcb3a4b0a5fca3b4a4a2b0b3bdb4fcb2bebca1bebfb4bfa5fcb5b4bfb6b0bffcbcb4bfb6b6a4bfb0bab0bffca5b0b8bda6b8bfb5fcb5b0bffcb2bdb0a2a2bfb0bcb4a2fe "Email")
-
-Topik [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [TailwindCSS](/tag/tailwindcss/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Lesson Learned dari Test Accesibility pada Website
-
-Accesibility konsep yang merujuk pada pengembangan dan desain web untuk memastikan kemudahan akses digital atau online bagi semua orang, baik yang mampu maupun memiliki disabilitas.…
-
-09 Des 2020
-
-
-
-](/lesson-learned-dari-test-accesibility-pada-website/)[
-
-## Membandingkan TailwindCSS dengan Framework Lain
-
-Pranala TailwindCSS merupakan sebuah Framework CSS yang dibuat oleh Adam Wathan. Tidak…
-
-24 Nov 2020
-
-
-
-](/membandingkan-tailwindcss-dengan-framework-lain/)

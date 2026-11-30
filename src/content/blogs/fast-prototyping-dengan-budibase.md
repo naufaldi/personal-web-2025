@@ -94,29 +94,3 @@ Sehingga kalau kasus seperti itu, mungkin Budibase cukup sebagai prototype dan m
 * * *
 
 Mungkin kedepan saya akan menuliskan mengenai Pro and Cons saat menggunakan Budibase berdasarkan pengalaman saya saat mencoba menggunakan Budibase. Sekian dan Terima kasih
-
-Bagikan[](https://twitter.com/share?text=Fast Prototyping Dengan Budibase&url=https://blog.naufaldi.com/fast-prototyping-dengan-budibase/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/fast-prototyping-dengan-budibase/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/fast-prototyping-dengan-budibase//&title=Fast Prototyping Dengan Budibase "LinkedIn")[](/cdn-cgi/l/email-protection#92ade1e7f0f8f7f1e6afd4f3e1e6b2c2e0fde6fde6ebe2fbfcf5b2d6f7fcf5f3fcb2d0e7f6fbf0f3e1f7b4f3ffe2a9f0fdf6ebaffae6e6e2a8bdbdf0fefdf5bcf4f3fef6fbbceaebe8bdf4f3e1e6bfe2e0fde6fde6ebe2fbfcf5bff6f7fcf5f3fcbff0e7f6fbf0f3e1f7bd "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Menulis untuk Membuat Sejarah
-
-Sejak zaman SMA, saya sangat menyukai menulis. Bahkan saat itu saya memiliki…
-
-02 Sep 2022
-
-
-
-](/menulis-untuk-sejarah/)[
-
-## Digital Nomad di Kota Malang
-
-Malang sebagai tempat untuk para pekerja digital menghadirkan keragaman lokasi, makanan, keunggulan…
-
-19 Agt 2022
-
-
-
-](/nomad-malang/)

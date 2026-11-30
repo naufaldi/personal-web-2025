@@ -97,29 +97,3 @@ Solusi lain adalah bilang saja ke desainernya untuk tidak menggunakan custom scr
 Semoga terjawab ya mengenai custom scrollbar ini :)
 
 Apalagi untuk teman-teman yang mencari cara untuk merubah scrollbar. Walaupun saya tidak begitu tahu, untuk apa kita merubah scrollbar ? Seberapa urgent dalam merubah scrollbar pada situs kita? Mungkin bisa dibicarakan dengan desainer atau tim produknya.
-
-Bagikan[](https://twitter.com/share?text=Seputar Custom Scrollbar CSS pada Firefox dan Chrome&url=https://blog.naufaldi.com/seputar-custom-scrollbar/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/seputar-custom-scrollbar/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/seputar-custom-scrollbar//&title=Seputar Custom Scrollbar CSS pada Firefox dan Chrome "LinkedIn")[](/cdn-cgi/l/email-protection#96a9e5e3f4fcf3f5e2abc5f3e6e3e2f7e4b6d5e3e5e2f9fbb6c5f5e4f9fafaf4f7e4b6d5c5c5b6e6f7f2f7b6d0ffe4f3f0f9eeb6f2f7f8b6d5fee4f9fbf3b0f7fbe6adf4f9f2efabfee2e2e6acb9b9f4faf9f1b8f0f7faf2ffb8eeefecb9e5f3e6e3e2f7e4bbf5e3e5e2f9fbbbe5f5e4f9fafaf4f7e4b9 "Email")
-
-Topik [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/) [Insight](/tag/insight/) [CSS](/tag/css/)
-
-[
-
-## Membandingkan TailwindCSS dengan Framework Lain
-
-Pranala TailwindCSS merupakan sebuah Framework CSS yang dibuat oleh Adam Wathan. Tidak…
-
-24 Nov 2020
-
-
-
-](/membandingkan-tailwindcss-dengan-framework-lain/)[
-
-## Cara Import SVG di NextJS
-
-Permasalahan Sebenarnya, untuk import SVG,JPG, Webp dan extension image lain, secara…
-
-15 Nov 2020
-
-
-
-](/cara-import-svg-di-nextjs/)

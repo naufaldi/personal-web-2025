@@ -85,29 +85,3 @@ Bosen juga dengan air terjun? Bisa ke Kebun Teh Wonosari atau ke Kota Batu, yang
 Terlepas itu semua, Malang punya beberapa kekurangan. Tidak ada transportasi publik yang cukup memadai, hanya ada angkot dan itupun lama "ngetem" untuk mendapatkan penumpang, maka akan kesulitan bagi kita jika tidak memiliki kendaraan. Jalanan macet karena banyaknya mahasiswa dan mahasiswi serta alumni yang memilih bekerja di Malang. Bahkan beberapa infrastruktur yang terkesan tidak diperbaiki seperti jalanan yang rusak dan tiadaan inovasi, padahal kepadatan sudah sangat memuncak.
 
 Jadi, walaupun saya merekomendasikan Malang karena sudah 8 tahun disini dan merasa sudah jatuh hati pada Malang, maka bisa menjadi salah satu tempat singgah buat teman-teman yang hobi untuk menjadi seorang digital nomad. Kabarin saja bila ke Malang. Kita siap untuk memberikan tour secara gratis. Cukup bayarin saja kopi kita,haha.
-
-Bagikan[](https://twitter.com/share?text=Digital Nomad di Kota Malang&url=https://blog.naufaldi.com/nomad-malang/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/nomad-malang/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/nomad-malang//&title=Digital Nomad di Kota Malang "LinkedIn")[](/cdn-cgi/l/email-protection#241b5751464e41475019604d434d504548046a4b49454004404d046f4b504504694548454a43024549541f464b405d194c5050541e0b0b46484b430a424548404d0a5c5d5e0b4a4b49454009494548454a430b "Email")
-
-Topik [Insight](/tag/insight/) [Opini](/tag/opini/)
-
-[
-
-## Fast Prototyping Dengan Budibase
-
-Mengenal Budibase, Sebuah Platform Low-Code Budibase merupakan sebuah platform low code yang…
-
-26 Agt 2022
-
-
-
-](/fast-prototyping-dengan-budibase/)[
-
-## RFC (Request for Comment) , Apa dan Mengapa?
-
-Pengertian RFC RFC atau kepanjangannya adalah Request For Comment adalah sebuah “Design…
-
-07 Agt 2022
-
-
-
-](/rfc-apa-dan-mengapa/)

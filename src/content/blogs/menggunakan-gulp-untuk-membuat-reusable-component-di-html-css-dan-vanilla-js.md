@@ -271,29 +271,3 @@ Gulp HTML Import with TailwindCSS. Contribute to naufaldi/gulp-tailwind-include-
 ## Referensi
 
 > [Using Gulp 4 in your workflow for Sass and JS files](https://coder-coder.com/gulp-4-walk-through/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Menggunakan Gulp untuk membuat Reusable Component di HTML,CSS dan Vanilla JS&url=https://blog.naufaldi.com/menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js//&title=Menggunakan Gulp untuk membuat Reusable Component di HTML,CSS dan Vanilla JS "LinkedIn")[](/cdn-cgi/l/email-protection#e7d89492858d828493daaa828980809289868c8689c7a0928b97c7928993928cc78a828a85928693c7b582929486858b82c7a4888a978889828993c7838ec7afb3aaabcba4b4b4c7838689c7b186898e8b8b86c7adb4c1868a97dc8588839eda8f939397ddc8c8858b8880c981868b838ec99f9e9dc88a828980809289868c8689ca80928b97ca928993928cca8a828a85928693ca9582929486858b82ca84888a978889828993ca838eca8f938a8bca849494ca838689ca9186898e8b8b86ca8d94c8 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Lesson Learned](/tag/lesson-learned/) [TailwindCSS](/tag/tailwindcss/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Berbagai Cara Membuat Kondisional Class Component / CSS di Emotion dan Tailwind Macro
-
-Pembuka twin.macro atau yang bisa kita sebut sebagai Twin's…
-
-03 Apr 2021
-
-
-
-](/membuat-props-class-component-di-emotion-dan-tailwind-macro/)[
-
-## Cara Install NextJS + twin.macro + Emotion
-
-Ada beberapa kemudahan ketika kita menggunakan twin.macro dan Emotion pada proyek…
-
-30 Mar 2021
-
-
-
-](/memulai-nextjs-tailwind-macro-emotion/)

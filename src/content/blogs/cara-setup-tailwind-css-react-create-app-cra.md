@@ -190,29 +190,3 @@ Using Tailwind CSS with Create React App
 ](https://daveceddia.com/tailwind-create-react-app/?ref=blog.naufaldi.com#production)
 
 > [How to configure create-react-app to use Tailwind CSS](https://blog.logrocket.com/create-react-app-and-tailwindcss/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Cara Setup Tailwind CSS + React Create App \(CRA\)&url=https://blog.naufaldi.com/cara-setup-tailwind-css-react-create-app-cra/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-setup-tailwind-css-react-create-app-cra/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-setup-tailwind-css-react-create-app-cra//&title=Cara Setup Tailwind CSS + React Create App \(CRA\) "LinkedIn")[](/cdn-cgi/l/email-protection#300f4345525a5553440d73514251106355444540106451595c47595e5410736363101b106255515344107342555144551071404010187362711916515d400b525f54490d584444400a1f1f525c5f571e56515c54591e48494a1f535142511d43554445401d4451595c47595e541d5343431d42555153441d5342555144551d5140401d5342511f "Email")
-
-Topik [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/) [TailwindCSS](/tag/tailwindcss/)
-
-[
-
-## Alasan Import SVG sebagai React Component
-
-Permasalahan Pertama Pernah tidak mencoba untuk merubah warna SVG ? Entah kebutuhannya saat…
-
-09 Nov 2020
-
-
-
-](/alasan-import-svg-sebagai-react-component/)[
-
-## Cara Install React ID Swiper untuk Membuat Komponen React Slideshow
-
-Namun, saya merasa sedikit ada masalah ketika mencoba mencoba untuk memanipulasi beberapa element HTML dan merubah styling pada pustaka tersebut sehingga mencoba alternatif lain. Akhirnya, saya menemukan yang namanya React ID Swiper.…
-
-02 Nov 2020
-
-
-
-](/cara-install-react-id-swiper-untuk-membuat-komponen-slideshow/)

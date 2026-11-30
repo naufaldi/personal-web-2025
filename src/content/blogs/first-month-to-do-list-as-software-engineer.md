@@ -99,29 +99,3 @@ Kalau merasa tidak "ngapa-ngapain" di bulan pertama, itu sangat berbahaya sekali
 Lebih baik, komunikasikan dengan Manager / Lead, untuk mendapatkan "kerjaan" atau coba selesaikan beberapa Checklist diatas.
 
 **Overcommunication** is better than **misscommunication**.
-
-Bagikan[](https://twitter.com/share?text=First Month To Do List as Software Engineer&url=https://blog.naufaldi.com/first-month-to-do-list-as-software-engineer/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/first-month-to-do-list-as-software-engineer/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/first-month-to-do-list-as-software-engineer//&title=First Month To Do List as Software Engineer "LinkedIn")[](/cdn-cgi/l/email-protection#97a8e4e2f5fdf2f4e3aad1fee5e4e3b7daf8f9e3ffb7c3f8b7d3f8b7dbfee4e3b7f6e4b7c4f8f1e3e0f6e5f2b7d2f9f0fef9f2f2e5b1f6fae7acf5f8f3eeaaffe3e3e7adb8b8f5fbf8f0b9f1f6fbf3feb9efeeedb8f1fee5e4e3bafaf8f9e3ffbae3f8baf3f8bafbfee4e3baf6e4bae4f8f1e3e0f6e5f2baf2f9f0fef9f2f2e5b8 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Quick Note Showwcase ID : Suka Duka Menjadi Tech Content Creator
-
-Narasumber: \* Sandhika Galih \* Borrys Hasian \* Iqbal Farabi \* Riza Fahmi \* Zain Fathoni Alasan…
-
-06 Agt 2022
-
-
-
-](/rangkuman-showwcase-id-suka-duka-menjadi-tech-content-creator/)[
-
-## Menuliskan Skillset pada CV
-
-Beberapa waktu lalu, di Menfess Codingfess ada submit yang cukup menarik, yaitu…
-
-09 Jul 2022
-
-
-
-](/menuliskan-skillset-pada-cv/)

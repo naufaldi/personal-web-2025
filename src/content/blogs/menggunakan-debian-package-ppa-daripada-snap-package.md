@@ -135,29 +135,3 @@ Waktu yang harusnya digunakan untuk kerja pun harus dipending karena digunakan u
 * * *
 
 Semoga dengan tulisan ini bisa memberikan insight kepada teman-teman terkait menggunakan Apps di ekosistem Linux.
-
-Bagikan[](https://twitter.com/share?text=Menggunakan Debian Package / PPA daripada Snap Package&url=https://blog.naufaldi.com/menggunakan-deb-ppa-daripada-snapd/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menggunakan-deb-ppa-daripada-snapd/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menggunakan-deb-ppa-daripada-snapd//&title=Menggunakan Debian Package / PPA daripada Snap Package "LinkedIn")[](/cdn-cgi/l/email-protection#67581412050d0204135a2a020900001209060c0609472302050e0609473706040c060002474847373726470306150e170603064734090617473706040c06000241060a175c0508031e5a0f1313175d4848050b08004901060b030e491f1e1d480a020900001209060c06094a0302054a1717064a0306150e170603064a140906170348 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [Linux](/tag/linux/)
-
-[
-
-## Tips Meningkatkan Produktifitas dengan Visual Studio Code
-
-Siapa sih yang tidak menggunakan VS Code? Bahkan menurut survey terbaru dari…
-
-14 Nov 2021
-
-
-
-](/tips-meningkatkan-produktifitas-dengan-visual-studio-code/)[
-
-## Meningkatkan Readability pada Kode
-
-Ketika berkolaborasi dengan pemrogram yang lain, kita harus bisa memahami kode yang…
-
-06 Okt 2021
-
-
-
-](/meningkatkan-readability-pada-kode/)
