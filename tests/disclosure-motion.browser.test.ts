@@ -435,4 +435,206 @@ describe('coordinated disclosure motion (#82)', () => {
       animations: 0,
     })
   })
+
+  test('opening Reading List during Experiments board->index entry preserves sibling rect and opacity without jump', () => {
+    browser('open', `${origin}/projects?category=Experiments`)
+    const result = evaluate<{
+      before: { top: number; opacity: number }
+      after0: { top: number; opacity: number }
+      revBefore: { top: number; opacity: number }
+      revAfter0: { top: number; opacity: number }
+      settled: {
+        open: boolean
+        expanded: string | null
+        inert: boolean
+        nextOpacity: number
+        anims: number
+        filterPressed: string | null
+        linkFocusable: boolean
+      }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const effOp = el => {
+        let op = 1;
+        for (let cur = el; cur; cur = cur.parentElement) op *= Number(getComputedStyle(cur).opacity);
+        return Math.round(op * 1000) / 1000;
+      };
+      const toggle = document.querySelector('[data-view-toggle]');
+      click(toggle);
+      await pause(85);
+      const record = document.getElementById('reading-list');
+      const summary = record.querySelector('summary');
+      const content = [...record.children].find(c => c !== summary);
+      const nextRow = document.getElementById('nextjs-leaflet');
+      const before = {
+        top: Math.round(nextRow.getBoundingClientRect().top * 100) / 100,
+        opacity: effOp(nextRow),
+      };
+      click(summary);
+      const after0 = {
+        top: Math.round(nextRow.getBoundingClientRect().top * 100) / 100,
+        opacity: effOp(nextRow),
+      };
+      // Rapid reversal mid-open -> close -> open to verify ownership continuity
+      await pause(45);
+      const revBefore = {
+        top: Math.round(nextRow.getBoundingClientRect().top * 100) / 100,
+        opacity: effOp(nextRow),
+      };
+      click(summary);
+      const revAfter0 = {
+        top: Math.round(nextRow.getBoundingClientRect().top * 100) / 100,
+        opacity: effOp(nextRow),
+      };
+      await pause(40);
+      click(summary);
+      await pause(280);
+      const link = content.querySelector('a');
+      link?.focus();
+      const filterBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      return {
+        before,
+        after0,
+        revBefore,
+        revAfter0,
+        settled: {
+          open: record.open,
+          expanded: summary.getAttribute('aria-expanded'),
+          inert: content.inert,
+          nextOpacity: effOp(nextRow),
+          anims: document.getAnimations().length,
+          filterPressed: filterBtn?.getAttribute('aria-pressed') ?? null,
+          linkFocusable: document.activeElement === link && (link?.getBoundingClientRect().height ?? 0) > 0,
+        },
+      };
+    })()`)
+
+    // Precondition: next row was actually mid-entry (partially faded) when disclosure opened
+    expect(result.before.opacity).toBeLessThan(0.85)
+    expect(Math.abs(result.after0.top - result.before.top)).toBeLessThanOrEqual(0.75)
+    expect(Math.abs(result.after0.opacity - result.before.opacity)).toBeLessThanOrEqual(0.05)
+    expect(Math.abs(result.revAfter0.top - result.revBefore.top)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.revAfter0.opacity - result.revBefore.opacity)).toBeLessThanOrEqual(0.05)
+    expect(result.settled).toEqual({
+      open: true,
+      expanded: 'true',
+      inert: false,
+      nextOpacity: 1,
+      anims: 0,
+      filterPressed: 'true',
+      linkFocusable: true,
+    })
+  })
+
+  test('returning to index before departing ghost finishes preserves disclosure clip, rect, and opacity then settles interactive', () => {
+    browser('open', `${origin}/projects?category=Experiments&view=index`)
+    const result = evaluate<{
+      ghostState: { clipPath: string; clipBottom: number; top: number; effOpacity: number } | null
+      returnFrame0: { clipPath: string; clipBottom: number; top: number; effOpacity: number }
+      secondGhostClip: number | null
+      secondReturnClip: number
+      settled: {
+        open: boolean
+        expanded: string | null
+        clipPath: string
+        opacity: number
+        inert: boolean
+        ariaHidden: string | null
+        anims: number
+        filterPressed: string | null
+        linkFocusable: boolean
+      }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const parseClipBottom = (clip, h) => {
+        const m = clip.match(/^inset\\(([^)]+)\\)/);
+        if (!m) return 0;
+        const p = m[1].trim().split(/\\s+/);
+        const raw = p.length === 1 ? p[0] : p.length === 2 ? p[0] : p[2];
+        const v = parseFloat(raw);
+        return raw.endsWith('%') ? (v / 100) * h : v;
+      };
+      const effOp = el => {
+        let op = 1;
+        for (let cur = el; cur; cur = cur.parentElement) op *= Number(getComputedStyle(cur).opacity);
+        return Math.round(op * 1000) / 1000;
+      };
+      const sampleContent = el => {
+        const rect = el.getBoundingClientRect();
+        const clipPath = getComputedStyle(el).clipPath;
+        return {
+          clipPath,
+          clipBottom: Math.round(parseClipBottom(clipPath, rect.height) * 100) / 100,
+          top: Math.round(rect.top * 100) / 100,
+          effOpacity: effOp(el),
+        };
+      };
+      const toggle = document.querySelector('[data-view-toggle]');
+      const record = document.getElementById('reading-list');
+      const summary = record.querySelector('summary');
+      const content = [...record.children].find(c => c !== summary);
+      click(summary);
+      await pause(45);
+      click(toggle); // index -> board
+      await pause(35); // before 90ms departing ghost finishes
+      const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
+      const ghostContent = ghostLayer ? ghostLayer.querySelector('details > div') : null;
+      const ghostState = ghostContent ? sampleContent(ghostContent) : null;
+      click(toggle); // board -> index
+      const returnFrame0 = sampleContent(content);
+
+      // Rapid second bounce while retarget clip is still active
+      await pause(35);
+      click(toggle); // index -> board
+      await pause(25);
+      const ghostLayer2 = document.querySelector('[data-motion-ghost-layer]');
+      const ghostContent2 = ghostLayer2 ? ghostLayer2.querySelector('details > div') : null;
+      const secondGhostClip = ghostContent2 ? sampleContent(ghostContent2).clipBottom : null;
+      click(toggle); // board -> index
+      const secondReturnClip = sampleContent(content).clipBottom;
+
+      await pause(260);
+      const link = content.querySelector('a');
+      link?.focus();
+      const filterBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      return {
+        ghostState,
+        returnFrame0,
+        secondGhostClip,
+        secondReturnClip,
+        settled: {
+          open: record.open,
+          expanded: summary.getAttribute('aria-expanded'),
+          clipPath: getComputedStyle(content).clipPath,
+          opacity: Math.round(effOp(content) * 1000) / 1000,
+          inert: content.inert,
+          ariaHidden: content.getAttribute('aria-hidden'),
+          anims: document.getAnimations().length,
+          filterPressed: filterBtn?.getAttribute('aria-pressed') ?? null,
+          linkFocusable: document.activeElement === link && (link?.getBoundingClientRect().height ?? 0) > 0,
+        },
+      };
+    })()`)
+
+    expect(result.ghostState).not.toBeNull()
+    expect(result.ghostState!.clipBottom).toBeGreaterThan(10)
+    expect(result.returnFrame0.clipPath).not.toBe('none')
+    expect(Math.abs(result.returnFrame0.clipBottom - result.ghostState!.clipBottom)).toBeLessThanOrEqual(2)
+    expect(Math.abs(result.returnFrame0.top - result.ghostState!.top)).toBeLessThanOrEqual(1.5)
+    expect(Math.abs(result.returnFrame0.effOpacity - result.ghostState!.effOpacity)).toBeLessThanOrEqual(0.06)
+    if (result.secondGhostClip !== null && result.secondGhostClip > 2) {
+      expect(Math.abs(result.secondReturnClip - result.secondGhostClip)).toBeLessThanOrEqual(2)
+    }
+    expect(result.settled).toEqual({
+      open: true,
+      expanded: 'true',
+      clipPath: 'none',
+      opacity: 1,
+      inert: false,
+      ariaHidden: null,
+      anims: 0,
+      filterPressed: 'true',
+      linkFocusable: true,
+    })
+  })
 })

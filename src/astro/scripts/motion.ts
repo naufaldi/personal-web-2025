@@ -71,7 +71,39 @@ export function clearGhosts() {
 interface VisualSample {
   rect: DOMRect
   opacity: number
-  descendants?: Array<{ element: HTMLElement; rect: DOMRect; opacity: number }>
+  clipPath?: string
+  descendants?: Array<{ element: HTMLElement; rect: DOMRect; opacity: number; clipPath?: string }>
+}
+function parseInsetValues(clipPath: string): [string, string, string, string] | null {
+  const inner = clipPath.match(/^inset\(([^)]+)\)/)?.[1]
+  if (!inner) return null
+  const box = inner.split(/\bround\b/i)[0]?.trim()
+  if (!box) return null
+  const parts = box.split(/\s+/)
+  if (parts.length === 1) return [parts[0]!, parts[0]!, parts[0]!, parts[0]!]
+  if (parts.length === 2) return [parts[0]!, parts[1]!, parts[0]!, parts[1]!]
+  if (parts.length === 3) return [parts[0]!, parts[1]!, parts[2]!, parts[1]!]
+  if (parts.length === 4) return [parts[0]!, parts[1]!, parts[2]!, parts[3]!]
+  return null
+}
+function activeClipPath(element: HTMLElement): string | undefined {
+  const clip = getComputedStyle(element).clipPath
+  if (!clip || clip === 'none') return undefined
+  const parts = parseInsetValues(clip)
+  if (!parts) return clip
+  return parts.some(part => parseFloat(part) > 0.5) ? clip : undefined
+}
+function unclippedInset(clipPath: string): string | null {
+  const parts = parseInsetValues(clipPath)
+  if (!parts) return null
+  const zeroed = parts.map(part => (parseFloat(part) > 0 ? (part.endsWith('%') ? '0%' : '0px') : part))
+  return `inset(${zeroed.join(' ')})`
+}
+function sampleVisual(element: HTMLElement): VisualSample {
+  const clipPath = activeClipPath(element)
+  return clipPath
+    ? { rect: element.getBoundingClientRect(), opacity: effectiveOpacity(element), clipPath }
+    : { rect: element.getBoundingClientRect(), opacity: effectiveOpacity(element) }
 }
 function ancestorOpacity(element: HTMLElement): number {
   let opacity = 1
@@ -136,35 +168,46 @@ function sampleActiveGhosts(): Map<HTMLElement, VisualSample> {
     const opacity = layerOp * Number(getComputedStyle(clone).opacity)
     const rect = clone.getBoundingClientRect()
     if (rect.width <= 0 || rect.height <= 0 || opacity <= 0.001) continue
-    const sampledDescendants: Array<{ element: HTMLElement; rect: DOMRect; opacity: number }> = []
+    const clipPath = activeClipPath(clone)
+    const sampledDescendants: Array<{ element: HTMLElement; rect: DOMRect; opacity: number; clipPath?: string }> = []
     for (const desc of descendants) {
       if (!desc.clone.isConnected) continue
       const descRect = desc.clone.getBoundingClientRect()
       if (descRect.width <= 0 || descRect.height <= 0) continue
+      const descClip = activeClipPath(desc.clone)
       sampledDescendants.push({
         element: desc.element,
         rect: descRect,
         opacity: effectiveOpacity(desc.clone),
+        ...(descClip ? { clipPath: descClip } : {}),
       })
     }
-    samples.set(source, sampledDescendants.length ? { rect, opacity, descendants: sampledDescendants } : { rect, opacity })
+    const sample: VisualSample = { rect, opacity }
+    if (clipPath) sample.clipPath = clipPath
+    if (sampledDescendants.length) sample.descendants = sampledDescendants
+    samples.set(source, sample)
   }
   return samples
 }
 function retarget(element: HTMLElement, prior: VisualSample, duration: number) {
+  cancel(element)
   const next = element.getBoundingClientRect()
   const dx = prior.rect.left - next.left
   const dy = prior.rect.top - next.top
   const startOpacity = localStartOpacity(element, prior.opacity)
-  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || startOpacity < 0.99) {
-    play(
-      element,
-      [
-        { opacity: startOpacity, transform: `translate(${dx}px, ${dy}px)` },
-        { opacity: 1, transform: 'translate(0, 0)' },
-      ],
-      { duration, easing: motion.smooth },
-    )
+  const fromClip = prior.clipPath
+  const toClip = fromClip ? unclippedInset(fromClip) : null
+  const hasMove = Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5
+  const hasFade = startOpacity < 0.99
+  const hasClip = Boolean(fromClip && toClip)
+  if (hasMove || hasFade || hasClip) {
+    const fromFrame: Keyframe = { opacity: startOpacity, transform: `translate(${dx}px, ${dy}px)` }
+    const toFrame: Keyframe = { opacity: 1, transform: 'translate(0, 0)' }
+    if (hasClip && fromClip && toClip) {
+      fromFrame.clipPath = fromClip
+      toFrame.clipPath = toClip
+    }
+    play(element, [fromFrame, toFrame], { duration, easing: motion.smooth })
   }
   if (!prior.descendants?.length) return
   for (const desc of prior.descendants) {
@@ -199,6 +242,7 @@ interface GhostSnapshot {
   descendants: GhostDescendant[]
   rect: DOMRect
   opacity: number
+  clipPath?: string
   wrapperClass?: string
 }
 function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
@@ -239,6 +283,7 @@ function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
       pointerEvents: 'none',
       transform: 'none',
       opacity: String(Math.min(1, snap.opacity / hostOpacity)),
+      ...(snap.clipPath ? { clipPath: snap.clipPath } : {}),
     })
     if (snap.wrapperClass) {
       let wrapper = wrappers.get(snap.wrapperClass)
@@ -295,6 +340,38 @@ export function settleMotion() {
   activeDisclosures.clear()
   completions.forEach(complete => complete())
 }
+function cancelActiveDisclosures(scope?: HTMLElement) {
+  for (const record of [...activeDisclosures]) {
+    if (scope && !scope.contains(record)) continue
+    const state = disclosures.get(record)
+    if (!state) { activeDisclosures.delete(record); continue }
+    const complete = pending.get(state.content)
+    if (complete) {
+      pending.delete(state.content)
+      complete()
+    } else {
+      clearDisclosureAnims(state)
+      state.closing = false
+      state.content.inert = false
+      state.content.removeAttribute('aria-hidden')
+      activeDisclosures.delete(record)
+    }
+  }
+}
+function sampleWithGhost(element: HTMLElement): VisualSample & { ghost: { clone: HTMLElement; descendants: GhostDescendant[] } } {
+  const base = sampleVisual(element)
+  const ghost = cloneWithAnimatedState(element)
+  if (ghost.descendants.length) {
+    const descendants: Array<{ element: HTMLElement; rect: DOMRect; opacity: number; clipPath?: string }> = []
+    for (const desc of ghost.descendants) {
+      const descSample = sampleVisual(desc.element)
+      if (descSample.rect.width <= 0 || descSample.rect.height <= 0) continue
+      descendants.push({ element: desc.element, ...descSample })
+    }
+    if (descendants.length) base.descendants = descendants
+  }
+  return { ...base, ghost }
+}
 export function transitionView(options: {
   host: HTMLElement
   departing: () => Array<{ element: HTMLElement; wrapperClass?: string }>
@@ -305,6 +382,7 @@ export function transitionView(options: {
 }) {
   if (!canAnimate(options.requested)) {
     settleExits()
+    cancelActiveDisclosures(options.host)
     options.cancelTargets.forEach(cancel)
     options.mutate()
     return
@@ -316,6 +394,7 @@ export function transitionView(options: {
     if (element.hidden || !visible(element)) continue
     const opacity = effectiveOpacity(element)
     if (opacity <= 0.001) continue
+    const clipPath = activeClipPath(element)
     const { clone, descendants } = cloneWithAnimatedState(element)
     rawSnapshots.push({
       element,
@@ -323,10 +402,12 @@ export function transitionView(options: {
       descendants,
       rect: element.getBoundingClientRect(),
       opacity,
+      ...(clipPath ? { clipPath } : {}),
       wrapperClass,
     })
   }
   settleExits()
+  cancelActiveDisclosures(options.host)
   options.cancelTargets.forEach(cancel)
   options.mutate()
   spawnGhosts(options.host, rawSnapshots.filter(snap => Boolean(snap.element.closest('[hidden]'))))
@@ -357,6 +438,7 @@ export function transitionFilter(options: {
 }) {
   if (!canAnimate(options.requested)) {
     settleExits()
+    cancelActiveDisclosures(options.host)
     options.items.forEach(cancel)
     if (options.empty) cancel(options.empty)
     options.mutate()
@@ -364,24 +446,17 @@ export function transitionFilter(options: {
   }
   const ghostSamples = sampleActiveGhosts()
   const beforeContainerClass = options.container.className
-  const before = new Map<HTMLElement, { rect: DOMRect; opacity: number; ghost: { clone: HTMLElement; descendants: GhostDescendant[] } }>()
+  const before = new Map<HTMLElement, VisualSample & { ghost: { clone: HTMLElement; descendants: GhostDescendant[] } }>()
   for (const item of options.items) {
     if (!item.hidden && visible(item)) {
-      before.set(item, {
-        rect: item.getBoundingClientRect(),
-        opacity: effectiveOpacity(item),
-        ghost: cloneWithAnimatedState(item),
-      })
+      before.set(item, sampleWithGhost(item))
     }
   }
   const beforeEmpty = options.empty && !options.empty.hidden && visible(options.empty)
-    ? {
-        rect: options.empty.getBoundingClientRect(),
-        opacity: effectiveOpacity(options.empty),
-        ghost: cloneWithAnimatedState(options.empty),
-      }
+    ? sampleWithGhost(options.empty)
     : null
   settleExits()
+  cancelActiveDisclosures(options.host)
   options.items.forEach(cancel)
   if (options.empty) cancel(options.empty)
   options.mutate()
@@ -395,6 +470,7 @@ export function transitionFilter(options: {
         descendants: snap.ghost.descendants,
         rect: snap.rect,
         opacity: snap.opacity,
+        ...(snap.clipPath ? { clipPath: snap.clipPath } : {}),
         wrapperClass: beforeContainerClass,
       })
     }
@@ -406,6 +482,7 @@ export function transitionFilter(options: {
       descendants: beforeEmpty.ghost.descendants,
       rect: beforeEmpty.rect,
       opacity: beforeEmpty.opacity,
+      ...(beforeEmpty.clipPath ? { clipPath: beforeEmpty.clipPath } : {}),
     })
   }
   spawnGhosts(options.host, departing)
@@ -575,6 +652,50 @@ function anchorSummary(summary: HTMLElement, beforeTop: number) {
   }
 }
 
+function animateDisclosureSiblings(
+  state: DisclosureState,
+  siblings: HTMLElement[],
+  beforeSamples: Map<HTMLElement, VisualSample>,
+  intersects: (top: number, bottom: number) => boolean,
+  duration: number,
+  toY: number,
+  fillForwards: boolean,
+) {
+  for (const el of siblings) {
+    const before = beforeSamples.get(el)
+    if (!before) continue
+    const afterRect = el.getBoundingClientRect()
+    const fromX = before.rect.left - afterRect.left
+    const fromY = before.rect.top - afterRect.top
+    const fromOpacity = localStartOpacity(el, before.opacity)
+    const fromClip = before.clipPath
+    const toClip = fromClip ? unclippedInset(fromClip) : null
+    const hasMove = Math.abs(fromX) >= 0.5 || Math.abs(toY - fromY) >= 0.5
+    const hasFade = fromOpacity < 0.99
+    const hasClip = Boolean(fromClip && toClip)
+    if (!hasMove && !hasFade && !hasClip) continue
+    if (!intersects(before.rect.top, before.rect.bottom) && !intersects(afterRect.top + toY, afterRect.bottom + toY)) continue
+    const fromFrame: Keyframe = { transform: `translate(${fromX}px, ${fromY}px)` }
+    const toFrame: Keyframe = { transform: `translate(0px, ${toY}px)` }
+    if (hasFade) {
+      fromFrame.opacity = fromOpacity
+      toFrame.opacity = 1
+    }
+    if (hasClip && fromClip && toClip) {
+      fromFrame.clipPath = fromClip
+      toFrame.clipPath = toClip
+    }
+    const anim = play(
+      el,
+      [fromFrame, toFrame],
+      fillForwards ? { duration, easing: motion.out, fill: 'forwards' } : { duration, easing: motion.out },
+      undefined,
+      fillForwards ? undefined : () => { state.siblingAnims.delete(el) },
+    )
+    state.siblingAnims.set(el, anim)
+  }
+}
+
 export function setDisclosure(record: HTMLDetailsElement, open: boolean, requested = false) {
   const state = disclosures.get(record)
   if (!state) { record.open = open; return }
@@ -622,9 +743,10 @@ export function setDisclosure(record: HTMLDetailsElement, open: boolean, request
     content.removeAttribute('aria-hidden')
 
     if (!wasOpen) {
-      const beforeRects = new Map<HTMLElement, DOMRect>()
-      for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+      const beforeSiblings = new Map<HTMLElement, VisualSample>()
+      for (const el of siblings) beforeSiblings.set(el, sampleVisual(el))
       clearDisclosureAnims(state)
+      for (const el of siblings) cancel(el)
       record.open = true
       anchorSummary(summary, summaryTopBefore)
 
@@ -634,22 +756,7 @@ export function setDisclosure(record: HTMLDetailsElement, open: boolean, request
       const duration = motion.disclosureOpen
       activeDisclosures.add(record)
 
-      for (const el of siblings) {
-        const beforeRect = beforeRects.get(el)
-        if (!beforeRect) continue
-        const afterRect = el.getBoundingClientRect()
-        const fromY = beforeRect.top - afterRect.top
-        if (Math.abs(fromY) < 0.5) continue
-        if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(afterRect.top, afterRect.bottom)) continue
-        const anim = play(
-          el,
-          [{ transform: `translateY(${fromY}px)` }, { transform: 'translateY(0px)' }],
-          { duration, easing: motion.out },
-          undefined,
-          () => { state.siblingAnims.delete(el) },
-        )
-        state.siblingAnims.set(el, anim)
-      }
+      animateDisclosureSiblings(state, siblings, beforeSiblings, intersects, duration, 0, false)
 
       state.contentAnim = play(
         content,
@@ -677,31 +784,17 @@ export function setDisclosure(record: HTMLDetailsElement, open: boolean, request
     const fromOpacity = Number(cs.opacity)
     const fromTransform = cs.transform && cs.transform !== 'none' ? cs.transform : 'translateY(0px)'
 
-    const beforeRects = new Map<HTMLElement, DOMRect>()
-    for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+    const beforeSiblings = new Map<HTMLElement, VisualSample>()
+    for (const el of siblings) beforeSiblings.set(el, sampleVisual(el))
 
     clearDisclosureAnims(state)
+    for (const el of siblings) cancel(el)
 
     const remaining = contentHeight > 0 ? Math.max(0.4, Math.min(1, curClipBottom / contentHeight)) : 1
     const duration = Math.max(90, Math.round(motion.disclosureOpen * remaining))
     activeDisclosures.add(record)
 
-    for (const el of siblings) {
-      const beforeRect = beforeRects.get(el)
-      if (!beforeRect) continue
-      const afterRect = el.getBoundingClientRect()
-      const fromY = beforeRect.top - afterRect.top
-      if (Math.abs(fromY) < 0.5) continue
-      if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(afterRect.top, afterRect.bottom)) continue
-      const anim = play(
-        el,
-        [{ transform: `translateY(${fromY}px)` }, { transform: 'translateY(0px)' }],
-        { duration, easing: motion.out },
-        undefined,
-        () => { state.siblingAnims.delete(el) },
-      )
-      state.siblingAnims.set(el, anim)
-    }
+    animateDisclosureSiblings(state, siblings, beforeSiblings, intersects, duration, 0, false)
 
     state.contentAnim = play(
       content,
@@ -753,10 +846,11 @@ export function setDisclosure(record: HTMLDetailsElement, open: boolean, request
   const fromOpacity = isAnimating ? Number(cs.opacity) : 1
   const fromTransform = isAnimating && cs.transform && cs.transform !== 'none' ? cs.transform : 'translateY(0px)'
 
-  const beforeRects = new Map<HTMLElement, DOMRect>()
-  for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+  const beforeSiblings = new Map<HTMLElement, VisualSample>()
+  for (const el of siblings) beforeSiblings.set(el, sampleVisual(el))
 
   clearDisclosureAnims(state)
+  for (const el of siblings) cancel(el)
 
   const remaining = contentHeight > 0 ? Math.max(0.4, Math.min(1, 1 - curClipBottom / contentHeight)) : 1
   const duration = Math.max(80, Math.round(motion.disclosureClose * remaining))
@@ -781,21 +875,7 @@ export function setDisclosure(record: HTMLDetailsElement, open: boolean, request
   }
   pending.set(content, finishClose)
 
-  for (const el of siblings) {
-    const beforeRect = beforeRects.get(el)
-    if (!beforeRect) continue
-    const layoutRect = el.getBoundingClientRect()
-    const fromY = beforeRect.top - layoutRect.top
-    const toY = -deltaH
-    if (Math.abs(toY - fromY) < 0.5) continue
-    if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(layoutRect.top + toY, layoutRect.bottom + toY)) continue
-    const anim = play(
-      el,
-      [{ transform: `translateY(${fromY}px)` }, { transform: `translateY(${toY}px)` }],
-      { duration, easing: motion.out, fill: 'forwards' },
-    )
-    state.siblingAnims.set(el, anim)
-  }
+  animateDisclosureSiblings(state, siblings, beforeSiblings, intersects, duration, -deltaH, true)
 
   state.contentAnim = play(
     content,
