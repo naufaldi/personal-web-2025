@@ -102,29 +102,3 @@ The result? More momentum in how we learn and build—especially when we’re wo
 
 At the end of the day, AI isn’t a shortcut. It’s a multiplier.  
 It doesn’t replace documentation—it **amplifies** it.
-
-Bagikan[](https://twitter.com/share?text=Catching Up with AI&url=https://blog.naufaldi.com/catching-up-with-ai/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/catching-up-with-ai/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/catching-up-with-ai//&title=Catching Up with AI "LinkedIn")[](/cdn-cgi/l/email-protection#211e5254434b4442551c6240554249484f46017451015648554901606807404c511a434e45581c495555511b0e0e434d4e460f47404d45480f59585b0e4240554249484f460c54510c564855490c40480e "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Opini](/tag/opini/)
-
-[
-
-## What Does It Really Mean to Be a Frontend Engineer?
-
-“Frontend engineer” can mean many things, depending on where you work. At…
-
-05 Mei 2025
-
-
-
-](/what-does-it-really-mean-to-be-a-frontend-engineer/)[
-
-## Tab Navigation vs Route-Based Navigation in React: My Experience with Large Datasets
-
-Today I want to share my journey with a common React challenge:…
-
-12 Mar 2025
-
-
-
-](/tab-navigation-vs-route-based-navigation-in-react-my-experience-with-large-datasets/)

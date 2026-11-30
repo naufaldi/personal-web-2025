@@ -109,29 +109,3 @@ ben-rogerson/twin.macro
 ![Image](https://repository-images.githubusercontent.com/241534790/69c92980-3222-11eb-992f-a0802be3963d)
 
 ](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Berbagai Cara Membuat Kondisional Class Component / CSS di Emotion dan Tailwind Macro&url=https://blog.naufaldi.com/membuat-props-class-component-di-emotion-dan-tailwind-macro/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membuat-props-class-component-di-emotion-dan-tailwind-macro/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membuat-props-class-component-di-emotion-dan-tailwind-macro//&title=Berbagai Cara Membuat Kondisional Class Component / CSS di Emotion dan Tailwind Macro "LinkedIn")[](/cdn-cgi/l/email-protection#19266a6c7b737c7a6d245b7c6b7b787e7870395a786b7839547c747b6c786d395276777d706a7076777875395a75786a6a395a76746976777c776d3936395a4a4a397d70395c74766d707677397d7877394d7870756e70777d3954787a6b763f787469227b767d6024716d6d692336367b75767e377f78757d703761606336747c747b6c786d34696b76696a347a75786a6a347a76746976777c776d347d70347c74766d707677347d7877346d7870756e70777d3474787a6b7636 "Email")
-
-Topik [CSS](/tag/css/) [Insight](/tag/insight/) [TailwindCSS](/tag/tailwindcss/) [Tutorial](/tag/tutorial/)
-
-[
-
-## List Kumpulan Tailwind UI Kit dan Tailwind UI Block
-
-Ada kalanya, tanpa dengan kita membutuhkan referensi komponen komponen yang digunakan. Ada…
-
-26 Apr 2021
-
-
-
-](/list-kumpulan-tailwind-ui-kit-dan-tailwind-ui-block/)[
-
-## Menggunakan Gulp untuk membuat Reusable Component di HTML,CSS dan Vanilla JS
-
-Pengenalan Gulp merupakan salah satu tools untuk proses task management seperti automasi,…
-
-01 Apr 2021
-
-
-
-](/menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js/)

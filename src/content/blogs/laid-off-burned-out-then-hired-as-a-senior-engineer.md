@@ -211,29 +211,3 @@ Now, I don’t just want to be a Frontend Developer.
 I want to be a **Software Engineer**.
 
 And that’s why I wrote all this — to share my story, how I survived, how I learned, and how I finally made it.
-
-Bagikan[](https://twitter.com/share?text=Laid Off. Burned Out. Then Hired as a Senior Engineer.&url=https://blog.naufaldi.com/laid-off-burned-out-hired-senior-engineer/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/laid-off-burned-out-hired-senior-engineer/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/laid-off-burned-out-hired-senior-engineer//&title=Laid Off. Burned Out. Then Hired as a Senior Engineer. "LinkedIn")[](/cdn-cgi/l/email-protection#b28dc1c7d0d8d7d1c68ffed3dbd692fdd4d49c92f0c7c0dcd7d692fdc7c69c92e6dad7dc92fadbc0d7d692d3c192d392e1d7dcdbddc092f7dcd5dbdcd7d7c09c94d3dfc289d0ddd6cb8fdac6c6c2889d9dd0deddd59cd4d3ded6db9ccacbc89dded3dbd69fddd4d49fd0c7c0dcd7d69fddc7c69fdadbc0d7d69fc1d7dcdbddc09fd7dcd5dbdcd7d7c09d "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [Unemployed Journal](/tag/unemployed-journal/)
-
-[
-
-## From Fetcher Function to Custom Hook: A Practical Guide with React Query
-
-1\. Introduction Data fetching in React often starts simple. A classic example…
-
-13 Mei 2025
-
-
-
-](/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-quer/)[
-
-## What Does It Really Mean to Be a Frontend Engineer?
-
-“Frontend engineer” can mean many things, depending on where you work. At…
-
-05 Mei 2025
-
-
-
-](/what-does-it-really-mean-to-be-a-frontend-engineer/)

@@ -36,29 +36,3 @@ Here’s my to-do list:
 *   Schedule 1:1 sessions with senior professionals for insights and motivation
 
 I hope this routine helps me become more productive and focused during this challenging time.
-
-Bagikan[](https://twitter.com/share?text=Open Journal: My Journey After Getting Laid Off #1&url=https://blog.naufaldi.com/open-journal-my-journey-after-getting-laid-off/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/open-journal-my-journey-after-getting-laid-off/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/open-journal-my-journey-after-getting-laid-off//&title=Open Journal: My Journey After Getting Laid Off #1 "LinkedIn")[](/cdn-cgi/l/email-protection#e2dd91978088878196dfad92878cc2a88d97908c838ed8c2af9bc2a88d97908c879bc2a384968790c2a58796968b8c85c2ae838b86c2ad8484c2c1d3c4838f92d9808d869bdf8a969692d8cdcd808e8d85cc84838e868bcc9a9b98cd8d92878ccf888d97908c838ecf8f9bcf888d97908c879bcf8384968790cf858796968b8c85cf8e838b86cf8d8484cd "Email")
-
-Topik [Unemployed Journal](/tag/unemployed-journal/)
-
-[
-
-## Open Journal : A Day of Reflection and Action
-
-Recap Yesterday Yesterday, I spent most of the day working from the…
-
-21 Feb 2025
-
-
-
-](/open-journal-a-day-of-reflection-and-action/)[
-
-## How to Approach Code Optimization Questions in Interviews: A Frontend Engineer's Guide
-
-Recently, during an interview, I was asked a question that caught me…
-
-07 Okt 2024
-
-
-
-](/guide-to-code-optimization-questions-for-frontend-engineers/)

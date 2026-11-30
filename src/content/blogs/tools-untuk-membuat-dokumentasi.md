@@ -262,29 +262,3 @@ In software development we create different types of documentation. Let’s tell
 ![Image](https://images.prismic.io/superpupertest/bfdee19c-ad15-4ea5-b12e-5a2e6ffbf909_The+Importance+of+Documentation+in+Software+Development.webp)
 
 ](https://maddevs.io/customer-university/importance-of-documentation/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Tools untuk Membuat Dokumentasi&url=https://blog.naufaldi.com/tools-membuat-dokumentasi/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/tools-membuat-dokumentasi/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/tools-membuat-dokumentasi//&title=Tools untuk Membuat Dokumentasi "LinkedIn")[](/cdn-cgi/l/email-protection#b986caccdbd3dcdacd84edd6d6d5ca99ccd7cdccd299f4dcd4dbccd8cd99fdd6d2ccd4dcd7cdd8cad09fd8d4c982dbd6ddc084d1cdcdc9839696dbd5d6de97dfd8d5ddd097c1c0c396cdd6d6d5ca94d4dcd4dbccd8cd94ddd6d2ccd4dcd7cdd8cad096 "Email")
-
-Topik [Insight](/tag/insight/) [Opini](/tag/opini/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Unit Testing React Component
-
-Mengutip salah satu research, bahwasannya dengan melakukan unit testing, kita akan bisa…
-
-01 Jul 2022
-
-
-
-](/unit-testing-react-component/)[
-
-## Cara Menonaktifkan Scroll Horizontal pada Visual Studio Code
-
-Secara default, VS Code memiliki fitur untuk membuat kode editor kita bisa…
-
-31 Mar 2022
-
-
-
-](/cara-menonaktifkan-scroll-horizontal-pada-visual-studio-code/)

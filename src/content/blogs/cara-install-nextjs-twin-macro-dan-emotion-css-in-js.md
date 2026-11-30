@@ -170,29 +170,3 @@ Packed with examples for different frameworks, this repo helps you get started w
 ![Image](https://repository-images.githubusercontent.com/292246407/0b9e4580-3226-11eb-9621-640bb2391c37)
 
 ](https://github.com/ben-rogerson/twin.examples/tree/master/next-emotion?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Cara Install NextJS + twin.macro + Emotion&url=https://blog.naufaldi.com/memulai-nextjs-tailwind-macro-emotion/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/memulai-nextjs-tailwind-macro-emotion/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/memulai-nextjs-tailwind-macro-emotion//&title=Cara Install NextJS + twin.macro + Emotion "LinkedIn")[](/cdn-cgi/l/email-protection#ab94d8dec9c1cec8df96e8cad9ca8be2c5d8dfcac7c78be5ced3dfe1f88b808bdfdcc2c585c6cac8d9c48b808beec6c4dfc2c4c58dcac6db90c9c4cfd296c3dfdfdb918484c9c7c4cc85cdcac7cfc285d3d2d184c6cec6dec7cac286c5ced3dfc1d886dfcac2c7dcc2c5cf86c6cac8d9c486cec6c4dfc2c4c584 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [TailwindCSS](/tag/tailwindcss/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Menggunakan Gulp untuk membuat Reusable Component di HTML,CSS dan Vanilla JS
-
-Pengenalan Gulp merupakan salah satu tools untuk proses task management seperti automasi,…
-
-01 Apr 2021
-
-
-
-](/menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js/)[
-
-## twin.macro Sebagai Alternatif menggunakan TailwindCSS dan CSS-in-JS
-
-twin.macro adalah salah satu library yang dibuat oleh Ben Rogerson, menggunakan…
-
-15 Mar 2021
-
-
-
-](/menggunakan-twin-macro-dan-emotion-di-nextjs/)

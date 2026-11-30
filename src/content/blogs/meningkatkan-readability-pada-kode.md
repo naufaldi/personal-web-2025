@@ -198,29 +198,3 @@ Terlepas dari situ, saya sendiri masih terus mencari dan memikirkan untuk bisa m
 Jadi bila ada yang salah atau saran pada tulisan ini silahkan tulis komentar di Twitterku, [@f2aldi](https://twitter.com/f2aldi?ref=blog.naufaldi.com) dan mari kita berdiskusi. Boleh juga bila teman-teman ada yang ingin ditanyakan terkait dengan tulisan ini.
 
 Semoga membantu ya!
-
-Bagikan[](https://twitter.com/share?text=Meningkatkan Readability pada Kode&url=https://blog.naufaldi.com/meningkatkan-readability-pada-kode/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/meningkatkan-readability-pada-kode/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/meningkatkan-readability-pada-kode//&title=Meningkatkan Readability pada Kode "LinkedIn")[](/cdn-cgi/l/email-protection#d7e8a4a2b5bdb2b4a3ea9ab2b9beb9b0bcb6a3bcb6b9f785b2b6b3b6b5bebbbea3aef7a7b6b3b6f79cb8b3b2f1b6baa7ecb5b8b3aeeabfa3a3a7edf8f8b5bbb8b0f9b1b6bbb3bef9afaeadf8bab2b9beb9b0bcb6a3bcb6b9faa5b2b6b3b6b5bebbbea3aefaa7b6b3b6fabcb8b3b2f8 "Email")
-
-Topik [Insight](/tag/insight/) [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Menggunakan Debian Package / PPA daripada Snap Package
-
-Beberapa waktu lalu saat saya menggunakan ubuntu, saya mencoba untuk melakukan install…
-
-18 Okt 2021
-
-
-
-](/menggunakan-deb-ppa-daripada-snapd/)[
-
-## Pattern Blur Image, memilih antara SVG atau PNG
-
-Sebulan terakhir ini, saya mendapatkan salah satu pekerjaan untuk implementasi sebuah situs…
-
-09 Sep 2021
-
-
-
-](/pattern-blur-memilih-antara-svg-atau-png/)

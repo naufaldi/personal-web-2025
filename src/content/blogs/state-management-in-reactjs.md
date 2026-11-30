@@ -275,29 +275,3 @@ An overview of the best state management libraries and how to choose the right s
 ](https://daveceddia.com/react-state-management/?ref=blog.naufaldi.com)
 
 > [A guide to choosing the right React state management solution](http://blog.logrocket.com/guide-choosing-right-react-state-management-solution/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=State Management in ReactJS&url=https://blog.naufaldi.com/memilih-state-management/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/memilih-state-management/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/memilih-state-management//&title=State Management in ReactJS "LinkedIn")[](/cdn-cgi/l/email-protection#c4fbb7b1a6aea1a7b0f997b0a5b0a1e489a5aaa5a3a1a9a1aab0e4adaae496a1a5a7b08e97e2a5a9b4ffa6aba0bdf9acb0b0b4feebeba6a8aba3eaa2a5a8a0adeabcbdbeeba9a1a9ada8adace9b7b0a5b0a1e9a9a5aaa5a3a1a9a1aab0eb "Email")
-
-Topik [Getting Started](/tag/getting-started/) [Insight](/tag/insight/) [ReactJS](/tag/reactjs/)
-
-[
-
-## How to add Open Graph to NextJS
-
-Open Graph Protocol The Open Graph Protocol is a technology created by…
-
-26 Jun 2023
-
-
-
-](/menambahkan-open-graph-pada-web-app-nextjs/)[
-
-## Tips Memaksimalkan Magang
-
-#NGL Muncul sebuah pertanyaan sebagai berikut sebagai fe lvl beginner, dapet magang…
-
-21 Apr 2023
-
-
-
-](/tips-memaksimalkan-magang/)

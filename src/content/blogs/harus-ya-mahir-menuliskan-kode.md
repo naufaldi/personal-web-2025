@@ -72,29 +72,3 @@ Selain itu, Industri selalu meminta tanpa mau memupuk. Mereka hanya meminta tale
 Ya, berbicara soal pekerjaan ini sangat kompleks karena pekerjaan ini memang masih seumur jagung namun pertumbuhannya sangat tinggi sehingga _gap_\-nya sangat besar antara pendidikan, industri dan talent.
 
 _[Tulisan ulang dari Quora Indonesia](https://qr.ae/pNPB3L?ref=blog.naufaldi.com)_
-
-Bagikan[](https://twitter.com/share?text=Harus ya, mahir menuliskan kode?&url=https://blog.naufaldi.com/harus-mahir-menuliskan-kode/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/harus-mahir-menuliskan-kode/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/harus-mahir-menuliskan-kode//&title=Harus ya, mahir menuliskan kode? "LinkedIn")[](/cdn-cgi/l/email-protection#6e511d1b0c040b0d1a53260f1c1b1d4e170f424e030f06071c4e030b001b02071d050f004e05010a0b51480f031e550c010a1753061a1a1e5441410c02010940080f020a074016171441060f1c1b1d43030f06071c43030b001b02071d050f004305010a0b41 "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## If you’re not paying for the product, then you’re the product
-
-”There are only two industries that call their customers ‘users’: illegal drugs…
-
-30 Sep 2020
-
-
-
-](/if-youre-not-paying-for-the-product-then-youre-the-product/)[
-
-## Tantangan dan Kesulitan sebagai Frontend Dev
-
-Setiap pekerjaan memiliki tantangan atau kesulitan yang ditemui. Tidak terkecuali seorang Frontend…
-
-29 Sep 2020
-
-
-
-](/tantangan-sebagai-frontend-dev/)

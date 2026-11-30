@@ -122,29 +122,3 @@ Dukung Naufaldi Rafif S di Karyakarsa!
 ![Image](https://karyakarsa.s3.ap-southeast-1.amazonaws.com/header-5e38f4d4bc716.jpg)
 
 ](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Alasan Import SVG sebagai React Component&url=https://blog.naufaldi.com/alasan-import-svg-sebagai-react-component/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/alasan-import-svg-sebagai-react-component/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/alasan-import-svg-sebagai-react-component//&title=Alasan Import SVG sebagai React Component "LinkedIn")[](/cdn-cgi/l/email-protection#f1ce8284939b949285ccb09d9082909fd1b89c819e8385d1a2a7b6d182949390969098d1a394909285d1b29e9c819e9f949f85d7909c81ca939e9588cc99858581cbdede939d9e96df97909d9598df89888bde909d9082909fdc989c819e8385dc828796dc82949390969098dc8394909285dc929e9c819e9f949f85de "Email")
-
-Topik [ReactJS](/tag/reactjs/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Cara Import SVG sebagai React Component di NextJS
-
-Problem NextJS secara default tidak mendukung untuk bisa melakukan import pada SVG…
-
-10 Nov 2020
-
-
-
-](/cara-import-svg-sebagai-react-component-di-nextjs/)[
-
-## Cara Setup Tailwind CSS + React Create App (CRA)
-
-Pada kesempatan kali ini, saya mencoba untuk membuat tutorial bagaimana setup / melakukan…
-
-08 Nov 2020
-
-
-
-](/cara-setup-tailwind-css-react-create-app-cra/)

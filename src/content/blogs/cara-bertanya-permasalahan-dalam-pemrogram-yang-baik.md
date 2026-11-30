@@ -56,29 +56,3 @@ Namun, sebagai penanya dalam sebuah forum. Ada baiknya kita selalu memberikan _f
 Akhir kata, semoga dengan tulisan ini bisa memperbaiki cara kita untuk bertanya diforum forum IT di Indonesia.
 
 Semoga membantu!
-
-Bagikan[](https://twitter.com/share?text=Cara Bertanya Permasalahan dalam Pemrogram yang Baik&url=https://blog.naufaldi.com/cara-bertanya-permasalahan-dalam-pemrogram-yang-baik/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-bertanya-permasalahan-dalam-pemrogram-yang-baik/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-bertanya-permasalahan-dalam-pemrogram-yang-baik//&title=Cara Bertanya Permasalahan dalam Pemrogram yang Baik "LinkedIn")[](/cdn-cgi/l/email-protection#86b9f5f3e4ece3e5f2bbc5e7f4e7a6c4e3f4f2e7e8ffe7a6d6e3f4ebe7f5e7eae7eee7e8a6e2e7eae7eba6d6e3ebf4e9e1f4e7eba6ffe7e8e1a6c4e7efeda0e7ebf6bde4e9e2ffbbeef2f2f6bca9a9e4eae9e1a8e0e7eae2efa8fefffca9e5e7f4e7abe4e3f4f2e7e8ffe7abf6e3f4ebe7f5e7eae7eee7e8abe2e7eae7ebabf6e3ebf4e9e1f4e7ebabffe7e8e1abe4e7efeda9 "Email")
-
-Topik [Opini](/tag/opini/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Membuat Redirect dengan OnClick / After Event di React
-
-Permasalahan Pernah tidak, memiliki sebuah element yang telah dibuat sedemikian rupa, ternyata…
-
-14 Nov 2020
-
-
-
-](/membuat-redirect-onclick-routes/)[
-
-## Dunia Programming Tidak Hanya Berkutat seputar Logika dan Matematika
-
-Kemarin lusa, saya mendapatkan permintaan jawaban menarik di Quora Indonesia. Q: Saya…
-
-10 Nov 2020
-
-
-
-](/dunia-programming-tidak-hanya-berkutat-seputar-logika-dan-matematika/)

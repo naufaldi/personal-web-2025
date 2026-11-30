@@ -81,29 +81,3 @@ Pergi ke Kota lain butuh uangkan? Bahkan biaya naik kereta dan Grab/Gojek.
 Semua orang punya cerita masing-masing. Saya masih ingat, Discord pertama saya saat saya menyadari bahwa Burnout itu nyata. Bahkan kita sendiri tidak tahu kapan Burnout itu akan datang, tidak ada tanda-tandanya(yang saya sadari). Namun, belajar dari beberapa kali burnout dan yang terkahir cukup parah, maka saya banyak melakukan perubahan dalam kehidupan diriku.
 
 Bagaimana denganmu? Gimana caramu menghadapi dan mencegah burnout?
-
-Bagikan[](https://twitter.com/share?text=Burnout dan Cara Mengatasi&url=https://blog.naufaldi.com/burn-out-dan-cara-recovery/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/burn-out-dan-cara-recovery/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/burn-out-dan-cara-recovery//&title=Burnout dan Cara Mengatasi "LinkedIn")[](/cdn-cgi/l/email-protection#8ab5f9ffe8e0efe9feb7c8fff8e4e5fffeaaeeebe4aac9ebf8ebaac7efe4edebfeebf9e3acebe7fab1e8e5eef3b7e2fefefab0a5a5e8e6e5eda4ecebe6eee3a4f2f3f0a5e8fff8e4a7e5fffea7eeebe4a7e9ebf8eba7f8efe9e5fceff8f3a5 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Debugging Front-end Issues: Tools and Techniques
-
-Debugging skills are essential for front-end developers as we create products for…
-
-24 Jan 2023
-
-
-
-](/debugging-front-end-issues-tools-and-techniques/)[
-
-## Firefox Relay, For Anonymous Email
-
-Firefox Relay⁩ email masks protect your true email address from public view,…
-
-19 Sep 2022
-
-
-
-](/firefox-relay-for-email-anonymous/)

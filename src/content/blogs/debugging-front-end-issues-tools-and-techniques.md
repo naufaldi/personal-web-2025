@@ -94,29 +94,3 @@ Sentry can be used for web, mobile and server-side applications, and supports mu
 * * *
 
 Debugging code as a front-end developer can be quite challenging in today's environment, especially with the many new features and tools available. However, new updates and features are continually being released to improve debugging. Some examples that are not mentioned in this article include the Debugger in Chrome and Elastic APM. It is hoped that this article will help to improve the debugging skills of front-end developers.
-
-Bagikan[](https://twitter.com/share?text=Debugging Front-end Issues: Tools and Techniques&url=https://blog.naufaldi.com/debugging-front-end-issues-tools-and-techniques/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/debugging-front-end-issues-tools-and-techniques/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/debugging-front-end-issues-tools-and-techniques//&title=Debugging Front-end Issues: Tools and Techniques "LinkedIn")[](/cdn-cgi/l/email-protection#a09fd3d5c2cac5c3d49de4c5c2d5c7c7c9cec780e6d2cfced48dc5cec480e9d3d3d5c5d39a80f4cfcfccd380c1cec480f4c5c3c8cec9d1d5c5d386c1cdd09bc2cfc4d99dc8d4d4d09a8f8fc2cccfc78ec6c1ccc4c98ed8d9da8fc4c5c2d5c7c7c9cec78dc6d2cfced48dc5cec48dc9d3d3d5c5d38dd4cfcfccd38dc1cec48dd4c5c3c8cec9d1d5c5d38f "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## How to Stay Up-to-Date with Trends in Front-End Engineering
-
-As a front-end engineer, it's important to stay up-to-date with…
-
-10 Feb 2023
-
-
-
-](/how-to-stay-up-to-date-with-trends-in-front-end-engineering/)[
-
-## Burnout dan Cara Mengatasi
-
-Burnout merupakan istilah yang digunakan untuk menggambarkan kondisi stres berat yang dipicu…
-
-25 Sep 2022
-
-
-
-](/burn-out-dan-cara-recovery/)

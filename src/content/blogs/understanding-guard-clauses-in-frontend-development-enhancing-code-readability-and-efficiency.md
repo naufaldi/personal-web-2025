@@ -41,29 +41,3 @@ There seems to be a subtle difference between Guard Clauses and Early Returns. W
 > Contohnya kayk gini [pic.twitter.com/JCy5nKYsg4](https://t.co/JCy5nKYsg4?ref=blog.naufaldi.com)
 > 
 > — FλL-D1 | Ningen (人間) 🍉 (@F2aldi) [November 15, 2023](https://twitter.com/F2aldi/status/1724727296060436556?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Understanding Guard Clauses in Frontend Development: Enhancing Code Readability and Efficiency&url=https://blog.naufaldi.com/guard-clause-programming-pattern/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/guard-clause-programming-pattern/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/guard-clause-programming-pattern//&title=Understanding Guard Clauses in Frontend Development: Enhancing Code Readability and Efficiency "LinkedIn")[](/cdn-cgi/l/email-protection#a19ed2d4c3cbc4c2d59cf4cfc5c4d3d2d5c0cfc5c8cfc681e6d4c0d3c581e2cdc0d4d2c4d281c8cf81e7d3cecfd5c4cfc581e5c4d7c4cdced1ccc4cfd59b81e4cfc9c0cfc2c8cfc681e2cec5c481f3c4c0c5c0c3c8cdc8d5d881c0cfc581e4c7c7c8c2c8c4cfc2d887c0ccd19ac3cec5d89cc9d5d5d19b8e8ec3cdcec68fc7c0cdc5c88fd9d8db8ec6d4c0d3c58cc2cdc0d4d2c48cd1d3cec6d3c0ccccc8cfc68cd1c0d5d5c4d3cf8e "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/) [Snippet](/tag/snippet/) [Programming](/tag/programming/)
-
-[
-
-## Unveiling the Power of Leaflet: A Frontend Engineer's Guide to Interactive Maps
-
-Are you a frontend engineer looking to add interactive maps to your…
-
-30 Nov 2023
-
-
-
-](/introduction-to-leaflet/)[
-
-## Breaking Out of the Shell: A Front-End Engineer's Guide to Growth and Adaptability
-
-Explore 'Breaking Out of the Shell: A Front-End Engineer's Guide to Growth and Adaptability.' Gain insights on professional development, embracing challenges, and the value of diverse experiences in tech.…
-
-15 Nov 2023
-
-
-
-](/breaking-out-of-the-shell-front-end-engineer-guide/)

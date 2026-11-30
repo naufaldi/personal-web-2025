@@ -89,29 +89,3 @@ Lebih lanjut mungkin teman-teman bisa check [Twitter Showwcase Indonesia](https:
 > Pengen jadi content creator tapi nggak tahu harus mulai dari mana? Yuk ikutan Showwcase Space bersama [@iqbal\_farabi](https://twitter.com/iqbal_farabi?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com) [@sandhikagalih](https://twitter.com/sandhikagalih?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com) [@rizafahmi22](https://twitter.com/rizafahmi22?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com) Jumat, 5 Agustus jam 7 PM! Dapatkan saldo Gopay 50K buat 5 pemenang di kuis yang didukung oleh [@Idcloudhostcom](https://twitter.com/Idcloudhostcom?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com) [https://t.co/FDal5LbxtX](https://t.co/FDal5LbxtX?ref=blog.naufaldi.com) [pic.twitter.com/FAkGWvYf4j](https://t.co/FAkGWvYf4j?ref=blog.naufaldi.com)
 > 
 > — Showwcase Indonesia (@ShowwcaseID) [August 3, 2022](https://twitter.com/ShowwcaseID/status/1554776971250630656?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Quick Note Showwcase ID : Suka Duka Menjadi Tech Content Creator&url=https://blog.naufaldi.com/rangkuman-showwcase-id-suka-duka-menjadi-tech-content-creator/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/rangkuman-showwcase-id-suka-duka-menjadi-tech-content-creator/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/rangkuman-showwcase-id-suka-duka-menjadi-tech-content-creator//&title=Quick Note Showwcase ID : Suka Duka Menjadi Tech Content Creator "LinkedIn")[](/cdn-cgi/l/email-protection#310e4244535b5452450c604458525a117f5e45541162595e464652504254117875110b1162445a501175445a50117c545f5b505558116554525911725e5f45545f451172435450455e4317505c410a535e55480c594545410b1e1e535d5e561f57505d55581f49484b1e43505f565a445c505f1c42595e4646525042541c58551c42445a501c55445a501c5c545f5b5055581c455452591c525e5f45545f451c52435450455e431e "Email")
-
-Topik [Insight](/tag/insight/) [Resume](/tag/resume/) [Twitter Space](/tag/twitter-space/)
-
-[
-
-## RFC (Request for Comment) , Apa dan Mengapa?
-
-Pengertian RFC RFC atau kepanjangannya adalah Request For Comment adalah sebuah “Design…
-
-07 Agt 2022
-
-
-
-](/rfc-apa-dan-mengapa/)[
-
-## First Month To Do List as Software Engineer
-
-Menarik, kalau melihat problem yang dialami teman-teman di Codingfess, yaitu banyak yang…
-
-26 Jul 2022
-
-
-
-](/first-month-to-do-list-as-software-engineer/)

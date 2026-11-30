@@ -60,19 +60,3 @@ _"Gambar gitu doang kok mahal? Gratislah!"_
 _"Kok enggak kerja, dirumah melulu?"_
 
 Tulisan ulang dari **_[Jawaban di Quora Indonesia](https://qr.ae/pNPy7M?ref=blog.naufaldi.com)_**
-
-Bagikan[](https://twitter.com/share?text=Murahnya Biaya Desain dan Pembuatan Aplikasi&url=https://blog.naufaldi.com/murahnya-biaya-desain-dan-kode/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/murahnya-biaya-desain-dan-kode/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/murahnya-biaya-desain-dan-kode//&title=Murahnya Biaya Desain dan Pembuatan Aplikasi "LinkedIn")[](/cdn-cgi/l/email-protection#6e511d1b0c040b0d1a53231b1c0f0600170f4e2c070f170f4e2a0b1d0f07004e0a0f004e3e0b030c1b0f1a0f004e2f1e0207050f1d07480f031e550c010a1753061a1a1e5441410c02010940080f020a074016171441031b1c0f0600170f430c070f170f430a0b1d0f0700430a0f004305010a0b41 "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## Tantangan dan Kesulitan sebagai Frontend Dev
-
-Setiap pekerjaan memiliki tantangan atau kesulitan yang ditemui. Tidak terkecuali seorang Frontend…
-
-29 Sep 2020
-
-
-
-](/tantangan-sebagai-frontend-dev/)

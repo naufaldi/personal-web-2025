@@ -85,29 +85,3 @@ Terakhir, yang paling terasa adalah mengkoreksi diri sendiri. Sejujurnya dalam b
 Akhir kata, masih banyak hal yang bisa saya tingkatkan dalam menjalankan program Mentorship Frontend Development ini. Kedepan, setelah akhir setiap Batch MOFON, saya akan mencoba melakukan evaluasi pada diri sendiri. Apa saja yang kurang dan apa saja yang bisa ditingkatkan.
 
 Terima Kasih
-
-Bagikan[](https://twitter.com/share?text=Pelajaran yang Saya Dapatkan Saat Memberikan Mentorship Frontend&url=https://blog.naufaldi.com/pelajaran-yang-saya-dapatkan-saat-melakukan-mentorship/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/pelajaran-yang-saya-dapatkan-saat-melakukan-mentorship/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/pelajaran-yang-saya-dapatkan-saat-melakukan-mentorship//&title=Pelajaran yang Saya Dapatkan Saat Memberikan Mentorship Frontend "LinkedIn")[](/cdn-cgi/l/email-protection#a39cd0d6c1c9c6c0d79ef3c6cfc2c9c2d1c2cd83dac2cdc483f0c2dac283e7c2d3c2d7c8c2cd83f0c2c2d783eec6cec1c6d1cac8c2cd83eec6cdd7ccd1d0cbcad383e5d1cccdd7c6cdc785c2ced398c1ccc7da9ecbd7d7d3998c8cc1cfccc48dc5c2cfc7ca8ddbdad98cd3c6cfc2c9c2d1c2cd8edac2cdc48ed0c2dac28ec7c2d3c2d7c8c2cd8ed0c2c2d78ecec6cfc2c8d6c8c2cd8ecec6cdd7ccd1d0cbcad38c "Email")
-
-Topik [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## Mengatasi Error Module not found: Can't resolve 'swiper/swiper.css' di React ID Swiper
-
-React ID Swiper adalah salah satu library yang saya gunakan untuk membuat…
-
-01 Nov 2020
-
-
-
-](/mengatasi-error-css-react-id-swiper/)[
-
-## Pentingnya Bahasa Inggris untuk Pemrogram
-
-Pernah merasa tidak, saat membaca tutorial di stackoverflow meresa kebingungan dengan penjelasan…
-
-05 Okt 2020
-
-
-
-](/pentingnya-bahasa-inggris-untuk-pemrogram/)

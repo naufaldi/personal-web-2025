@@ -43,29 +43,3 @@ Click button generate mask
 **Voila**!
 
 Now, you have email mask from firefox. You can use it for register marketing email, download ebook and if you want to unsubscribe, just click "unsubscribe" button in every firefox relay forward email.
-
-Bagikan[](https://twitter.com/share?text=Firefox Relay, For Anonymous Email&url=https://blog.naufaldi.com/firefox-relay-for-email-anonymous/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/firefox-relay-for-email-anonymous/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/firefox-relay-for-email-anonymous//&title=Firefox Relay, For Anonymous Email "LinkedIn")[](/cdn-cgi/l/email-protection#78470b0d1a121d1b0c453e110a1d1e1700582a1d14190154583e170a58391617160115170d0b583d151911145e191508431a171c0145100c0c084257571a14171f561e19141c1156000102571e110a1d1e1700550a1d141901551e170a551d1519111455191617160115170d0b57 "Email")
-
-Topik [Insight](/tag/insight/)
-
-[
-
-## Burnout dan Cara Mengatasi
-
-Burnout merupakan istilah yang digunakan untuk menggambarkan kondisi stres berat yang dipicu…
-
-25 Sep 2022
-
-
-
-](/burn-out-dan-cara-recovery/)[
-
-## Step by Step Belajar Frontend untuk Pemula
-
-Sering kali di Twitter atau saat ngopi bareng temen, banyak banget yang…
-
-03 Sep 2022
-
-
-
-](/step-by-step-belajar-frontend-untuk-pemula/)

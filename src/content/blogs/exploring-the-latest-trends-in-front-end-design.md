@@ -123,29 +123,3 @@ In conclusion, front-end design is an ever-evolving field, and staying up-to-dat
 ## Reference
 
 > [latest trends in front end development | Front End Trends](https://devdevshow.com/latest-trends-in-front-end-development/?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Exploring the Latest Trends in Front-End Design&url=https://blog.naufaldi.com/exploring-the-latest-trends-in-front-end-design/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/exploring-the-latest-trends-in-front-end-design/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/exploring-the-latest-trends-in-front-end-design//&title=Exploring the Latest Trends in Front-End Design "LinkedIn")[](/cdn-cgi/l/email-protection#a798d4d2c5cdc2c4d39ae2dfd7cbc8d5cec9c087d3cfc287ebc6d3c2d4d387f3d5c2c9c3d487cec987e1d5c8c9d38ae2c9c387e3c2d4cec0c981c6cad79cc5c8c3de9acfd3d3d79d8888c5cbc8c089c1c6cbc3ce89dfdedd88c2dfd7cbc8d5cec9c08ad3cfc28acbc6d3c2d4d38ad3d5c2c9c3d48acec98ac1d5c8c9d38ac2c9c38ac3c2d4cec0c988 "Email")
-
-Topik [Insight](/tag/insight/) [Opini](/tag/opini/)
-
-[
-
-## Competitive Programming for Software Engineer
-
-Sebuah Tweet cukup menarik muncul diberanda Twitter, salah satu akun menfess terkenal…
-
-20 Apr 2023
-
-
-
-](/competitive-programming-for-software-engineer/)[
-
-## How to Stay Up-to-Date with Trends in Front-End Engineering
-
-As a front-end engineer, it's important to stay up-to-date with…
-
-10 Feb 2023
-
-
-
-](/how-to-stay-up-to-date-with-trends-in-front-end-engineering/)

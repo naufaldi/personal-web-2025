@@ -29,29 +29,3 @@ That's at least what I can learn for today. So, in this quarter, I will:
 3.  **Write and Speak more in English** for better understanding in English and technical things.
 
 I hope this will improve my capability as a Frontend Engineer and my goal to become a Senior Frontend Engineer and improve my skill as a Software Engineer.
-
-Bagikan[](https://twitter.com/share?text=Reflection on a Senior Frontend Engineer Interview&url=https://blog.naufaldi.com/reflection-interview-senior-frontend-engineer/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/reflection-interview-senior-frontend-engineer/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/reflection-interview-senior-frontend-engineer//&title=Reflection on a Senior Frontend Engineer Interview "LinkedIn")[](/cdn-cgi/l/email-protection#86b9f5f3e4ece3e5f2bbd4e3e0eae3e5f2efe9e8a6e9e8a6e7a6d5e3e8efe9f4a6c0f4e9e8f2e3e8e2a6c3e8e1efe8e3e3f4a6cfe8f2e3f4f0efe3f1a0e7ebf6bde4e9e2ffbbeef2f2f6bca9a9e4eae9e1a8e0e7eae2efa8fefffca9f4e3e0eae3e5f2efe9e8abefe8f2e3f4f0efe3f1abf5e3e8efe9f4abe0f4e9e8f2e3e8e2abe3e8e1efe8e3e3f4a9 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge
-
-Currently, there are two types of games that I enjoy: \* Story-driven Games…
-
-26 Sep 2024
-
-
-
-](/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge/)[
-
-## NextJS and React Leafleat : Add GeoJSON
-
-After posting about how to add leafleat in NextJS, in this tutorial…
-
-16 Jan 2024
-
-
-
-](/geojson-leafleat-add-geojson/)

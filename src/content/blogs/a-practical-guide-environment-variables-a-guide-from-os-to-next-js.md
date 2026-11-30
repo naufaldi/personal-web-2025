@@ -211,29 +211,3 @@ Let's commit to these golden rules:
 *   **Inject secrets only at runtime.**
 
 By embracing these principles, we'll not only save ourselves from future troubleshooting headaches but also build more professional and resilient applications.
-
-Bagikan[](https://twitter.com/share?text=A Practical Guide Environment Variables: A Guide from OS to Next.js&url=https://blog.naufaldi.com/a-practical-guide-environment-variables-a-guide-from-os-to-next-js/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/a-practical-guide-environment-variables-a-guide-from-os-to-next-js/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/a-practical-guide-environment-variables-a-guide-from-os-to-next-js//&title=A Practical Guide Environment Variables: A Guide from OS to Next.js "LinkedIn")[](/cdn-cgi/l/email-protection#f8c78b8d9a929d9b8cc5b9d8a88a999b8c919b9994d8bf8d919c9dd8bd968e918a9796959d968cd8ae998a91999a949d8bc2d8b9d8bf8d919c9dd89e8a9795d8b7abd88c97d8b69d808cd6928bde999588c39a979c81c5908c8c88c2d7d79a94979fd69e99949c91d6808182d799d5888a999b8c919b9994d59f8d919c9dd59d968e918a9796959d968cd58e998a91999a949d8bd599d59f8d919c9dd59e8a9795d5978bd58c97d5969d808cd5928bd7 "Email")
-
-Topik [Documentation](/tag/documentation/) [Getting Started](/tag/getting-started/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## AI Context Engineering: How to Level Up Prompting, Context, and Output with Modern Tools
-
-Most developers blame the AI when they get bad answers. The truth?…
-
-22 Jul 2025
-
-
-
-](/ai-context-engineering-how-to-level-up-prompting-context-and-output-with-modern-tools/)[
-
-## Coming soon
-
-This is Cerita Faldi, a brand new site by Naufaldi Rafif S…
-
-26 Jun 2025
-
-
-
-](/coming-soon/)

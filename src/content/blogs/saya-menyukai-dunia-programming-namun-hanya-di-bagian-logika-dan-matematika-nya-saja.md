@@ -59,29 +59,3 @@ Untuk menjadi pemrogram tidak hanya sekedar logika dan matematika "saja". Ada ba
 Jadi, kalau kamu mau masuk Ilmu komputer / Teknik informatika? Perbaiki cara berpikir kita untuk menyukai beberapa hal namun membenci beberapa hal. Pemrogram tidak hanya sekedar logika dan matematika saja. :)
 
 Kalau sudah, maka siapa pun bisa menjadi pemrogram. Bahkan seorang yang tidak menyukai matematika dan logika. Bahkan orang orang dari jurusan sosial atau jurusan bahasa.
-
-Bagikan[](https://twitter.com/share?text=Dunia Programming Tidak Hanya Berkutat seputar Logika dan Matematika&url=https://blog.naufaldi.com/dunia-programming-tidak-hanya-berkutat-seputar-logika-dan-matematika/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/dunia-programming-tidak-hanya-berkutat-seputar-logika-dan-matematika/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/dunia-programming-tidak-hanya-berkutat-seputar-logika-dan-matematika//&title=Dunia Programming Tidak Hanya Berkutat seputar Logika dan Matematika "LinkedIn")[](/cdn-cgi/l/email-protection#043b7771666e6167703940716a6d652454766b63766569696d6a6324506d60656f244c656a7d65244661766f71706570247761747170657624486b636d6f652460656a24496570616965706d6f65226569743f666b607d396c7070743e2b2b66686b632a626568606d2a7c7d7e2b60716a6d652974766b63766569696d6a6329706d60656f296c656a7d65296661766f71706570297761747170657629686b636d6f652960656a29696570616965706d6f652b "Email")
-
-Topik [Opini](/tag/opini/)
-
-[
-
-## Cara Bertanya Permasalahan dalam Pemrogram yang Baik
-
-Permasalahan Sering kali, kite menemukan orang menyanyakan sebuah masalah atas galat di…
-
-13 Nov 2020
-
-
-
-](/cara-bertanya-permasalahan-dalam-pemrogram-yang-baik/)[
-
-## Cara Import SVG sebagai React Component di NextJS
-
-Problem NextJS secara default tidak mendukung untuk bisa melakukan import pada SVG…
-
-10 Nov 2020
-
-
-
-](/cara-import-svg-sebagai-react-component-di-nextjs/)

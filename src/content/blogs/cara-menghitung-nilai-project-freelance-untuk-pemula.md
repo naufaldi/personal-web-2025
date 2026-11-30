@@ -94,29 +94,3 @@ A new tool that blends your everyday work apps into one. It’s the all-in-one w
 ![Image](https://www.notion.so/images/meta/default.png)
 
 ](https://rafif.notion.site/82480ddaded241a4b9f206fe725258be?v=14613940b1cf434fa62de8458f2cd6d3&pvs=4&ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Cara Menghitung Nilai Project Freelance untuk Pemula&url=https://blog.naufaldi.com/cara-menghitung-nilai-project-freelance-untuk-pemula/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/cara-menghitung-nilai-project-freelance-untuk-pemula/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/cara-menghitung-nilai-project-freelance-untuk-pemula//&title=Cara Menghitung Nilai Project Freelance untuk Pemula "LinkedIn")[](/cdn-cgi/l/email-protection#fec18d8b9c949b9d8ac3bd9f8c9fdeb39b909996978a8b9099deb097929f97deae8c91949b9d8adeb88c9b9b929f909d9bde8b908a8b95deae9b938b929fd89f938ec59c919a87c3968a8a8ec4d1d19c929199d0989f929a97d0868784d19d9f8c9fd3939b909996978a8b9099d39097929f97d38e8c91949b9d8ad3988c9b9b929f909d9bd38b908a8b95d38e9b938b929fd1 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/)
-
-[
-
-## An Introduction to GraphQL: Benefits and Integration with Next.js Apps
-
-As web and mobile apps evolve, software developers continuously devise innovative methods…
-
-20 Agt 2023
-
-
-
-](/getting-started-with-graphql/)[
-
-## Getting Started with Zustand, State Management for Hooks User
-
-Introduction to Zustand State management is an essential aspect of modern web…
-
-05 Jul 2023
-
-
-
-](/getting-started-with-zustand/)

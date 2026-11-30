@@ -99,29 +99,3 @@ Adanya public RFC ini akan memberikan kita knowladge bahwa setiap teknologi yang
 ## Kesimpulan
 
 RFC mungkin akan membuat sebuah proses pengembangan menjadi lebih lama karena kita ada proses menulis RFC, diskusi soal RFC tersebut, revisi RFC dan baru proses pengembangan.Namun, itu akan memberikan kita trade off yang lebih bagus seperti yang saya sampaikan sebelumnya yaitu dokumentasi, sharing knowledge, sarana komunikasi dst yang malah akan meningkatkan produktifitas tim engineer dan menghilangkan misskomunikasi antar engineer/team.
-
-Bagikan[](https://twitter.com/share?text=RFC \(Request for Comment\) , Apa dan Mengapa?&url=https://blog.naufaldi.com/rfc-apa-dan-mengapa/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/rfc-apa-dan-mengapa/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/rfc-apa-dan-mengapa//&title=RFC \(Request for Comment\) , Apa dan Mengapa? "LinkedIn")[](/cdn-cgi/l/email-protection#c9f6babcaba3acaabdf49b8f8ae9e19bacb8bcacbabde9afa6bbe98aa6a4a4aca7bde0e9e5e988b9a8e9ada8a7e984aca7aea8b9a8f6efa8a4b9f2aba6adb0f4a1bdbdb9f3e6e6aba5a6aee7afa8a5ada0e7b1b0b3e6bbafaae4a8b9a8e4ada8a7e4a4aca7aea8b9a8e6 "Email")
-
-Topik [Insight](/tag/insight/) [Documentation](/tag/documentation/) [Culture](/tag/culture/)
-
-[
-
-## Digital Nomad di Kota Malang
-
-Malang sebagai tempat untuk para pekerja digital menghadirkan keragaman lokasi, makanan, keunggulan…
-
-19 Agt 2022
-
-
-
-](/nomad-malang/)[
-
-## Quick Note Showwcase ID : Suka Duka Menjadi Tech Content Creator
-
-Narasumber: \* Sandhika Galih \* Borrys Hasian \* Iqbal Farabi \* Riza Fahmi \* Zain Fathoni Alasan…
-
-06 Agt 2022
-
-
-
-](/rangkuman-showwcase-id-suka-duka-menjadi-tech-content-creator/)

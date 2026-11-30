@@ -241,29 +241,3 @@ Kedua cara ini yang selalu saya gunakan ketika ingin menambahkan style atau meng
 Nah, bagian pertama kita sudah membahas mengenai Font. Membuat styling pada Font. Bagian kedua, kita akan membuat sebuah komponen Button sekaligus membuat beberapa variasinya.
 
 Sampai jumpa pada tulisan berikutnya. Terima kasih dan semoga membantu!
-
-Bagikan[](https://twitter.com/share?text=Membuat Reusable Component dengan twin.macro, NextJS dan Emotion Bag 1&url=https://blog.naufaldi.com/membuat-reusable-component-dengan-twin-macro-tailwindcss-di-nextjs/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/membuat-reusable-component-dengan-twin-macro-tailwindcss-di-nextjs/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/membuat-reusable-component-dengan-twin-macro-tailwindcss-di-nextjs//&title=Membuat Reusable Component dengan twin.macro, NextJS dan Emotion Bag 1 "LinkedIn")[](/cdn-cgi/l/email-protection#27185452454d4244531a6a424a45524653077542525446454b420764484a574849424953074342494046490753504e49094a464455480b0769425f536d740743464907624a48534e484907654640071601464a571c4548435e1a4f5353571d0808454b48400941464b434e095f5e5d084a424a455246530a5542525446454b420a44484a5748494249530a4342494046490a53504e490a4a464455480a53464e4b504e49434454540a434e0a49425f534d5408 "Email")
-
-Topik [Getting Started](/tag/getting-started/) [NextJS](/tag/nextjs/) [Tutorial](/tag/tutorial/) [TailwindCSS](/tag/tailwindcss/)
-
-[
-
-## Outline Blue dan Aksesibilitas pada Chakra UI
-
-Chakra UI memberikan focus:box-shadow yang ternyata adalah property box-shadow bukan border atau outline pada setiap element.…
-
-07 Jun 2021
-
-
-
-](/outline-blue-dan-accesbility-pada-chakra-ui/)[
-
-## Cara Menangani Responsive di NextJS ( SSR )
-
-Permasalahan Saat menggunakan library react-responsive dan menggabungkannya dengan NextJS serta Twin'…
-
-27 Apr 2021
-
-
-
-](/handle-responsive-website-in-nextjs-ssr/)

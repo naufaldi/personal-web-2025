@@ -145,29 +145,3 @@ When faced with a question about improving code, it's essential to break it down
 Don’t hesitate to ask for feedback at the end of the interview. Questions like, “Is there any specific area of my response you’d like me to expand on?” or “Would you like me to dive deeper into any specific aspect?” can help you gauge if you’re meeting their expectations.
 
 By maintaining this structured approach, you'll be able to tackle code optimization questions with confidence in future interviews.
-
-Bagikan[](https://twitter.com/share?text=How to Approach Code Optimization Questions in Interviews: A Frontend Engineer's Guide&url=https://blog.naufaldi.com/guide-to-code-optimization-questions-for-frontend-engineers/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/guide-to-code-optimization-questions-for-frontend-engineers/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/guide-to-code-optimization-questions-for-frontend-engineers//&title=How to Approach Code Optimization Questions in Interviews: A Frontend Engineer's Guide "LinkedIn")[](/cdn-cgi/l/email-protection#8db2fef8efe7e8eef9b0c5e2faadf9e2adccfdfdffe2eceee5adcee2e9e8adc2fdf9e4e0e4f7ecf9e4e2e3addcf8e8fef9e4e2e3feade4e3adc4e3f9e8fffbe4e8fafeb7adccadcbffe2e3f9e8e3e9adc8e3eae4e3e8e8ffabaef5bfbab6feadcaf8e4e9e8abece0fdb6efe2e9f4b0e5f9f9fdb7a2a2efe1e2eaa3ebece1e9e4a3f5f4f7a2eaf8e4e9e8a0f9e2a0eee2e9e8a0e2fdf9e4e0e4f7ecf9e4e2e3a0fcf8e8fef9e4e2e3fea0ebe2ffa0ebffe2e3f9e8e3e9a0e8e3eae4e3e8e8fffea2 "Email")
-
-Topik [Insight](/tag/insight/) [Lesson Learned](/tag/lesson-learned/) [Programming](/tag/programming/)
-
-[
-
-## Open Journal: My Journey After Getting Laid Off #1
-
-Journals of what I learned or built during my unemployment period…
-
-20 Feb 2025
-
-
-
-](/open-journal-my-journey-after-getting-laid-off/)[
-
-## NextJS Leaflet : Adding Geoman to Leaflet
-
-Geoman is a powerful library that enables the creation and editing of…
-
-27 Sep 2024
-
-
-
-](/nextjs-leaflet-add-geoman/)

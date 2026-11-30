@@ -114,29 +114,3 @@ Kurang lebih, beberapa repositories tersebut bisa membantu dalam proses peningka
 > 🧵
 > 
 > — Marko ⚡ Denic (@denicmarko) [December 7, 2020](https://twitter.com/denicmarko/status/1335833349672361984?ref_src=twsrc%5Etfw&ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=Repository Github untuk meningkatkan Skill Pemrograman&url=https://blog.naufaldi.com/repository-github-untuk-meningkatkan-skill-pemrograman/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/repository-github-untuk-meningkatkan-skill-pemrograman/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/repository-github-untuk-meningkatkan-skill-pemrograman//&title=Repository Github untuk meningkatkan Skill Pemrograman "LinkedIn")[](/cdn-cgi/l/email-protection#83bcf0f6e1e9e6e0f7bed1e6f3ecf0eaf7ecf1faa3c4eaf7ebf6e1a3f6edf7f6e8a3eee6edeaede4e8e2f7e8e2eda3d0e8eaefefa3d3e6eef1ece4f1e2eee2eda5e2eef3b8e1ece7fabeebf7f7f3b9acace1efece4ade5e2efe7eaadfbfaf9acf1e6f3ecf0eaf7ecf1faaee4eaf7ebf6e1aef6edf7f6e8aeeee6edeaede4e8e2f7e8e2edaef0e8eaefefaef3e6eef1ece4f1e2eee2edac "Email")
-
-Topik [Insight](/tag/insight/)
-
-[
-
-## twin.macro Sebagai Alternatif menggunakan TailwindCSS dan CSS-in-JS
-
-twin.macro adalah salah satu library yang dibuat oleh Ben Rogerson, menggunakan…
-
-15 Mar 2021
-
-
-
-](/menggunakan-twin-macro-dan-emotion-di-nextjs/)[
-
-## Mencegah Scrolling Saat Modal Terbuka
-
-Permasalahan : Permasalahan yang saya alami adalah ketika membuat sebuah fitur pada landingpage,…
-
-23 Des 2020
-
-
-
-](/prevent-scrolling-when-modal-open/)

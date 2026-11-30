@@ -99,29 +99,3 @@ Walaupun, followers masih 6k daripada orang orang yang mungkin sudah 13k atau 15
 * * *
 
 Jadi, bagi saya sekarang dengan mengikuti #klub-menulis di eFishery, bisa membuat saya lebih konsisten dalam membuat tulisan sekaligus konsistensi untuk bisa terus berdampak bagi banyak orang baik secara langsung maupun tidak langsung.
-
-Bagikan[](https://twitter.com/share?text=Menulis untuk Membuat Sejarah&url=https://blog.naufaldi.com/menulis-untuk-sejarah/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menulis-untuk-sejarah/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menulis-untuk-sejarah//&title=Menulis untuk Membuat Sejarah "LinkedIn")[](/cdn-cgi/l/email-protection#fac5898f98909f998ec7b79f948f969389da8f948e8f91dab79f97988f9b8edaa99f909b889b92dc9b978ac198959e83c7928e8e8ac0d5d59896959dd49c9b969e93d4828380d5979f948f969389d78f948e8f91d7899f909b889b92d5 "Email")
-
-Topik [Insight](/tag/insight/)
-
-[
-
-## Step by Step Belajar Frontend untuk Pemula
-
-Sering kali di Twitter atau saat ngopi bareng temen, banyak banget yang…
-
-03 Sep 2022
-
-
-
-](/step-by-step-belajar-frontend-untuk-pemula/)[
-
-## Fast Prototyping Dengan Budibase
-
-Mengenal Budibase, Sebuah Platform Low-Code Budibase merupakan sebuah platform low code yang…
-
-26 Agt 2022
-
-
-
-](/fast-prototyping-dengan-budibase/)

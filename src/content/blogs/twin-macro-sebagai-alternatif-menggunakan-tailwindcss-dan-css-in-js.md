@@ -258,29 +258,3 @@ Project Example Emotion and Twin Macro with NextJS - naufaldi/example-emotion-tw
 ![Image](https://avatars.githubusercontent.com/u/13159420?s=400&v=4)
 
 ](https://github.com/naufaldi/example-emotion-twin-macro-nextjs?ref=blog.naufaldi.com)
-
-Bagikan[](https://twitter.com/share?text=twin.macro Sebagai Alternatif menggunakan TailwindCSS dan CSS-in-JS&url=https://blog.naufaldi.com/menggunakan-twin-macro-dan-emotion-di-nextjs/ "Twitter")[](https://www.facebook.com/sharer/sharer.php?u=https://blog.naufaldi.com/menggunakan-twin-macro-dan-emotion-di-nextjs/ "Facebook")[](https://www.linkedin.com/shareArticle?mini=true&url=https://blog.naufaldi.com/menggunakan-twin-macro-dan-emotion-di-nextjs//&title=twin.macro Sebagai Alternatif menggunakan TailwindCSS dan CSS-in-JS "LinkedIn")[](/cdn-cgi/l/email-protection#5e612d2b3c343b3d2a632a29373070333f3d2c317e0d3b3c3f393f377e1f322a3b2c303f2a37387e333b3039392b303f353f307e0a3f37322937303a1d0d0d7e3a3f307e1d0d0d73373073140d783f332e653c313a2763362a2a2e6471713c32313970383f323a377026272471333b3039392b303f353f30732a29373073333f3d2c31733a3f30733b33312a373130733a3773303b262a342d71 "Email")
-
-Topik [CSS](/tag/css/) [NextJS](/tag/nextjs/) [ReactJS](/tag/reactjs/) [TailwindCSS](/tag/tailwindcss/) [Tutorial](/tag/tutorial/)
-
-[
-
-## Cara Install NextJS + twin.macro + Emotion
-
-Ada beberapa kemudahan ketika kita menggunakan twin.macro dan Emotion pada proyek…
-
-30 Mar 2021
-
-
-
-](/memulai-nextjs-tailwind-macro-emotion/)[
-
-## Repository Github untuk meningkatkan Skill Pemrograman
-
-Meningkatkan skill pemrograman tidak hanya selalu berkutat pada proses pengerjaan proyek secara…
-
-02 Feb 2021
-
-
-
-](/repository-github-untuk-meningkatkan-skill-pemrograman/)
