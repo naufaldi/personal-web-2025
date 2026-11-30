@@ -780,6 +780,44 @@ describe('collection view and filter motion (#79, #80)', () => {
         expBeforeTop: number
         expGhostCloneAfterTop: number
       }
+      filterToIndexBackReversal: {
+        boardGhostBeforeOpacity: number
+        boardAfterOpacity: number
+        boardGhostBeforeTop: number
+        boardAfterTop: number
+        expGhostBeforeOpacity: number
+        expLiveAfterOpacity: number
+        expGhostBeforeTop: number
+        expLiveAfterTop: number
+        expGhostBeforeLeft: number
+        expLiveAfterLeft: number
+        boardDuration: number
+        expDuration: number
+        expDelay: number
+        softAnims: number
+        softHidden: boolean
+      }
+      reversalNaturalSettle: {
+        ghostCount: number
+        inertCount: number
+        animations: number
+        boardHidden: boolean
+        indexHidden: boolean
+        selected: string | null
+        urlCategory: string | null
+        urlHasIndex: boolean
+        expOpacity: number
+        expTransform: string
+      }
+      reversalImmediateSettle: {
+        ghostCount: number
+        inertCount: number
+        animations: number
+        boardHidden: boolean
+        indexHidden: boolean
+        softOpacity: number
+        softTransform: string
+      }
       settled: { ghostCount: number; inertCount: number; animations: number; strandedOpacity: number }
     }>(`(async () => {
       const pause = ${wait}; const click = ${click}; ${pointer}
@@ -814,8 +852,8 @@ describe('collection view and filter motion (#79, #80)', () => {
       click(toggle);
       await pause(50);
       const boardAnim = board.getAnimations()[0];
-      if (boardAnim && (boardAnim.currentTime === null || boardAnim.currentTime < 25 || boardAnim.currentTime > 120)) {
-        boardAnim.currentTime = 51;
+      if (boardAnim && (boardAnim.currentTime === null || boardAnim.currentTime < 45 || boardAnim.currentTime > 120)) {
+        boardAnim.currentTime = 55;
       }
       const softBeforeRect = softCard.getBoundingClientRect();
       const expBeforeRect = expCard.getBoundingClientRect();
@@ -879,8 +917,8 @@ describe('collection view and filter motion (#79, #80)', () => {
       click(experimentsBtn);
       await pause(45);
       const expAnim = expCard.getAnimations()[0];
-      if (expAnim && (expAnim.currentTime === null || expAnim.currentTime < 25 || expAnim.currentTime > 110)) {
-        expAnim.currentTime = 51;
+      if (expAnim && (expAnim.currentTime === null || expAnim.currentTime < 45 || expAnim.currentTime > 110)) {
+        expAnim.currentTime = 55;
       }
       const expBefore3Opacity = effOpacity(expCard);
       const expBefore3Top = expCard.getBoundingClientRect().top;
@@ -894,14 +932,91 @@ describe('collection view and filter motion (#79, #80)', () => {
         expBeforeTop: expBefore3Top,
         expGhostCloneAfterTop: expGhostClone ? expGhostClone.getBoundingClientRect().top : -1,
       };
-      await pause(360);
 
+      // 4. Reverse Back to collection before board ghost exit finishes
+      await pause(30);
+      const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
+      const layerAnim = ghostLayer?.getAnimations()[0];
+      if (layerAnim && (layerAnim.currentTime === null || layerAnim.currentTime < 15 || layerAnim.currentTime > 70)) {
+        layerAnim.currentTime = 35;
+      }
+      const boardGhostBeforeRect = boardGhost.getBoundingClientRect();
+      const boardGhostBeforeOpacity = effOpacity(boardGhost);
+      const expGhostBeforeRect = expGhostClone.getBoundingClientRect();
+      const expGhostBeforeOpacity = effOpacity(expGhostClone);
+
+      click(toggle);
+      const timingOf = (a) => a.effect.getTiming();
+      const boardAfterRect = board.getBoundingClientRect();
+      const expLiveAfterRect = expCard.getBoundingClientRect();
+      const boardReversalAnim = board.getAnimations()[0];
+      const expReversalAnim = expCard.getAnimations()[0];
+      const filterToIndexBackReversal = {
+        boardGhostBeforeOpacity,
+        boardAfterOpacity: effOpacity(board),
+        boardGhostBeforeTop: boardGhostBeforeRect.top,
+        boardAfterTop: boardAfterRect.top,
+        expGhostBeforeOpacity,
+        expLiveAfterOpacity: effOpacity(expCard),
+        expGhostBeforeTop: expGhostBeforeRect.top,
+        expLiveAfterTop: expLiveAfterRect.top,
+        expGhostBeforeLeft: expGhostBeforeRect.left,
+        expLiveAfterLeft: expLiveAfterRect.left,
+        boardDuration: boardReversalAnim ? Number(timingOf(boardReversalAnim).duration) : 0,
+        expDuration: expReversalAnim ? Number(timingOf(expReversalAnim).duration) : 0,
+        expDelay: expReversalAnim ? Number(timingOf(expReversalAnim).delay) : -1,
+        softAnims: softCard.getAnimations().length,
+        softHidden: softCard.hidden,
+      };
+      await pause(360);
       const dir = document.querySelector('[data-directory]');
-      const visibleAfter = [...dir.querySelectorAll('[data-record]:not([hidden])')];
+      const reversalNaturalSettle = {
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+        animations: document.getAnimations().length,
+        boardHidden: board.hidden,
+        indexHidden: dir.hidden,
+        selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+        urlCategory: new URLSearchParams(location.search).get('category'),
+        urlHasIndex: location.search.includes('view=index'),
+        expOpacity: effOpacity(expCard),
+        expTransform: getComputedStyle(expCard).transform,
+      };
+
+      // 5. Immediate settle/cleanup mid-reversal via keyboard input
+      click(softwareBtn);
+      await pause(40);
+      const softAnim = softCard.getAnimations()[0];
+      if (softAnim && (softAnim.currentTime === null || softAnim.currentTime < 20 || softAnim.currentTime > 110)) {
+        softAnim.currentTime = 45;
+      }
+      click(toggle);
+      await pause(25);
+      const layer2 = document.querySelector('[data-motion-ghost-layer]');
+      const layerAnim2 = layer2?.getAnimations()[0];
+      if (layerAnim2 && (layerAnim2.currentTime === null || layerAnim2.currentTime < 15 || layerAnim2.currentTime > 70)) {
+        layerAnim2.currentTime = 35;
+      }
+      click(toggle);
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+      const reversalImmediateSettle = {
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+        animations: document.getAnimations().length,
+        boardHidden: board.hidden,
+        indexHidden: dir.hidden,
+        softOpacity: effOpacity(softCard),
+        softTransform: getComputedStyle(softCard).transform,
+      };
+
+      const visibleAfter = [...board.querySelectorAll('[data-feature-category]:not([hidden])')];
       return {
         boardFadeFilter,
         returningWhileParentFading,
         filterToIndexGhostDescendant,
+        filterToIndexBackReversal,
+        reversalNaturalSettle,
+        reversalImmediateSettle,
         settled: {
           ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
           inertCount: document.querySelectorAll('[inert]').length,
@@ -932,6 +1047,44 @@ describe('collection view and filter motion (#79, #80)', () => {
     expect(result.filterToIndexGhostDescendant.expBeforeOpacity).toBeLessThan(0.9)
     expect(Math.abs(result.filterToIndexGhostDescendant.expGhostCloneAfterOpacity - result.filterToIndexGhostDescendant.expBeforeOpacity)).toBeLessThan(0.08)
     expect(Math.abs(result.filterToIndexGhostDescendant.expGhostCloneAfterTop - result.filterToIndexGhostDescendant.expBeforeTop)).toBeLessThanOrEqual(1)
+
+    expect(result.filterToIndexBackReversal.boardGhostBeforeOpacity).toBeGreaterThan(0.1)
+    expect(result.filterToIndexBackReversal.boardGhostBeforeOpacity).toBeLessThan(0.9)
+    expect(result.filterToIndexBackReversal.expGhostBeforeOpacity).toBeGreaterThan(0.01)
+    expect(result.filterToIndexBackReversal.expGhostBeforeOpacity).toBeLessThan(result.filterToIndexBackReversal.boardGhostBeforeOpacity * 0.85)
+    expect(Math.abs(result.filterToIndexBackReversal.boardAfterOpacity - result.filterToIndexBackReversal.boardGhostBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.filterToIndexBackReversal.boardAfterTop - result.filterToIndexBackReversal.boardGhostBeforeTop)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.filterToIndexBackReversal.expLiveAfterOpacity - result.filterToIndexBackReversal.expGhostBeforeOpacity)).toBeLessThan(0.08)
+    expect(Math.abs(result.filterToIndexBackReversal.expLiveAfterTop - result.filterToIndexBackReversal.expGhostBeforeTop)).toBeLessThanOrEqual(1)
+    expect(Math.abs(result.filterToIndexBackReversal.expLiveAfterLeft - result.filterToIndexBackReversal.expGhostBeforeLeft)).toBeLessThanOrEqual(1)
+    expect(result.filterToIndexBackReversal.boardDuration).toBe(180)
+    expect(result.filterToIndexBackReversal.expDuration).toBe(180)
+    expect(result.filterToIndexBackReversal.expDelay).toBe(0)
+    expect(result.filterToIndexBackReversal.softAnims).toBe(0)
+    expect(result.filterToIndexBackReversal.softHidden).toBe(true)
+
+    expect(result.reversalNaturalSettle).toEqual({
+      ghostCount: 0,
+      inertCount: 0,
+      animations: 0,
+      boardHidden: false,
+      indexHidden: true,
+      selected: 'Experiments',
+      urlCategory: 'Experiments',
+      urlHasIndex: false,
+      expOpacity: 1,
+      expTransform: 'none',
+    })
+
+    expect(result.reversalImmediateSettle).toEqual({
+      ghostCount: 0,
+      inertCount: 0,
+      animations: 0,
+      boardHidden: false,
+      indexHidden: true,
+      softOpacity: 1,
+      softTransform: 'none',
+    })
 
     expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0, strandedOpacity: 0 })
   })
