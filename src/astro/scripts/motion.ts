@@ -1,27 +1,46 @@
 export const motion = {
   enter: 220, exit: 140, move: 260, settle: 120,
+  depart: 90, filterEnter: 160, viewEnter: 180, stagger: 16, maxStaggered: 3, maxGhosts: 8,
   out: 'cubic-bezier(0.23, 1, 0.32, 1)',
   reposition: 'cubic-bezier(0.77, 0, 0.175, 1)',
+  smooth: 'cubic-bezier(0.45, 0, 0.25, 1)',
 } as const
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const running = new Map<HTMLElement, Animation>()
 const pending = new Map<HTMLElement, () => void>()
+const ghosts = new Set<HTMLElement>()
+const STRIP_ATTRS = [
+  'id', 'data-record', 'data-feature-category', 'data-board', 'data-directory',
+  'data-empty', 'data-editorial-filter', 'data-editorial-filters', 'data-view-toggle',
+  'data-view-toggle-label', 'data-open-index', 'data-reveal', 'data-editorial-reset',
+  'data-archive-search', 'data-search-control', 'data-editorial-status', 'data-profile',
+]
 export const canAnimate = (requested: boolean) => requested && !reduced.matches && document.documentElement.dataset.input === 'pointer'
 const modifierKeys = new Set(['Alt', 'AltGraph', 'CapsLock', 'Control', 'Fn', 'Meta', 'NumLock', 'ScrollLock', 'Shift', 'Symbol', 'SymbolLock'])
 export const isModifierOnlyKey = (event: KeyboardEvent) => modifierKeys.has(event.key)
-const visible = (element: HTMLElement) => {
+export const isVisible = (element: HTMLElement) => {
   const rect = element.getBoundingClientRect()
   const main = element.closest('main')
   const bounds = main && matchMedia('(min-width: 64rem)').matches ? main.getBoundingClientRect() : { top: 0, bottom: innerHeight }
   return rect.width > 0 && rect.height > 0 && rect.bottom > bounds.top && rect.top < bounds.bottom
 }
+const visible = isVisible
 function cancel(element: HTMLElement) {
   running.get(element)?.cancel()
   running.delete(element)
 }
-function play(element: HTMLElement, frames: Keyframe[], duration: number, easing: string, done?: () => void) {
+function play(
+  element: HTMLElement,
+  frames: Keyframe[],
+  durationOrOptions: number | KeyframeAnimationOptions,
+  easing?: string,
+  done?: () => void,
+) {
   cancel(element)
-  const animation = element.animate(frames, { duration, easing })
+  const options: KeyframeAnimationOptions = typeof durationOrOptions === 'number'
+    ? { duration: durationOrOptions, easing }
+    : durationOrOptions
+  const animation = element.animate(frames, options)
   running.set(element, animation)
   animation.onfinish = () => {
     if (running.get(element) !== animation) return
@@ -29,17 +48,228 @@ function play(element: HTMLElement, frames: Keyframe[], duration: number, easing
     done?.()
   }
 }
+export function clearGhosts() {
+  ghosts.forEach(layer => {
+    cancel(layer)
+    layer.remove()
+  })
+  ghosts.clear()
+}
+function stripGhostAttrs(el: Element) {
+  for (const attr of STRIP_ATTRS) el.removeAttribute(attr)
+}
+function sanitizeGhost(clone: HTMLElement) {
+  stripGhostAttrs(clone)
+  clone.querySelectorAll('*').forEach(stripGhostAttrs)
+  clone.inert = true
+  clone.setAttribute('aria-hidden', 'true')
+  return clone
+}
+function visibleBounds(host: HTMLElement) {
+  const main = host.matches('main') ? host : host.querySelector<HTMLElement>('main') ?? host.closest<HTMLElement>('main')
+  if (main && matchMedia('(min-width: 64rem)').matches) {
+    const rect = main.getBoundingClientRect()
+    const controls = host.querySelector<HTMLElement>('.editorial-controls')
+    const controlsRect = controls?.getBoundingClientRect()
+    const bottom = controlsRect && controlsRect.top > rect.top + 40 ? Math.min(rect.bottom, controlsRect.top) : rect.bottom
+    return { top: rect.top, left: rect.left, width: rect.width, height: Math.max(0, bottom - rect.top) }
+  }
+  return { top: 0, left: 0, width: innerWidth, height: innerHeight }
+}
+interface GhostSnapshot {
+  element: HTMLElement
+  rect: DOMRect
+  opacity: string
+  wrapperClass?: string
+}
+function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
+  if (!snapshots.length) return
+  const clip = visibleBounds(host)
+  if (clip.width <= 0 || clip.height <= 0) return
+  const layer = document.createElement('div')
+  layer.dataset.motionGhostLayer = ''
+  layer.inert = true
+  layer.setAttribute('aria-hidden', 'true')
+  Object.assign(layer.style, {
+    position: 'fixed',
+    top: `${clip.top}px`,
+    left: `${clip.left}px`,
+    width: `${clip.width}px`,
+    height: `${clip.height}px`,
+    overflow: 'hidden',
+    pointerEvents: 'none',
+    zIndex: '5',
+    contain: 'layout style paint',
+  })
+  const wrappers = new Map<string, HTMLElement>()
+  for (const snap of snapshots.slice(0, motion.maxGhosts)) {
+    const clone = sanitizeGhost(snap.element.cloneNode(true) as HTMLElement)
+    Object.assign(clone.style, {
+      position: 'absolute',
+      top: `${snap.rect.top - clip.top}px`,
+      left: `${snap.rect.left - clip.left}px`,
+      width: `${snap.rect.width}px`,
+      height: `${snap.rect.height}px`,
+      margin: '0',
+      boxSizing: 'border-box',
+      pointerEvents: 'none',
+      opacity: snap.opacity,
+    })
+    if (snap.wrapperClass) {
+      let wrapper = wrappers.get(snap.wrapperClass)
+      if (!wrapper) {
+        wrapper = document.createElement('div')
+        wrapper.className = snap.wrapperClass
+        Object.assign(wrapper.style, {
+          position: 'absolute',
+          inset: '0',
+          display: 'block',
+          padding: '0',
+          margin: '0',
+          border: '0',
+          minHeight: '0',
+          aspectRatio: 'auto',
+          pointerEvents: 'none',
+        })
+        wrappers.set(snap.wrapperClass, wrapper)
+        layer.append(wrapper)
+      }
+      wrapper.append(clone)
+    } else {
+      layer.append(clone)
+    }
+  }
+  host.append(layer)
+  ghosts.add(layer)
+  play(layer, [{ opacity: 1 }, { opacity: 0 }], { duration: motion.depart, easing: motion.smooth, fill: 'forwards' }, undefined, () => {
+    layer.remove()
+    ghosts.delete(layer)
+  })
+}
 export function settleExits() {
+  clearGhosts()
   const entries = [...pending.entries()]
   pending.clear()
   entries.forEach(([element, complete]) => { cancel(element); complete() })
 }
 export function settleMotion() {
+  clearGhosts()
   const completions = [...pending.values()]
   pending.clear()
   running.forEach(animation => animation.cancel())
   running.clear()
   completions.forEach(complete => complete())
+}
+export function transitionView(options: {
+  host: HTMLElement
+  departing: () => Array<{ element: HTMLElement; wrapperClass?: string }>
+  cancelTargets: HTMLElement[]
+  requested: boolean
+  mutate: () => void
+  incoming: () => Array<{ elements: HTMLElement[]; delay: number; requireVisible?: boolean }>
+}) {
+  clearGhosts()
+  if (!canAnimate(options.requested)) {
+    options.cancelTargets.forEach(cancel)
+    options.mutate()
+    return
+  }
+  const snapshots: GhostSnapshot[] = options.departing()
+    .filter(({ element }) => !element.hidden && visible(element))
+    .slice(0, motion.maxGhosts)
+    .map(({ element, wrapperClass }) => ({
+      element,
+      rect: element.getBoundingClientRect(),
+      opacity: getComputedStyle(element).opacity,
+      wrapperClass,
+    }))
+  options.cancelTargets.forEach(cancel)
+  options.mutate()
+  spawnGhosts(options.host, snapshots)
+  for (const group of options.incoming()) {
+    for (const element of group.elements) {
+      if (element.hidden) continue
+      if (group.requireVisible !== false && !visible(element)) continue
+      play(
+        element,
+        [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: motion.viewEnter, delay: group.delay, easing: motion.smooth, fill: 'backwards' },
+      )
+    }
+  }
+}
+export function transitionFilter(options: {
+  host: HTMLElement
+  container: HTMLElement
+  items: HTMLElement[]
+  empty: HTMLElement | null
+  requested: boolean
+  mutate: () => void
+}) {
+  clearGhosts()
+  if (!canAnimate(options.requested)) {
+    options.items.forEach(cancel)
+    if (options.empty) cancel(options.empty)
+    options.mutate()
+    return
+  }
+  const beforeContainerClass = options.container.className
+  const before = new Map<HTMLElement, { rect: DOMRect; opacity: string }>()
+  for (const item of options.items) {
+    if (!item.hidden && visible(item)) {
+      before.set(item, { rect: item.getBoundingClientRect(), opacity: getComputedStyle(item).opacity })
+    }
+  }
+  const beforeEmpty = options.empty && !options.empty.hidden && visible(options.empty)
+    ? { rect: options.empty.getBoundingClientRect(), opacity: getComputedStyle(options.empty).opacity }
+    : null
+  options.items.forEach(cancel)
+  if (options.empty) cancel(options.empty)
+  options.mutate()
+
+  const departing: GhostSnapshot[] = []
+  for (const [item, snap] of before) {
+    if (item.hidden) departing.push({ element: item, rect: snap.rect, opacity: snap.opacity, wrapperClass: beforeContainerClass })
+  }
+  if (beforeEmpty && options.empty?.hidden) {
+    departing.push({ element: options.empty, rect: beforeEmpty.rect, opacity: beforeEmpty.opacity })
+  }
+  spawnGhosts(options.host, departing)
+
+  const incoming: HTMLElement[] = []
+  for (const item of options.items) {
+    if (item.hidden || !visible(item)) continue
+    const old = before.get(item)
+    if (old) {
+      const next = item.getBoundingClientRect()
+      const dx = old.rect.left - next.left
+      const dy = old.rect.top - next.top
+      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || Number(old.opacity) < 0.99) {
+        play(
+          item,
+          [{ transform: `translate(${dx}px, ${dy}px)`, opacity: old.opacity }, { transform: 'translate(0, 0)', opacity: 1 }],
+          { duration: motion.filterEnter, easing: motion.smooth },
+        )
+      }
+    } else if (incoming.length < motion.maxGhosts) {
+      incoming.push(item)
+    }
+  }
+  incoming.forEach((item, index) => {
+    const step = Math.min(index, motion.maxStaggered - 1)
+    play(
+      item,
+      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: motion.filterEnter, delay: motion.stagger + step * motion.stagger, easing: motion.smooth, fill: 'backwards' },
+    )
+  })
+  if (!beforeEmpty && options.empty && !options.empty.hidden && visible(options.empty)) {
+    play(
+      options.empty,
+      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: motion.filterEnter, delay: motion.stagger, easing: motion.smooth, fill: 'backwards' },
+    )
+  }
 }
 export function enter(element: HTMLElement, requested: boolean) {
   if (!canAnimate(requested) || !visible(element)) return

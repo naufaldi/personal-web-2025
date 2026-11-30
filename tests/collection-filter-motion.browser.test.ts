@@ -1,0 +1,521 @@
+import { beforeEach, describe, expect, test } from 'bun:test'
+
+const origin = process.env.MOTION_TEST_ORIGIN ?? 'http://127.0.0.1:4345'
+
+function browser(...args: string[]) {
+  const result = Bun.spawnSync(['agent-browser', '--session', 'faldi-pr-c-motion', ...args], { stdout: 'pipe', stderr: 'pipe' })
+  if (result.exitCode) throw new Error(new TextDecoder().decode(result.stderr))
+  return new TextDecoder().decode(result.stdout)
+}
+
+function evaluate<T>(script: string): T {
+  const encoded = Buffer.from(script, 'utf8').toString('base64')
+  const response = JSON.parse(browser('eval', '-b', encoded, '--json')) as { success: boolean; data: { result: T }; error?: string }
+  if (!response.success) throw new Error(response.error)
+  return response.data.result
+}
+
+const pointer = `document.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));`
+const click = `(el)=>el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:1}))`
+const keyClick = `(el)=>el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,detail:0}))`
+const wait = `(ms)=>new Promise(resolve=>setTimeout(resolve,ms))`
+
+describe('collection view and filter motion (#79, #80)', () => {
+  beforeEach(() => {
+    browser('set', 'media', 'light')
+    browser('set', 'viewport', '1440', '900')
+  })
+
+  test('#79 Projects Open index and Back to collection use coordinated bounded motion with stationary toolbar', () => {
+    browser('open', `${origin}/projects`)
+    const result = evaluate<{
+      immediate: {
+        indexVisible: boolean
+        boardHidden: boolean
+        urlHasIndex: boolean
+        expanded: string | null
+        focusedHeading: boolean
+        headerDelta: number
+        controlsDelta: number
+        ghostCount: number
+        ghostInert: boolean
+        ghostAriaHidden: string | null
+        ghostIds: number
+        ghostDuration: number
+        incomingCount: number
+        incomingEasings: string[]
+        incomingDurations: number[]
+        incomingDelays: number[]
+        maxEndMs: number
+      }
+      settled: {
+        ghostCount: number
+        inertCount: number
+        animations: number
+      }
+      backImmediate: {
+        boardVisible: boolean
+        indexHidden: boolean
+        ghostCount: number
+        ghostRowsCloned: number
+        boardAnimated: boolean
+        boardDuration: number
+        maxEndMs: number
+      }
+      backSettled: {
+        ghostCount: number
+        inertCount: number
+        animations: number
+      }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }));
+      const headerBefore = document.querySelector('.collection-header').getBoundingClientRect().top;
+      const controlsBefore = document.querySelector('.editorial-controls').getBoundingClientRect().top;
+      const toggle = document.querySelector('[data-view-toggle]');
+      click(toggle);
+      const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
+      const ghostAnims = ghostLayer ? ghostLayer.getAnimations() : [];
+      const dir = document.querySelector('[data-directory]');
+      const incomingAnims = dir.getAnimations({ subtree: true });
+      const timingOf = (a) => a.effect.getTiming();
+      const immediate = {
+        indexVisible: !dir.hidden,
+        boardHidden: document.querySelector('[data-board]').hidden,
+        urlHasIndex: location.search.includes('view=index'),
+        expanded: toggle.getAttribute('aria-expanded'),
+        focusedHeading: document.activeElement === dir.querySelector('h2'),
+        headerDelta: Math.abs(document.querySelector('.collection-header').getBoundingClientRect().top - headerBefore),
+        controlsDelta: Math.abs(document.querySelector('.editorial-controls').getBoundingClientRect().top - controlsBefore),
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        ghostInert: Boolean(ghostLayer?.inert),
+        ghostAriaHidden: ghostLayer?.getAttribute('aria-hidden') ?? null,
+        ghostIds: ghostLayer ? ghostLayer.querySelectorAll('[id]').length + (ghostLayer.hasAttribute('id') ? 1 : 0) : -1,
+        ghostDuration: ghostAnims[0] ? Number(timingOf(ghostAnims[0]).duration) : 0,
+        incomingCount: incomingAnims.length,
+        incomingEasings: [...new Set(incomingAnims.map(a => timingOf(a).easing))],
+        incomingDurations: [...new Set(incomingAnims.map(a => Number(timingOf(a).duration)))],
+        incomingDelays: incomingAnims.map(a => Number(timingOf(a).delay)).sort((a, b) => a - b),
+        maxEndMs: Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration))),
+      };
+      await pause(340);
+      const settled = {
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+        animations: document.getAnimations().length,
+      };
+      click(toggle);
+      const backGhost = document.querySelector('[data-motion-ghost-layer]');
+      const board = document.querySelector('[data-board]');
+      const boardAnims = board.getAnimations();
+      const backImmediate = {
+        boardVisible: !board.hidden,
+        indexHidden: dir.hidden,
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        ghostRowsCloned: backGhost ? backGhost.querySelectorAll('details').length : 0,
+        boardAnimated: boardAnims.length === 1,
+        boardDuration: boardAnims[0] ? Number(timingOf(boardAnims[0]).duration) : 0,
+        maxEndMs: Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration))),
+      };
+      await pause(340);
+      const backSettled = {
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+        animations: document.getAnimations().length,
+      };
+      return { immediate, settled, backImmediate, backSettled };
+    })()`)
+
+    expect(result.immediate.indexVisible).toBe(true)
+    expect(result.immediate.boardHidden).toBe(true)
+    expect(result.immediate.urlHasIndex).toBe(true)
+    expect(result.immediate.expanded).toBe('true')
+    expect(result.immediate.focusedHeading).toBe(true)
+    expect(result.immediate.headerDelta).toBeLessThanOrEqual(1)
+    expect(result.immediate.controlsDelta).toBeLessThanOrEqual(1)
+    expect(result.immediate.ghostCount).toBe(1)
+    expect(result.immediate.ghostInert).toBe(true)
+    expect(result.immediate.ghostAriaHidden).toBe('true')
+    expect(result.immediate.ghostIds).toBe(0)
+    expect(result.immediate.ghostDuration).toBe(90)
+    expect(result.immediate.incomingCount).toBeGreaterThanOrEqual(4)
+    expect(result.immediate.incomingCount).toBeLessThanOrEqual(10)
+    expect(new Set(result.immediate.incomingDelays).size).toBeLessThanOrEqual(4)
+    expect(result.immediate.incomingEasings).toEqual(['cubic-bezier(0.45, 0, 0.25, 1)'])
+    expect(result.immediate.incomingDurations).toEqual([180])
+    expect(result.immediate.maxEndMs).toBeLessThanOrEqual(300)
+    expect(result.settled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0 })
+
+    expect(result.backImmediate.boardVisible).toBe(true)
+    expect(result.backImmediate.indexHidden).toBe(true)
+    expect(result.backImmediate.ghostCount).toBe(1)
+    expect(result.backImmediate.ghostRowsCloned).toBeLessThanOrEqual(8)
+    expect(result.backImmediate.boardAnimated).toBe(true)
+    expect(result.backImmediate.boardDuration).toBe(180)
+    expect(result.backImmediate.maxEndMs).toBeLessThanOrEqual(300)
+    expect(result.backSettled).toEqual({ ghostCount: 0, inertCount: 0, animations: 0 })
+  })
+
+  test('#79 About profile/index switch animates actual About index content without data-record', () => {
+    browser('open', `${origin}/about`)
+    const result = evaluate<{
+      records: number
+      incomingCount: number
+      ghostCount: number
+      maxEndMs: number
+      backBoardAnimated: boolean
+      settledGhosts: number
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const toggle = document.querySelector('[data-view-toggle]');
+      const dir = document.querySelector('[data-directory]');
+      const board = document.querySelector('[data-board]');
+      const timingOf = (a) => a.effect.getTiming();
+      click(toggle);
+      const incomingCount = dir.getAnimations({ subtree: true }).length;
+      const ghostCount = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      const maxEndMs = Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration)));
+      await pause(340);
+      click(toggle);
+      const backBoardAnimated = board.getAnimations().length === 1;
+      await pause(340);
+      return {
+        records: document.querySelectorAll('[data-record]').length,
+        incomingCount,
+        ghostCount,
+        maxEndMs,
+        backBoardAnimated,
+        settledGhosts: document.querySelectorAll('[data-motion-ghost-layer]').length,
+      };
+    })()`)
+
+    expect(result.records).toBe(0)
+    expect(result.incomingCount).toBe(3)
+    expect(result.ghostCount).toBe(1)
+    expect(result.maxEndMs).toBeLessThanOrEqual(300)
+    expect(result.backBoardAnimated).toBe(true)
+    expect(result.settledGhosts).toBe(0)
+  })
+
+  test('#80 Projects index Software -> Experiments -> Software sequence, re-select no-op, and rapid reversal', () => {
+    browser('open', `${origin}/projects?view=index`)
+    const result = evaluate<{
+      directLoadAnimations: number
+      allToSoftwarePersistingOpacity: number[]
+      softToExp: {
+        selected: string | null
+        urlCategory: string | null
+        ghostCount: number
+        ghostIds: number
+        ghostDuration: number
+        incomingCount: number
+        incomingDurations: number[]
+        incomingEasings: string[]
+        maxEndMs: number
+      }
+      reselectAnimations: number
+      reselectGhosts: number
+      rapidReversal: {
+        selected: string | null
+        urlCategory: string | null
+        ghostCount: number
+        inertCount: number
+        strandedOpacity: number
+      }
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const timingOf = (a) => a.effect.getTiming();
+      const directLoadAnimations = document.getAnimations().length;
+      const softwareBtn = document.querySelector('[data-editorial-filter="Software"]');
+      const experimentsBtn = document.querySelector('[data-editorial-filter="Experiments"]');
+      const dir = document.querySelector('[data-directory]');
+
+      // All -> Software: surviving Software rows stay steady (opacity 1, not reset to 0)
+      click(softwareBtn);
+      const survivingOpacities = [...dir.querySelectorAll('[data-record]:not([hidden])')]
+        .slice(0, 3)
+        .map(el => Number(getComputedStyle(el).opacity));
+      await pause(340);
+
+      // Re-select Software: no replay
+      click(softwareBtn);
+      const reselectAnimations = document.getAnimations().length;
+      const reselectGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+
+      // Software -> Experiments
+      click(experimentsBtn);
+      const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
+      const ghostAnims = ghostLayer ? ghostLayer.getAnimations() : [];
+      const incomingAnims = dir.getAnimations({ subtree: true });
+      const softToExp = {
+        selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+        urlCategory: new URLSearchParams(location.search).get('category'),
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        ghostIds: ghostLayer ? ghostLayer.querySelectorAll('[id]').length : -1,
+        ghostDuration: ghostAnims[0] ? Number(timingOf(ghostAnims[0]).duration) : 0,
+        incomingCount: incomingAnims.length,
+        incomingDurations: [...new Set(incomingAnims.map(a => Number(timingOf(a).duration)))],
+        incomingEasings: [...new Set(incomingAnims.map(a => timingOf(a).easing))],
+        maxEndMs: Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration))),
+      };
+      await pause(340);
+
+      // Rapid reversal mid-animation: Software -> Experiments -> Software
+      click(softwareBtn);
+      await pause(30);
+      click(experimentsBtn);
+      await pause(30);
+      click(softwareBtn);
+      await pause(340);
+      const visibleRecords = [...dir.querySelectorAll('[data-record]:not([hidden])')];
+      const rapidReversal = {
+        selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+        urlCategory: new URLSearchParams(location.search).get('category'),
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+        strandedOpacity: visibleRecords.filter(el => Number(getComputedStyle(el).opacity) < 0.99).length,
+      };
+      return { directLoadAnimations, allToSoftwarePersistingOpacity: survivingOpacities, softToExp, reselectAnimations, reselectGhosts, rapidReversal };
+    })()`)
+
+    expect(result.directLoadAnimations).toBe(0)
+    expect(result.allToSoftwarePersistingOpacity.every(op => op >= 0.99)).toBe(true)
+    expect(result.reselectAnimations).toBe(0)
+    expect(result.reselectGhosts).toBe(0)
+    expect(result.softToExp.selected).toBe('Experiments')
+    expect(result.softToExp.urlCategory).toBe('Experiments')
+    expect(result.softToExp.ghostCount).toBe(1)
+    expect(result.softToExp.ghostIds).toBe(0)
+    expect(result.softToExp.ghostDuration).toBe(90)
+    expect(result.softToExp.incomingCount).toBeLessThanOrEqual(8)
+    expect(result.softToExp.incomingCount).toBeGreaterThan(0)
+    expect(result.softToExp.incomingDurations).toEqual([160])
+    expect(result.softToExp.incomingEasings).toEqual(['cubic-bezier(0.45, 0, 0.25, 1)'])
+    expect(result.softToExp.maxEndMs).toBeLessThanOrEqual(300)
+    expect(result.rapidReversal).toEqual({
+      selected: 'Software',
+      urlCategory: 'Software',
+      ghostCount: 0,
+      inertCount: 0,
+      strandedOpacity: 0,
+    })
+  })
+
+  test('#79/#80 Writing long list stays bounded and Community empty featured board transitions cleanly', () => {
+    browser('open', `${origin}/blogs?view=index`)
+    const writing = evaluate<{ totalRecords: number; incomingCount: number; distinctDelays: number; ghostRows: number }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const timingOf = (a) => a.effect.getTiming();
+      const totalRecords = document.querySelectorAll('[data-record]').length;
+      click(document.querySelector('[data-editorial-filter="Technical"]'));
+      await pause(340);
+      click(document.querySelector('[data-editorial-filter="Ideas"]'));
+      const anims = document.querySelector('[data-directory]').getAnimations({ subtree: true });
+      const incomingCount = anims.length;
+      const distinctDelays = new Set(anims.map(a => Number(timingOf(a).delay))).size;
+      const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
+      const ghostRows = ghostLayer ? ghostLayer.querySelectorAll('details').length : 0;
+      await pause(340);
+      return { totalRecords, incomingCount, distinctDelays, ghostRows };
+    })()`)
+    expect(writing.totalRecords).toBeGreaterThan(20)
+    expect(writing.incomingCount).toBeLessThanOrEqual(8)
+    expect(writing.distinctDelays).toBeLessThanOrEqual(3)
+    expect(writing.ghostRows).toBeLessThanOrEqual(8)
+
+    browser('open', `${origin}/speaker`)
+    const community = evaluate<{ emptyVisible: boolean; emptyAnimated: boolean; backGhostsCleared: boolean }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      // Find a filter button that produces an empty featured board while index matches exist
+      const buttons = [...document.querySelectorAll('[data-editorial-filter]')];
+      let emptyBtn = null;
+      for (const btn of buttons) {
+        const cat = btn.dataset.editorialFilter;
+        if (cat === 'All') continue;
+        const featuredMatch = [...document.querySelectorAll('[data-feature-category]')].some(el => el.dataset.featureCategory.split('|').includes(cat));
+        const recordMatch = [...document.querySelectorAll('[data-record]')].some(el => el.dataset.category.split('|').includes(cat));
+        if (!featuredMatch && recordMatch) { emptyBtn = btn; break; }
+      }
+      if (!emptyBtn) return { emptyVisible: false, emptyAnimated: false, backGhostsCleared: false };
+      click(emptyBtn);
+      const empty = document.querySelector('[data-empty]');
+      const emptyVisible = !empty.hidden;
+      const emptyAnimated = empty.getAnimations().length > 0;
+      await pause(340);
+      click(document.querySelector('[data-editorial-filter="All"]'));
+      await pause(340);
+      return { emptyVisible, emptyAnimated, backGhostsCleared: document.querySelectorAll('[data-motion-ghost-layer]').length === 0 };
+    })()`)
+    expect(community).toEqual({ emptyVisible: true, emptyAnimated: true, backGhostsCleared: true })
+  })
+
+  test('keyboard and reduced-motion switches stay immediate with zero ghosts', () => {
+    browser('open', `${origin}/projects`)
+    const keyboard = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number }>(`(() => {
+      const keyClick = ${keyClick};
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+      keyClick(document.querySelector('[data-view-toggle]'));
+      const viewAnims = document.getAnimations().length;
+      const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      keyClick(document.querySelector('[data-editorial-filter="Software"]'));
+      const filterAnims = document.getAnimations().length;
+      const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      return { viewAnims, viewGhosts, filterAnims, filterGhosts };
+    })()`)
+    expect(keyboard).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0 })
+
+    browser('set', 'media', 'light', 'reduced-motion')
+    browser('open', `${origin}/projects`)
+    const reduced = evaluate<{ viewAnims: number; viewGhosts: number; filterAnims: number; filterGhosts: number }>(`(() => {
+      const click = ${click}; ${pointer}
+      click(document.querySelector('[data-view-toggle]'));
+      const viewAnims = document.getAnimations().length;
+      const viewGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      click(document.querySelector('[data-editorial-filter="Experiments"]'));
+      const filterAnims = document.getAnimations().length;
+      const filterGhosts = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      return { viewAnims, viewGhosts, filterAnims, filterGhosts };
+    })()`)
+    expect(reduced).toEqual({ viewAnims: 0, viewGhosts: 0, filterAnims: 0, filterGhosts: 0 })
+  })
+
+  test('mid-transition view reversal, compact layout, Books/Manhwa/Community filters, and zero-measurement search', () => {
+    // 1. Mid-transition view reversal on Projects
+    browser('open', `${origin}/projects`)
+    const reversal = evaluate<{
+      boardHidden: boolean
+      indexVisible: boolean
+      urlHasIndex: boolean
+      focusedHeading: boolean
+      ghostCount: number
+      inertCount: number
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click}; ${pointer}
+      const toggle = document.querySelector('[data-view-toggle]');
+      click(toggle); await pause(35);
+      click(toggle); await pause(35);
+      click(toggle); await pause(340);
+      const dir = document.querySelector('[data-directory]');
+      return {
+        boardHidden: document.querySelector('[data-board]').hidden,
+        indexVisible: !dir.hidden,
+        urlHasIndex: location.search.includes('view=index'),
+        focusedHeading: document.activeElement === dir.querySelector('h2'),
+        ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        inertCount: document.querySelectorAll('[inert]').length,
+      };
+    })()`)
+    expect(reversal).toEqual({
+      boardHidden: true,
+      indexVisible: true,
+      urlHasIndex: true,
+      focusedHeading: true,
+      ghostCount: 0,
+      inertCount: 0,
+    })
+
+    // 2. Community Ambassador roles <-> Hosted events in index + Books/Manhwa Reading <-> Recommended
+    for (const [path, first, second] of [
+      ['/speaker?view=index', 'Ambassador roles', 'Hosted events'],
+      ['/book?view=index', 'Reading', 'Recommended'],
+      ['/manhwa?view=index', 'Reading', 'Recommended'],
+    ] as const) {
+      browser('open', `${origin}${path}`)
+      const cross = evaluate<{
+        selected: string | null
+        ghostCountDuring: number
+        enteringCount: number
+        maxEndMs: number
+        settledGhosts: number
+        settledInert: number
+      }>(`(async () => {
+        const pause = ${wait}; const click = ${click}; ${pointer}
+        const timingOf = (a) => a.effect.getTiming();
+        click(document.querySelector('[data-editorial-filter=${JSON.stringify(first)}]'));
+        await pause(340);
+        click(document.querySelector('[data-editorial-filter=${JSON.stringify(second)}]'));
+        const ghostCountDuring = document.querySelectorAll('[data-motion-ghost-layer]').length;
+        const dirAnims = document.querySelector('[data-directory]').getAnimations({ subtree: true });
+        const enteringCount = dirAnims.filter(a => Number(timingOf(a).delay) > 0).length;
+        const maxEndMs = Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration)));
+        await pause(340);
+        return {
+          selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+          ghostCountDuring,
+          enteringCount,
+          maxEndMs,
+          settledGhosts: document.querySelectorAll('[data-motion-ghost-layer]').length,
+          settledInert: document.querySelectorAll('[inert]').length,
+        };
+      })()`)
+      expect({ path, ...cross }).toEqual({
+        path,
+        selected: second,
+        ghostCountDuring: 1,
+        enteringCount: cross.enteringCount,
+        maxEndMs: cross.maxEndMs,
+        settledGhosts: 0,
+        settledInert: 0,
+      })
+      expect(cross.enteringCount).toBeGreaterThan(0)
+      expect(cross.enteringCount).toBeLessThanOrEqual(8)
+      expect(cross.maxEndMs).toBeLessThanOrEqual(300)
+    }
+
+    // 3. Compact viewport (390x844) + touch pointer
+    browser('set', 'viewport', '390', '844')
+    browser('open', `${origin}/projects`)
+    const compact = evaluate<{
+      overflow: boolean
+      viewGhost: number
+      filterGhost: number
+      settledGhosts: number
+      selected: string | null
+    }>(`(async () => {
+      const pause = ${wait}; const click = ${click};
+      document.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }));
+      click(document.querySelector('[data-view-toggle]'));
+      const viewGhost = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      await pause(340);
+      click(document.querySelector('[data-editorial-filter="Software"]'));
+      await pause(340);
+      click(document.querySelector('[data-editorial-filter="Experiments"]'));
+      const filterGhost = document.querySelectorAll('[data-motion-ghost-layer]').length;
+      await pause(340);
+      return {
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        viewGhost,
+        filterGhost,
+        settledGhosts: document.querySelectorAll('[data-motion-ghost-layer]').length,
+        selected: document.querySelector('[data-editorial-filter][aria-pressed="true"]')?.textContent ?? null,
+      };
+    })()`)
+    expect(compact).toEqual({
+      overflow: false,
+      viewGhost: 1,
+      filterGhost: 1,
+      settledGhosts: 0,
+      selected: 'Experiments',
+    })
+
+    // 4. Writing search typing does zero layout measurement and zero animations
+    browser('set', 'viewport', '1440', '900')
+    browser('open', `${origin}/blogs`)
+    const searchCheck = evaluate<{ rects: number; styles: number; animations: number; ghosts: number }>(`(() => {
+      const input = document.querySelector('[data-archive-search]');
+      const origRect = Element.prototype.getBoundingClientRect;
+      const origStyle = window.getComputedStyle;
+      let rects = 0; let styles = 0;
+      Element.prototype.getBoundingClientRect = function() { rects++; return origRect.apply(this, arguments); };
+      Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: function() { styles++; return origStyle.apply(this, arguments); } });
+      try {
+        input.focus(); input.value = 'react'; input.dispatchEvent(new Event('input', { bubbles: true }));
+        return { rects, styles, animations: document.getAnimations().length, ghosts: document.querySelectorAll('[data-motion-ghost-layer]').length };
+      } finally {
+        Element.prototype.getBoundingClientRect = origRect;
+        Object.defineProperty(window, 'getComputedStyle', { configurable: true, value: origStyle });
+      }
+    })()`)
+    expect(searchCheck).toEqual({ rects: 0, styles: 0, animations: 0, ghosts: 0 })
+  })
+})
