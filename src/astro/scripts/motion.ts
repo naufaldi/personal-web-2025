@@ -1,5 +1,6 @@
 export const motion = {
   enter: 220, exit: 140, move: 260, settle: 120,
+  disclosureOpen: 200, disclosureClose: 150,
   depart: 90, filterEnter: 160, viewEnter: 180, stagger: 16, maxStaggered: 3, maxGhosts: 8,
   out: 'cubic-bezier(0.23, 1, 0.32, 1)',
   reposition: 'cubic-bezier(0.77, 0, 0.175, 1)',
@@ -45,7 +46,7 @@ function play(
   durationOrOptions: number | KeyframeAnimationOptions,
   easing?: string,
   done?: () => void,
-) {
+): Animation {
   cancel(element)
   const options: KeyframeAnimationOptions = typeof durationOrOptions === 'number'
     ? { duration: durationOrOptions, easing }
@@ -57,6 +58,7 @@ function play(
     running.delete(element)
     done?.()
   }
+  return animation
 }
 export function clearGhosts() {
   ghosts.forEach(layer => {
@@ -113,6 +115,7 @@ function cloneWithAnimatedState(element: HTMLElement): { clone: HTMLElement; des
       const style = getComputedStyle(animated)
       target.style.opacity = style.opacity
       if (style.transform && style.transform !== 'none') target.style.transform = style.transform
+      if (style.clipPath && style.clipPath !== 'none') target.style.clipPath = style.clipPath
       descendants.push({ element: animated, clone: target })
     }
   }
@@ -285,6 +288,11 @@ export function settleMotion() {
   pending.clear()
   running.forEach(animation => animation.cancel())
   running.clear()
+  activeDisclosures.forEach(record => {
+    const state = disclosures.get(record)
+    if (state) clearDisclosureAnims(state)
+  })
+  activeDisclosures.clear()
   completions.forEach(complete => complete())
 }
 export function transitionView(options: {
@@ -483,36 +491,334 @@ export function exit(element: HTMLElement, requested: boolean, complete: (animat
   play(element, [{ opacity: style.opacity, transform: style.transform }, { opacity: 0, transform: 'translateY(6px)' }], motion.exit, motion.out, () => finish(true))
 }
 
-const disclosures = new WeakMap<HTMLDetailsElement, { content: HTMLElement; desired: boolean }>()
+interface DisclosureState {
+  summary: HTMLElement
+  content: HTMLElement
+  desired: boolean
+  closing: boolean
+  contentAnim: Animation | null
+  siblingAnims: Map<HTMLElement, Animation>
+}
+const disclosures = new WeakMap<HTMLDetailsElement, DisclosureState>()
+const activeDisclosures = new Set<HTMLDetailsElement>()
+
+function clearDisclosureSiblings(state: DisclosureState) {
+  for (const [el, anim] of state.siblingAnims) {
+    if (running.get(el) === anim) running.delete(el)
+    anim.cancel()
+  }
+  state.siblingAnims.clear()
+}
+
+function clearDisclosureAnims(state: DisclosureState) {
+  clearDisclosureSiblings(state)
+  if (state.contentAnim) {
+    if (running.get(state.content) === state.contentAnim) running.delete(state.content)
+    state.contentAnim.cancel()
+    state.contentAnim = null
+  }
+  cancel(state.content)
+}
+
+function disclosureBounds(element: HTMLElement) {
+  const main = element.closest('main')
+  return main && matchMedia('(min-width: 64rem)').matches
+    ? main.getBoundingClientRect()
+    : { top: 0, bottom: innerHeight }
+}
+
+function followingSiblings(record: HTMLDetailsElement): HTMLElement[] {
+  const parent = record.parentElement
+  if (!parent) return []
+  const result: HTMLElement[] = []
+  let seen = false
+  for (const child of parent.children) {
+    if (child === record) { seen = true; continue }
+    if (seen && child instanceof HTMLElement && !child.hidden) result.push(child)
+  }
+  return result
+}
+
+function measureClosedHeight(record: HTMLDetailsElement, summary: HTMLElement): number {
+  const rs = getComputedStyle(record)
+  const ss = getComputedStyle(summary)
+  return (
+    summary.getBoundingClientRect().height +
+    parseFloat(ss.marginTop) +
+    parseFloat(ss.marginBottom) +
+    parseFloat(rs.paddingTop) +
+    parseFloat(rs.paddingBottom) +
+    parseFloat(rs.borderTopWidth) +
+    parseFloat(rs.borderBottomWidth)
+  )
+}
+
+function parseInsetBottom(clipPath: string, height: number, fallback: number): number {
+  const inner = clipPath.match(/^inset\(([^)]+)\)/)?.[1]
+  if (!inner) return fallback
+  const parts = inner.trim().split(/\s+/)
+  const raw = parts.length === 1 ? parts[0] : parts.length === 2 ? parts[0] : parts[2]
+  if (!raw) return fallback
+  const value = parseFloat(raw)
+  if (Number.isNaN(value)) return fallback
+  return raw.endsWith('%') ? (value / 100) * height : value
+}
+
+function anchorSummary(summary: HTMLElement, beforeTop: number) {
+  const drift = summary.getBoundingClientRect().top - beforeTop
+  if (Math.abs(drift) < 0.5) return
+  const main = summary.closest<HTMLElement>('main')
+  if (main && matchMedia('(min-width: 64rem)').matches) {
+    main.scrollTop += drift
+  } else {
+    window.scrollBy(0, drift)
+  }
+}
+
 export function setDisclosure(record: HTMLDetailsElement, open: boolean, requested = false) {
   const state = disclosures.get(record)
   if (!state) { record.open = open; return }
-  const { content } = state
+  const { summary, content } = state
   state.desired = open
-  const summary = record.querySelector('summary')!
   summary.setAttribute('aria-expanded', String(open))
-  const siblings = [...(record.parentElement?.children ?? [])].filter((el): el is HTMLElement => el instanceof HTMLElement)
-  cancelExit(content)
-  if (open) {
-    reflow(siblings, requested, () => { record.open = true })
-    enter(content, requested)
-  } else {
-    if (content.contains(document.activeElement)) summary.focus({ preventScroll: true })
-    exit(content, requested, animate => {
-      if (!state.desired) reflow(siblings, animate, () => { record.open = false }, motion.settle)
-    })
+
+  if (!open && content.contains(document.activeElement)) {
+    summary.focus({ preventScroll: true })
   }
+
+  if (!canAnimate(requested)) {
+    pending.delete(content)
+    state.closing = false
+    clearDisclosureAnims(state)
+    content.inert = false
+    content.removeAttribute('aria-hidden')
+    activeDisclosures.delete(record)
+    record.open = open
+    return
+  }
+
+  for (const other of [...activeDisclosures]) {
+    if (other !== record && other.parentElement === record.parentElement) {
+      const otherState = disclosures.get(other)
+      if (otherState?.closing) {
+        const complete = pending.get(otherState.content)
+        pending.delete(otherState.content)
+        complete?.()
+      }
+    }
+  }
+
+  const siblings = followingSiblings(record)
+  const bounds = disclosureBounds(record)
+  const intersects = (top: number, bottom: number) => bottom > bounds.top && top < bounds.bottom
+  const summaryTopBefore = summary.getBoundingClientRect().top
+
+  if (open) {
+    const wasOpen = record.open
+    const reversing = wasOpen && (state.closing || running.has(content) || Boolean(state.contentAnim))
+    pending.delete(content)
+    state.closing = false
+    content.inert = false
+    content.removeAttribute('aria-hidden')
+
+    if (!wasOpen) {
+      const beforeRects = new Map<HTMLElement, DOMRect>()
+      for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+      clearDisclosureAnims(state)
+      record.open = true
+      anchorSummary(summary, summaryTopBefore)
+
+      const contentHeight = content.getBoundingClientRect().height
+      if (contentHeight <= 0) { activeDisclosures.delete(record); return }
+
+      const duration = motion.disclosureOpen
+      activeDisclosures.add(record)
+
+      for (const el of siblings) {
+        const beforeRect = beforeRects.get(el)
+        if (!beforeRect) continue
+        const afterRect = el.getBoundingClientRect()
+        const fromY = beforeRect.top - afterRect.top
+        if (Math.abs(fromY) < 0.5) continue
+        if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(afterRect.top, afterRect.bottom)) continue
+        const anim = play(
+          el,
+          [{ transform: `translateY(${fromY}px)` }, { transform: 'translateY(0px)' }],
+          { duration, easing: motion.out },
+          undefined,
+          () => { state.siblingAnims.delete(el) },
+        )
+        state.siblingAnims.set(el, anim)
+      }
+
+      state.contentAnim = play(
+        content,
+        [
+          { clipPath: `inset(0px -8px ${contentHeight}px -8px)`, opacity: 0, transform: 'translateY(-4px)' },
+          { clipPath: 'inset(0px -8px 0px -8px)', opacity: 1, transform: 'translateY(0px)' },
+        ],
+        { duration, easing: motion.out },
+        undefined,
+        () => {
+          state.contentAnim = null
+          clearDisclosureSiblings(state)
+          activeDisclosures.delete(record)
+        },
+      )
+      return
+    }
+
+    if (!reversing) return
+
+    const contentHeight = content.getBoundingClientRect().height
+    const cs = getComputedStyle(content)
+    const curClipBottom = parseInsetBottom(cs.clipPath, contentHeight, contentHeight)
+    const fromClip = `inset(0px -8px ${curClipBottom}px -8px)`
+    const fromOpacity = Number(cs.opacity)
+    const fromTransform = cs.transform && cs.transform !== 'none' ? cs.transform : 'translateY(0px)'
+
+    const beforeRects = new Map<HTMLElement, DOMRect>()
+    for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+
+    clearDisclosureAnims(state)
+
+    const remaining = contentHeight > 0 ? Math.max(0.4, Math.min(1, curClipBottom / contentHeight)) : 1
+    const duration = Math.max(90, Math.round(motion.disclosureOpen * remaining))
+    activeDisclosures.add(record)
+
+    for (const el of siblings) {
+      const beforeRect = beforeRects.get(el)
+      if (!beforeRect) continue
+      const afterRect = el.getBoundingClientRect()
+      const fromY = beforeRect.top - afterRect.top
+      if (Math.abs(fromY) < 0.5) continue
+      if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(afterRect.top, afterRect.bottom)) continue
+      const anim = play(
+        el,
+        [{ transform: `translateY(${fromY}px)` }, { transform: 'translateY(0px)' }],
+        { duration, easing: motion.out },
+        undefined,
+        () => { state.siblingAnims.delete(el) },
+      )
+      state.siblingAnims.set(el, anim)
+    }
+
+    state.contentAnim = play(
+      content,
+      [
+        { clipPath: fromClip, opacity: fromOpacity, transform: fromTransform },
+        { clipPath: 'inset(0px -8px 0px -8px)', opacity: 1, transform: 'translateY(0px)' },
+      ],
+      { duration, easing: motion.out },
+      undefined,
+      () => {
+        state.contentAnim = null
+        clearDisclosureSiblings(state)
+        activeDisclosures.delete(record)
+      },
+    )
+    return
+  }
+
+  if (!record.open) {
+    pending.delete(content)
+    state.closing = false
+    clearDisclosureAnims(state)
+    content.inert = false
+    content.removeAttribute('aria-hidden')
+    activeDisclosures.delete(record)
+    return
+  }
+
+  const contentHeight = content.getBoundingClientRect().height
+  const closedHeight = measureClosedHeight(record, summary)
+  const deltaH = Math.max(0, record.getBoundingClientRect().height - closedHeight)
+
+  if (contentHeight <= 0 || (!visible(record) && !visible(content))) {
+    pending.delete(content)
+    state.closing = false
+    clearDisclosureAnims(state)
+    content.inert = false
+    content.removeAttribute('aria-hidden')
+    activeDisclosures.delete(record)
+    record.open = false
+    anchorSummary(summary, summaryTopBefore)
+    return
+  }
+
+  const cs = getComputedStyle(content)
+  const isAnimating = running.has(content) || Boolean(state.contentAnim)
+  const curClipBottom = isAnimating ? parseInsetBottom(cs.clipPath, contentHeight, 0) : 0
+  const fromClip = `inset(0px -8px ${curClipBottom}px -8px)`
+  const fromOpacity = isAnimating ? Number(cs.opacity) : 1
+  const fromTransform = isAnimating && cs.transform && cs.transform !== 'none' ? cs.transform : 'translateY(0px)'
+
+  const beforeRects = new Map<HTMLElement, DOMRect>()
+  for (const el of siblings) beforeRects.set(el, el.getBoundingClientRect())
+
+  clearDisclosureAnims(state)
+
+  const remaining = contentHeight > 0 ? Math.max(0.4, Math.min(1, 1 - curClipBottom / contentHeight)) : 1
+  const duration = Math.max(80, Math.round(motion.disclosureClose * remaining))
+
+  state.closing = true
+  content.inert = true
+  content.setAttribute('aria-hidden', 'true')
+  activeDisclosures.add(record)
+
+  const finishClose = () => {
+    pending.delete(content)
+    state.closing = false
+    clearDisclosureAnims(state)
+    content.inert = false
+    content.removeAttribute('aria-hidden')
+    activeDisclosures.delete(record)
+    if (!state.desired) {
+      const topNow = summary.getBoundingClientRect().top
+      record.open = false
+      anchorSummary(summary, topNow)
+    }
+  }
+  pending.set(content, finishClose)
+
+  for (const el of siblings) {
+    const beforeRect = beforeRects.get(el)
+    if (!beforeRect) continue
+    const layoutRect = el.getBoundingClientRect()
+    const fromY = beforeRect.top - layoutRect.top
+    const toY = -deltaH
+    if (Math.abs(toY - fromY) < 0.5) continue
+    if (!intersects(beforeRect.top, beforeRect.bottom) && !intersects(layoutRect.top + toY, layoutRect.bottom + toY)) continue
+    const anim = play(
+      el,
+      [{ transform: `translateY(${fromY}px)` }, { transform: `translateY(${toY}px)` }],
+      { duration, easing: motion.out, fill: 'forwards' },
+    )
+    state.siblingAnims.set(el, anim)
+  }
+
+  state.contentAnim = play(
+    content,
+    [
+      { clipPath: fromClip, opacity: fromOpacity, transform: fromTransform },
+      { clipPath: `inset(0px -8px ${contentHeight}px -8px)`, opacity: 0, transform: 'translateY(-4px)' },
+    ],
+    { duration, easing: motion.out, fill: 'forwards' },
+    undefined,
+    finishClose,
+  )
 }
 document.querySelectorAll<HTMLDetailsElement>('details').forEach(record => {
   const summary = record.querySelector('summary')
   const content = [...record.children].find((child): child is HTMLElement => child instanceof HTMLElement && child !== summary)
   if (!summary || !content) return
-  const state = { content, desired: record.open }
+  const state: DisclosureState = { summary, content, desired: record.open, closing: false, contentAnim: null, siblingAnims: new Map() }
   disclosures.set(record, state)
+  summary.setAttribute('aria-expanded', String(record.open))
   summary.addEventListener('click', event => {
     if ((event.target as Element).closest('a, button')) return
     event.preventDefault()
-    const open = pending.has(content) ? true : !record.open
+    const open = state.closing ? true : !record.open
     setDisclosure(record, open, event.detail > 0)
   })
 })

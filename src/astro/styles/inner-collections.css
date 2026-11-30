@@ -40,7 +40,8 @@
 .editorial-index details { border-top: 1px solid var(--color-hairline); padding: 20px 0; }
 .editorial-index summary { cursor: pointer; min-height: 44px; display: grid; grid-template-columns: 180px minmax(0, 1fr) 24px; gap: 24px; align-items: center; }
 .editorial-index summary::after { content: '+'; font: 24px var(--font-mono); }
-.editorial-index details[open] summary::after { content: '−'; }
+.editorial-index details[open] > summary:not([aria-expanded])::after,
+.editorial-index summary[aria-expanded=true]::after { content: '−'; }
 .editorial-index details > div { max-width: 65ch; margin: 24px 0 8px 204px; }
 .editorial-index details p { margin-bottom: 16px; }
 .editorial-index details a { margin-right: 24px; }
