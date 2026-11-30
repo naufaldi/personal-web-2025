@@ -47,4 +47,6 @@ Menggunakan `useEffect` untuk meload javascript agar menambahkan style `overflow
 
 > **[React: Prevent scroll when modal is open](https://stackoverflow.com/questions/54989513/react-prevent-scroll-when-modal-is-open?ref=blog.naufaldi.com)**
 >
+> RCohen (Stack Overflow)
+>
 > I have a custom modal component. When it’s open, there is no scrolling whatsoever in the background. I tried this code below: componentDidMount() { document.body.style.overflow = ‘hidden’;}

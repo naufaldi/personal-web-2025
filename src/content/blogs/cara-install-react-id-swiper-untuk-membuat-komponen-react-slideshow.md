@@ -38,6 +38,8 @@ Mengapa menggunakan versi tersebut? Karena, saat tulisan ini dibuat ( 1 November
 
 > **[Mengatasi Error Module not found: Can’t resolve ‘swiper/swiper.css’ di React ID Swiper](https://blog.naufaldi.com/mengatasi-error-css-react-id-swiper/)**
 >
+> Faldi (Cerita Faldi)
+>
 > React ID Swiper adalah salah satu library yang saya gunakan untuk membuatslideshow. Library ini saat saya membacanya sangat mudah dokumentasinya. Tautanlibrary ini bisa teman-teman lihat pada situs berikut : React ID Swiper : https://react-id-swiper.ashernguyen.site Saat saya melakukan install…
 
 ### #Import CSS Swiper

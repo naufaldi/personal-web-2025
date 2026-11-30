@@ -119,6 +119,8 @@ Open Graph is a powerful tool that can optimize your shared content, improve you
 
 > **[Open Graph: Mengambil Kendali Bagaimana Media Sosial Membagikan Halaman Web Anda](https://webdesign.tutsplus.com/id/tutorials/open-graph-take-control-of-how-social-media-shares-your-web-pages--cms-27927?ref=blog.naufaldi.com)**
 >
+> Louie Rootfield (Envato Tuts)
+>
 > Tidak ada dua markup situs web yang dibuat setara. Begitu pula, sulit bagi platform media sosial seperti Facebok untuk menemukan potongan informasi yang benar dalam konten yang akan ditampilkan...
 
 > **[Webmasters - Sharing - Documentation - Meta for Developers](https://developers.facebook.com/docs/sharing/webmasters/?ref=blog.naufaldi.com)**

@@ -127,6 +127,8 @@ atau beberapa real project yang pernah saya /dan teman-teman buat :
 
 > **[Naming Styled Components](https://medium.com/inturn-eng/naming-styled-components-d7097950a245?ref=blog.naufaldi.com)**
 >
+> Orry Baram (inturn-eng)
+>
 > At Inturn we spend a lot of time debating and crafting best practices around common patterns. Recently, after converting our styling system to emotion (a styled component library), we ran into a…
 
 ## 😆 Menggunakan Metodelogi Penamaan

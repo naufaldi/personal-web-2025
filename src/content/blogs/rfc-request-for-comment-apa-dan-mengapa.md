@@ -76,6 +76,8 @@ Untuk melihat beberapa format RFC lain, temen-teman bisa check disini :
 
 > **[Companies Using RFCs or Design Docs and Examples of These](https://blog.pragmaticengineer.com/rfcs-and-design-docs/?ref=blog.naufaldi.com)**
 >
+> Gergely Orosz (The Pragmatic Engineer)
+>
 > What companies follow an RFC-like process, and what are templates and examples to get inspiration from?
 
 ## Public RFC

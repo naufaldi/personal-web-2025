@@ -18,6 +18,8 @@ Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps N
 
 > **[Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.](https://crypto-landingpage.vercel.app/?ref=blog.naufaldi.com)**
 >
+> Niko Christi, Accountant - Morkisa (Coinbase)
+>
 > Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.
 
 > **[Collabs Landingpage](https://collabs-landing.vercel.app/?ref=blog.naufaldi.com)**
@@ -168,6 +170,8 @@ Semoga membantu!
 ## Referensi :
 
 > **[michalsnik/aos](https://github.com/michalsnik/aos?ref=blog.naufaldi.com)**
+>
+> michalsnik (GitHub)
 >
 > Animate on scroll library. Contribute to michalsnik/aos development by creating an account on GitHub.
 

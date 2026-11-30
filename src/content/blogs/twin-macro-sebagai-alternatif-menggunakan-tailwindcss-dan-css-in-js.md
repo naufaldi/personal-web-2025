@@ -223,14 +223,20 @@ Footer.js
 
 > **[ben-rogerson/twin.macro](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)**
 >
+> ben-rogerson (GitHub)
+>
 > 🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro
 
 > **[The Power of twin.macro](https://dev.to/angelmtztrc/the-powerful-of-twin-macro-5gjn?ref=blog.naufaldi.com)**
+>
+> Angel Martinez (DEV Community)
 >
 > I’ll explain what is twin.macro and I’ll show you all of the features provided by twin.macro....
 
 ### Sumber Kode Github:
 
 > **[naufaldi/example-emotion-twin-macro-nextjs](https://github.com/naufaldi/example-emotion-twin-macro-nextjs?ref=blog.naufaldi.com)**
+>
+> naufaldi (GitHub)
 >
 > Project Example Emotion and Twin Macro with NextJS - naufaldi/example-emotion-twin-macro-nextjs

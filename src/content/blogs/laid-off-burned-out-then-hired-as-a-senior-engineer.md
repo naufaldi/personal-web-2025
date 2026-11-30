@@ -180,6 +180,8 @@ Now I have the title I dreamed of: **Senior Software Engineer**.
 
 > **[What Does It Really Mean to Be a Frontend Engineer?](https://blog.naufaldi.com/what-does-it-really-mean-to-be-a-frontend-engineer/)**
 >
+> Faldi (Cerita Faldi)
+>
 > “Frontend engineer” can mean many things, depending on where you work. At some companies, you lead product discussions with designers, writers, andbackend teams to shape what gets built.At others, you focus on landing pages, highly designed, SEO-optimized, animated.Some teams are deeply embedded…
 
 Some people say titles don’t matter. But to me, they do:

@@ -171,4 +171,6 @@ In conclusion, the rise of GraphQL marks a significant advancement in the realm 
 
 > **[An Introduction to GraphQL | DigitalOcean](https://www.digitalocean.com/community/tutorials/an-introduction-to-graphql?ref=blog.naufaldi.com)**
 >
+> Tania Rascia (DigitalOcean)
+>
 > In this article, you will review what GraphQL is, familiarize yourself with important terminology and concepts of GraphQL, and discover how the GraphQL specification compares with the REST architectural style.

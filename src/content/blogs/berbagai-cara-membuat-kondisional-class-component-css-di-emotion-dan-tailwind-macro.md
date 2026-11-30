@@ -100,4 +100,6 @@ Semoga Membantu!
 
 > **[ben-rogerson/twin.macro](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)**
 >
+> ben-rogerson (GitHub)
+>
 > 🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro

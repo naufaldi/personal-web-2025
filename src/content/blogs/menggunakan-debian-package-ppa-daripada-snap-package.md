@@ -53,6 +53,8 @@ Masalah pertama, adalah Snap store yang tidak aku buka tetiba memakan / mengguna
 
 > **[Should the snap-store be using >300Mb of memory?](https://askubuntu.com/questions/1239860/should-the-snap-store-be-using-300mb-of-memory?ref=blog.naufaldi.com)**
 >
+> James (Ask Ubuntu)
+>
 > The snap-store process is intermittently using hundreds of megabytes of RAM. Is this normal? Is there a solution?
 
 > [Snap-store hogging ram](https://www.reddit.com/r/Ubuntu/comments/gk48xm/snapstore_hogging_ram/?ref_source=embed&ref=share) from [Ubuntu](https://www.reddit.com/r/Ubuntu/?ref=blog.naufaldi.com)

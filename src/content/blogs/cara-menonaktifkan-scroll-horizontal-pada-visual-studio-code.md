@@ -73,4 +73,6 @@ Referensi :
 
 > **[GitLens line info causes horizontal scroll in editor · Issue #290 · gitkraken/vscode-gitlens](https://github.com/gitkraken/vscode-gitlens/issues/290?ref=blog.naufaldi.com)**
 >
+> gitkraken (GitHub)
+>
 > Just filed an issue with VSCode and want you to be aware as well: microsoft/vscode#43940 With the default settings, Gitlens draws text at the end of the current line showing git blame info. This ca...

@@ -146,4 +146,6 @@ Kurang lebih seperti itu cara saya membuat reusable component di [ReactJS](https
 
 > **[Building Reusable React Components Using Tailwind — Smashing Magazine](https://www.smashingmagazine.com/2020/05/reusable-react-components-tailwind/?ref=blog.naufaldi.com)**
 >
+> Tilo… (Smashing Magazine)
+>
 > Tailwind is a popular utility-first CSS framework that provides low-level class names to web developers. In this article, we’ll explore ways to build reusable React components using Tailwind.

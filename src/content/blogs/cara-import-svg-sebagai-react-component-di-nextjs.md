@@ -83,8 +83,12 @@ Cara lain sebenarnya  bisa dengan menggunakan [SVGR](https://github.com/gregber
 
 > **[How to Import SVGs into your Next.js Project?](https://blog.bhanuteja.dev/how-to-import-svgs-into-your-nextjs-project?ref=blog.naufaldi.com)**
 >
+> Bhanu Teja Pachipulusu
+>
 > Next.js is my go-to framework for building any type of frontend applications. It has many things pre-configured right out of the box. For example, you have built-in support for css, css modules, sass etc. It also comes with built-in support for envir...
 
 > **[How To Import SVGs into NextJS](https://medium.com/frontend-digest/how-to-import-svgs-into-nextjs-8ec6100e613f?ref=blog.naufaldi.com)**
+>
+> Malcolm Laing (Frontend Digest)
 >
 > How to import SVGs into your NextJS TypeScript project using a custom babel or webpack configuration.

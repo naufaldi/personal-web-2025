@@ -91,9 +91,13 @@ Unit Test lebih murah dan cepat, End-to-end lebih mahal dan lambat(proses test l
 
 > **[Write tests. Not too many. Mostly integration.](https://kentcdodds.com/blog/write-tests?ref=blog.naufaldi.com)**
 >
+> Guillermo Rauch rauchg
+>
 > \[Guillermo Rauch\](https://twitter.com/rauchg) \[tweeted\](https://twitter.com/rauchg/status/807626710350839808) this a while back. Let’s take a dive into what it means.
 
 > **[How to write unit tests](https://how-to.dev/how-to-write-unit-tests?ref=blog.naufaldi.com)**
+>
+> Marcin Wosinek (How to dev)
 >
 > As a beginner programmer, you often hear advice to test your code. It’s good advice—let’s look at how you can start doing it!What are unit testsTests are a way to explicitly set expectations about code. You establish them to allow the machine to ch...
 
@@ -106,6 +110,8 @@ Unit Test lebih murah dan cepat, End-to-end lebih mahal dan lambat(proses test l
 > Practical advice to help you determine what to test.
 
 > **[Unit Testing React Components](https://medium.com/javascript-scene/unit-testing-react-components-aeda9a44aae2?ref=blog.naufaldi.com)**
+>
+> Eric Elliott (JavaScript Scene)
 >
 > Unit testing is a great discipline which can lead to 40%-80% reductions in bug density. Unit testing also has several other important benefits: But some things are easier to unit test than others…
 

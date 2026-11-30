@@ -60,6 +60,8 @@ Example :
 
 > **[3D Modeling for UX/UI Design](https://dribbble.com/shots/21059700-3D-Modeling-for-UX-UI-Design?ref=blog.naufaldi.com)**
 >
+> Mako Tsereteli (Dribbble)
+>
 > 3D Modeling for UX/UI Design designed by Mako Tsereteli. Connect with them on Dribbble; the global community for designers and creative professionals.
 
 ### Bold Typography and Larger Text

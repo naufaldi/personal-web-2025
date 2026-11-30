@@ -131,12 +131,18 @@ Sehingga munculah pertanyaan baru. Apakah yang akan terjadi apabila kita hanya m
 
 > **[Quick tip: Never remove CSS outlines - The A11Y Project](https://www.a11yproject.com/posts/2013-01-25-never-remove-css-outlines/?ref=blog.naufaldi.com)**
 >
+> Guilherme Simões (The A11Y Project)
+>
 > Removing CSS outlines without proper fallbacks can make it impossible to navigate your site with a keyboard.
 
 > **[Accessibility on-demand with Chakra-ui and focus-visible](https://medium.com/@keeganfamouss/accessibility-on-demand-with-chakra-ui-and-focus-visible-19413b1bc6f9?ref=blog.naufaldi.com)**
 >
+> Keegan Famouss (Medium)
+>
 > tl;dr The Chakra-ui component library overrides the default accessibility outline with it’s own box-shadow property. Use the focus-visible package on npm to override this css property instead of the…
 
 > **[Blue outline borders around all clickable components ugly · Issue #708 · chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui/issues/708?ref=blog.naufaldi.com)**
+>
+> chakra-ui (GitHub)
 >
 > I&#39;m getting blue outline borders around all my clickable components, for example Button, Tab, and AccordionHeader. I realize this is likely related to default behavior in Chrome, but it&#39;s q...

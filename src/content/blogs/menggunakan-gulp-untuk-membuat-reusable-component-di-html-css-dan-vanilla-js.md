@@ -46,6 +46,8 @@ Karena, saya sendiri juga baru dalam menggunakan Gulp dan pertama kali mencoba T
 
 > **[lazymozek/gulp-with-tailwindcss](https://github.com/lazymozek/gulp-with-tailwindcss?ref=blog.naufaldi.com)**
 >
+> lazymozek (GitHub)
+>
 > Gulp with TailwindCSS Starter Kit. Contribute to lazymozek/gulp-with-tailwindcss development by creating an account on GitHub.
 
 Berangkat dari repositoy tersebut, saya merubah / menambahkan `gulp-file-include` dengan menambahkan
@@ -249,6 +251,8 @@ Bila teman-teman merasa kebingungan karena belum pernah menggunakan Gulp. Saya m
 Kode dari tutorial ini bisa teman-teman dapatkan melalui Github saya di
 
 > **[naufaldi/gulp-tailwind-include-html](https://github.com/naufaldi/gulp-tailwind-include-html?ref=blog.naufaldi.com)**
+>
+> naufaldi (GitHub)
 >
 > Gulp HTML Import with TailwindCSS. Contribute to naufaldi/gulp-tailwind-include-html development by creating an account on GitHub.
 

@@ -85,4 +85,6 @@ Selain itu, saya semakin paham mengenai ARIA pada HTML. Karena saya sering sekal
 
 > **[Web Content Accessibility Guidelines (WCAG) 2 Level AA Conformance](https://www.w3.org/WAI/WCAG2AA-Conformance?ref=blog.naufaldi.com)**
 >
+> W3C Web Accessibility Initiative (WAI)
+>
 > The Website of the World Wide Web Consortium’s Web Accessibility Initiative.

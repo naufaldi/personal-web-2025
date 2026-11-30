@@ -264,6 +264,8 @@ When selecting a state management solution for your frontend project, consider t
 
 > **[React State Management Libraries and How to Choose](https://daveceddia.com/react-state-management/?ref=blog.naufaldi.com)**
 >
+> Dave Ceddia
+>
 > An overview of the best state management libraries and how to choose the right state management strategy for your app.
 
 > [A guide to choosing the right React state management solution](http://blog.logrocket.com/guide-choosing-right-react-state-management-solution/?ref=blog.naufaldi.com)

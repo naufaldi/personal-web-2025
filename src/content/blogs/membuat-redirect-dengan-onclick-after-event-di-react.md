@@ -58,8 +58,12 @@ Sekiranya, hanya itu saja yang bisa saya bagikan terkait dengan OnClick untuk ro
 
 > **[Using history](https://scotch.io/courses/using-react-router-4/using-history?ref=blog.naufaldi.com)**
 >
+> Alex Sears (Scotch)
+>
 > Using History Now that we have the user’s info showing, we need to add the functionality to redirect to the /users route after deleting the user through the API. Since we need to redirect after the API returns a response, we can’t just use Link to go back. We ne
 
 > **[React-router: How to manually invoke Link?](https://stackoverflow.com/questions/29244731/react-router-how-to-manually-invoke-link?ref=blog.naufaldi.com)**
+>
+> Alan Souza (Stack Overflow)
 >
 > I’m new to ReactJS and to React-Router. I have a component that receives through props a &lt;Link/&gt; object from react-router. Whenever the user clicks on a ‘next’ button inside this component I ...

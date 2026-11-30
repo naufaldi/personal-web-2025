@@ -64,6 +64,8 @@ Custom Scroll berfungsi dengan baik di Firefox
 
 > **[rommguy/react-custom-scroll](https://github.com/rommguy/react-custom-scroll?ref=blog.naufaldi.com#readme)**
 >
+> rommguy (GitHub)
+>
 > Easily customize the browser scroll bar with native OS scroll behavior - rommguy/react-custom-scroll
 
 Solusi lain adalah bilang saja ke desainernya untuk tidak menggunakan custom scrollbar.

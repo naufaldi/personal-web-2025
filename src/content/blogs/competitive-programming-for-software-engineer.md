@@ -69,6 +69,8 @@ Beberapa situs yang cukup populer digunakan untuk melakukan assesment terhadap S
 
 > **[Codewars - Achieve mastery through coding practice and developer mentorship](https://www.codewars.com/dashboard?ref=blog.naufaldi.com)**
 >
+> Jake Hoffner, March 9, 2023 (Codewars)
+>
 > A coding practice website for all programming levels – Join a community of over 3 million developers and improve your coding skills in over 55 programming languages!
 
 ### HackerEarth

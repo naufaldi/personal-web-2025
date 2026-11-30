@@ -139,6 +139,8 @@ Direktori CRA + TailwindCSS
 
 > **[naufaldi/cra-tailwind](https://github.com/naufaldi/cra-tailwind?ref=blog.naufaldi.com)**
 >
+> naufaldi (GitHub)
+>
 > Create React App + Tailwind. Contribute to naufaldi/cra-tailwind development by creating an account on GitHub.
 
 Semoga membantu!
@@ -153,8 +155,12 @@ Semoga membantu!
 
 > **[Config Tailwind CSS in React JS project in TL;DR way](https://dev.to/gillarohith/config-tailwind-css-in-react-js-project-in-tl-dr-way-1m6k?ref=blog.naufaldi.com)**
 >
+> Rohith Gilla (DEV Community)
+>
 > TL;DR Link to the React, Tailwind GitHub template https://github.com/Rohithgilla12/react-tailwind-tem...
 
 > **[Using Tailwind CSS with Create React App](https://daveceddia.com/tailwind-create-react-app/?ref=blog.naufaldi.com#production)**
+>
+> Dave Ceddia
 
 > [How to configure create-react-app to use Tailwind CSS](https://blog.logrocket.com/create-react-app-and-tailwindcss/?ref=blog.naufaldi.com)

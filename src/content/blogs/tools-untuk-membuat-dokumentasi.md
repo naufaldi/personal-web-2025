@@ -38,15 +38,21 @@ Mayoritas digunakan pada project project open source di Github. Beberapa contoh 
 
 > **[ohmyzsh/README.md at master · ohmyzsh/ohmyzsh](https://github.com/ohmyzsh/ohmyzsh/blob/master/README.md?ref=blog.naufaldi.com)**
 >
+> ohmyzsh (GitHub)
+>
 > 🙃 A delightful community-driven (with 2,000+ contributors) framework for managing your zsh configuration. Includes 300+ optional plugins (rails, git, macOS, hub, docker, homebrew, node, php, pyth...
 
 > **[twin.macro/README.md at master · ben-rogerson/twin.macro](https://github.com/ben-rogerson/twin.macro/blob/master/README.md?ref=blog.naufaldi.com)**
+>
+> ben-rogerson (GitHub)
 >
 > 🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components, stitches and goober) at build time. - twin.macro/README.md at master · ben-rogerson/twin.macro
 
 ## Storybook
 
 > **[Storybook: UI component explorer for frontend developers](https://storybook.js.org/?ref=blog.naufaldi.com)**
+>
+> Brad Frost, Author of Atomic Design (Storybook)
 >
 > Storybook is an open source tool for building UI components and pages in isolation. It streamlines UI development, testing, and documentation.
 
@@ -125,6 +131,8 @@ Kurang merasa cocok dengan tools dokumentasi yang saya sebutkan diatas? Mungkin 
 
 > **[GitHub - shuding/nextra: The Next.js Static Site Generator](https://github.com/shuding/nextra?ref=blog.naufaldi.com)**
 >
+> shuding (GitHub)
+>
 > The Next.js Static Site Generator. Contribute to shuding/nextra development by creating an account on GitHub.
 
 Menggunakan NextJS untuk membuat SSG, Nextra merupakan salah satu lib yang bisa kita gunakan karena menggunakan Tech Stack
@@ -154,5 +162,7 @@ Penggunaan tools tentu harus menyesuaikan dengan siapa pembaca dokumentasi, siap
 ## 👀 Referensi :
 
 > **[Documentation in Software Development ► README, Flowchart, Coding style guides](https://maddevs.io/customer-university/importance-of-documentation/?ref=blog.naufaldi.com)**
+>
+> Emir Sabyrkulov Software Delivery Manager Oct 20, 2021 (Mad Devs Group LTD)
 >
 > In software development we create different types of documentation. Let’s tell more about the project documentation types.

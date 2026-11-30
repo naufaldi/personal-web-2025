@@ -59,6 +59,8 @@ Hal ini tentu saja dapat meningkatkan SEO pada Web App kita.
 
 > **[How to Improve your SEO and Social Metadata with Next.js](https://www.netlify.com/blog/2020/05/08/improve-your-seo-and-social-sharing-cards-with-next.js/?ref=blog.naufaldi.com)**
 >
+> Cassidy Williams (Netlify)
+>
 > Check out this Next.js primer on SEO fundamentals. Utilize the Open Graph Protocol to update metadata in your Next apps, ship sites with optimize page titles, and more!
 
 > **[How to Add a Meta Description Tag to a Next.js Website](https://coderrocketfuel.com/article/how-to-add-a-meta-description-tag-to-a-next-js-website?ref=blog.naufaldi.com)**

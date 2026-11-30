@@ -191,4 +191,6 @@ If everything is correct, it should display something like this:
 
 > **[nextjs-leaflet/src/lib/pages/home/index.tsx at main · naufaldi/nextjs-leaflet](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/home/index.tsx?ref=blog.naufaldi.com)**
 >
+> naufaldi (GitHub)
+>
 > Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by creating an account on GitHub.

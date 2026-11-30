@@ -78,6 +78,8 @@ Sebenarnya, ada satu lagi cara terkait pattern blur ini, yaitu dengan menggunaka
 
 > **[ExploreCSS — Blurred Background & Fractal Noise Effect Untuk Desain Kekinian.](https://medium.com/tlabcircle/explorecss-blurred-background-fractal-noise-effect-untuk-desain-kekinian-ec9342a8fc5d?ref=blog.naufaldi.com)**
 >
+> agilBAKA (TLabCircle)
+>
 > Tulisan kali ini kayaknya santai aja ya, berawal dari tweet-nya bang DimasWibowo terkait desainnya apakah bisa di develop? apakah menyusahkan developer? Dari cuitan tersebut, saya jadi inget dengan…
 
 ## Penutup

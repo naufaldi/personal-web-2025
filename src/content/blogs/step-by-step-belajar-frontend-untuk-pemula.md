@@ -20,6 +20,8 @@ Roadmap secara general bisa dilihat pada tautan dibawah ini :
 
 > **[Frontend Developer Roadmap: Learn to become a modern frontend developer](https://roadmap.sh/frontend?ref=blog.naufaldi.com)**
 >
+> Kamran Ahmed (roadmap.sh)
+>
 > Learn to become a modern frontend developer using this roadmap. Community driven, articles, resources, guides, interview questions, quizzes for modern frontend development.
 
 Siapa saja sebenarnya bisa menggunakan guide yang saya buat ini. Karena dasarnya sama, fundamentalnya sama entah otodidak atau belajar dari kampus.
@@ -63,6 +65,8 @@ Kalau masih mahasiswa malah bagus, bisa menggunakan [Github Education Pack](http
 
 > **[Learn Complete Introduction to Web Development with Brian Holt from Microsoft](https://frontendmasters.com/courses/web-development-v2/?ref=blog.naufaldi.com)**
 >
+> Brian Holt (Frontend Masters)
+>
 > More than an introduction, in this course you’ll go from building your first website to having the foundation for becoming a professional web developer!
 
 > **[Introduction to HTML - Learn web development | MDN](https://developer.mozilla.org/en-US/docs/Learn/HTML/Introduction_to_HTML?ref=blog.naufaldi.com)**
@@ -95,6 +99,8 @@ Kalau masih mahasiswa malah bagus, bisa menggunakan [Github Education Pack](http
 > Learn to Code — For Free
 
 > **[Learn CSS to build a portfolio website in this course with Jen Kramer.](https://frontendmasters.com/courses/getting-started-css/?ref=blog.naufaldi.com)**
+>
+> Jen Kramer (Frontend Masters)
 >
 > Get to know CSS in the right way without the fluff. You’ll style text, build navigation bars, headers/footers, add icons, and more. You’ll even build a professional portfolio website by the end of the course!
 
@@ -139,6 +145,8 @@ Kalau masih mahasiswa malah bagus, bisa menggunakan [Github Education Pack](http
 
 > **[Home - The A11Y Project](https://www.a11yproject.com/?ref=blog.naufaldi.com)**
 >
+> Marcy Sutton (The A11Y Project)
+>
 > The A11Y Project is a community-driven effort to make digital accessibility easier.
 
 > **[aria-label - Accessibility | MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-label?ref=blog.naufaldi.com)**
@@ -161,6 +169,8 @@ Kalau masih mahasiswa malah bagus, bisa menggunakan [Github Education Pack](http
 *   JS ECMA
 
 > **[Full JavaScript Course for Beginners](https://www.freecodecamp.org/news/full-javascript-course-for-beginners/?ref=blog.naufaldi.com)**
+>
+> Beau Carnes (freeCodeCamp.org)
 >
 > JavaScript is used everywhere. If you don’t already know how to program inJavaScript, this is a great time to learn. We just released a 7-hour beginner’s JavaScript course on the freeCodeCamp.orgYouTube channel. Per Borgen created the course. He is the founder of Scrimba.com and he is agreat te…
 

@@ -47,6 +47,8 @@ Salah satu krusialnya juga menggunakan React Data Table, karena compatible denga
 
 > **[Update types.ts by Dragate · Pull Request #938 · jbetancur/react-data-table-component](https://github.com/jbetancur/react-data-table-component/pull/938?ref=blog.naufaldi.com)**
 >
+> jbetancur (GitHub)
+>
 > Since 7.4.0 (e0236e0), Primitive type was introduced which didn&#39;t allow data to have optional/undefined fields or have null values in a typescript project. This PR addresses this issue.EDIT: H...
 
 Saat ini, komunitas sedang mengembangkan React Data Table versi 7 yang akan menggunakan Typescript(versi sebelumnya menggunakan Javascript)  sehingga type checking lebih mudah.
@@ -56,6 +58,8 @@ Jadi, kalau mau simple Table yang juga dukungan komunitas cukup tinggi, bisa men
 Github :
 
 > **[GitHub - jbetancur/react-data-table-component: A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling.](https://github.com/jbetancur/react-data-table-component?ref=blog.naufaldi.com)**
+>
+> jbetancur (GitHub)
 >
 > A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling. - GitHub - jbetancur/react-data-table-component: A responsive table library with ...
 
@@ -86,6 +90,8 @@ Ini berguna saat Table dengan width yang panjang, user tetap mengetahui row ini 
 
 > **[Sticky columns · Issue #848 · tannerlinsley/react-table](https://github.com/tannerlinsley/react-table/issues/848?ref=blog.naufaldi.com)**
 >
+> tannerlinsley (GitHub)
+>
 > Is there any plan to add a feature for fixed or ‘sticky’ columns allowing for horizontal scrolling, in addition to vertical
 
 Sayangnya, ada beberapa type yang tidak sesuai apabila kita menggunakan Typescript. Misalnya pernah dibahas di  
@@ -94,6 +100,8 @@ Sayangnya, ada beberapa type yang tidak sesuai apabila kita menggunakan Typescri
 jadi, kita harus mengakali supaya React Table bisa compatible dengan Type-nya. Ini dibahas juga pada issues #3064
 
 > **[React useTable hook with typescript · Issue #3064 · tannerlinsley/react-table](https://github.com/tannerlinsley/react-table/issues/3064?ref=blog.naufaldi.com)**
+>
+> tannerlinsley (GitHub)
 >
 > So I have a JavaScript class with useTable. In Java script its been used like below import {useTable, useFilters,useAsyncDebounce,useSortBy,usePagination,} from &quot;react-table&quot;; const {getT...
 
