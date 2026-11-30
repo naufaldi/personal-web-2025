@@ -1,27 +1,56 @@
 export const motion = {
   enter: 220, exit: 140, move: 260, settle: 120,
+  depart: 90, filterEnter: 160, viewEnter: 180, stagger: 16, maxStaggered: 3, maxGhosts: 8,
   out: 'cubic-bezier(0.23, 1, 0.32, 1)',
   reposition: 'cubic-bezier(0.77, 0, 0.175, 1)',
+  smooth: 'cubic-bezier(0.45, 0, 0.25, 1)',
 } as const
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const running = new Map<HTMLElement, Animation>()
 const pending = new Map<HTMLElement, () => void>()
+const ghosts = new Set<HTMLElement>()
+interface GhostDescendant {
+  element: HTMLElement
+  clone: HTMLElement
+}
+interface ActiveGhost {
+  layer: HTMLElement
+  clone: HTMLElement
+  descendants: GhostDescendant[]
+}
+const activeGhosts = new Map<HTMLElement, ActiveGhost>()
+const STRIP_ATTRS = [
+  'id', 'data-record', 'data-feature-category', 'data-board', 'data-directory',
+  'data-empty', 'data-editorial-filter', 'data-editorial-filters', 'data-view-toggle',
+  'data-view-toggle-label', 'data-open-index', 'data-reveal', 'data-editorial-reset',
+  'data-archive-search', 'data-search-control', 'data-editorial-status', 'data-profile',
+]
 export const canAnimate = (requested: boolean) => requested && !reduced.matches && document.documentElement.dataset.input === 'pointer'
 const modifierKeys = new Set(['Alt', 'AltGraph', 'CapsLock', 'Control', 'Fn', 'Meta', 'NumLock', 'ScrollLock', 'Shift', 'Symbol', 'SymbolLock'])
 export const isModifierOnlyKey = (event: KeyboardEvent) => modifierKeys.has(event.key)
-const visible = (element: HTMLElement) => {
+export const isVisible = (element: HTMLElement) => {
   const rect = element.getBoundingClientRect()
   const main = element.closest('main')
   const bounds = main && matchMedia('(min-width: 64rem)').matches ? main.getBoundingClientRect() : { top: 0, bottom: innerHeight }
   return rect.width > 0 && rect.height > 0 && rect.bottom > bounds.top && rect.top < bounds.bottom
 }
+const visible = isVisible
 function cancel(element: HTMLElement) {
   running.get(element)?.cancel()
   running.delete(element)
 }
-function play(element: HTMLElement, frames: Keyframe[], duration: number, easing: string, done?: () => void) {
+function play(
+  element: HTMLElement,
+  frames: Keyframe[],
+  durationOrOptions: number | KeyframeAnimationOptions,
+  easing?: string,
+  done?: () => void,
+) {
   cancel(element)
-  const animation = element.animate(frames, { duration, easing })
+  const options: KeyframeAnimationOptions = typeof durationOrOptions === 'number'
+    ? { duration: durationOrOptions, easing }
+    : durationOrOptions
+  const animation = element.animate(frames, options)
   running.set(element, animation)
   animation.onfinish = () => {
     if (running.get(element) !== animation) return
@@ -29,17 +58,380 @@ function play(element: HTMLElement, frames: Keyframe[], duration: number, easing
     done?.()
   }
 }
+export function clearGhosts() {
+  ghosts.forEach(layer => {
+    cancel(layer)
+    layer.remove()
+  })
+  ghosts.clear()
+  activeGhosts.clear()
+}
+interface VisualSample {
+  rect: DOMRect
+  opacity: number
+  descendants?: Array<{ element: HTMLElement; rect: DOMRect; opacity: number }>
+}
+function ancestorOpacity(element: HTMLElement): number {
+  let opacity = 1
+  let current = element.parentElement
+  while (current) {
+    opacity *= Number(getComputedStyle(current).opacity)
+    if (opacity <= 0.001) return 0
+    current = current.parentElement
+  }
+  return opacity
+}
+function effectiveOpacity(element: HTMLElement): number {
+  return Number(getComputedStyle(element).opacity) * ancestorOpacity(element)
+}
+function localStartOpacity(element: HTMLElement, targetEffectiveOpacity: number): number {
+  const parentOpacity = ancestorOpacity(element)
+  if (parentOpacity <= 0.001) return 1
+  return Math.min(1, targetEffectiveOpacity / parentOpacity)
+}
+function cloneWithAnimatedState(element: HTMLElement): { clone: HTMLElement; descendants: GhostDescendant[] } {
+  const clone = element.cloneNode(true) as HTMLElement
+  const descendants: GhostDescendant[] = []
+  if (!running.size) return { clone, descendants }
+  const animatedDescendants = [...running.keys()]
+    .filter(animated => animated !== element && element.contains(animated) && !animated.hidden && !animated.closest('[hidden]'))
+    .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+  for (const animated of animatedDescendants) {
+    const path: number[] = []
+    let cursor: HTMLElement | null = animated
+    while (cursor && cursor !== element) {
+      const parent: HTMLElement | null = cursor.parentElement
+      if (!parent) { path.length = 0; break }
+      path.push([...parent.children].indexOf(cursor))
+      cursor = parent
+    }
+    let target: Element | null = clone
+    for (let i = path.length - 1; i >= 0 && target; i--) {
+      target = target.children[path[i]!] ?? null
+    }
+    if (target instanceof HTMLElement) {
+      const style = getComputedStyle(animated)
+      target.style.opacity = style.opacity
+      if (style.transform && style.transform !== 'none') target.style.transform = style.transform
+      descendants.push({ element: animated, clone: target })
+    }
+  }
+  return { clone, descendants }
+}
+function sampleActiveGhosts(): Map<HTMLElement, VisualSample> {
+  const samples = new Map<HTMLElement, VisualSample>()
+  if (!activeGhosts.size) return samples
+  const layerOpacities = new Map<HTMLElement, number>()
+  for (const [source, { layer, clone, descendants }] of activeGhosts) {
+    if (!layer.isConnected || !clone.isConnected) continue
+    let layerOp = layerOpacities.get(layer)
+    if (layerOp === undefined) {
+      layerOp = effectiveOpacity(layer)
+      layerOpacities.set(layer, layerOp)
+    }
+    if (layerOp <= 0.001) continue
+    const opacity = layerOp * Number(getComputedStyle(clone).opacity)
+    const rect = clone.getBoundingClientRect()
+    if (rect.width <= 0 || rect.height <= 0 || opacity <= 0.001) continue
+    const sampledDescendants: Array<{ element: HTMLElement; rect: DOMRect; opacity: number }> = []
+    for (const desc of descendants) {
+      if (!desc.clone.isConnected) continue
+      const descRect = desc.clone.getBoundingClientRect()
+      if (descRect.width <= 0 || descRect.height <= 0) continue
+      sampledDescendants.push({
+        element: desc.element,
+        rect: descRect,
+        opacity: effectiveOpacity(desc.clone),
+      })
+    }
+    samples.set(source, sampledDescendants.length ? { rect, opacity, descendants: sampledDescendants } : { rect, opacity })
+  }
+  return samples
+}
+function retarget(element: HTMLElement, prior: VisualSample, duration: number) {
+  const next = element.getBoundingClientRect()
+  const dx = prior.rect.left - next.left
+  const dy = prior.rect.top - next.top
+  const startOpacity = localStartOpacity(element, prior.opacity)
+  if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5 || startOpacity < 0.99) {
+    play(
+      element,
+      [
+        { opacity: startOpacity, transform: `translate(${dx}px, ${dy}px)` },
+        { opacity: 1, transform: 'translate(0, 0)' },
+      ],
+      { duration, easing: motion.smooth },
+    )
+  }
+  if (!prior.descendants?.length) return
+  for (const desc of prior.descendants) {
+    if (!desc.element.isConnected || !element.contains(desc.element) || desc.element.hidden || desc.element.closest('[hidden]') || !visible(desc.element)) continue
+    retarget(desc.element, desc, duration)
+  }
+}
+function stripGhostAttrs(el: Element) {
+  for (const attr of STRIP_ATTRS) el.removeAttribute(attr)
+}
+function sanitizeGhost(clone: HTMLElement) {
+  stripGhostAttrs(clone)
+  clone.querySelectorAll('*').forEach(stripGhostAttrs)
+  clone.inert = true
+  clone.setAttribute('aria-hidden', 'true')
+  return clone
+}
+function visibleBounds(host: HTMLElement) {
+  const main = host.matches('main') ? host : host.querySelector<HTMLElement>('main') ?? host.closest<HTMLElement>('main')
+  if (main && matchMedia('(min-width: 64rem)').matches) {
+    const rect = main.getBoundingClientRect()
+    const controls = host.querySelector<HTMLElement>('.editorial-controls')
+    const controlsRect = controls?.getBoundingClientRect()
+    const bottom = controlsRect && controlsRect.top > rect.top + 40 ? Math.min(rect.bottom, controlsRect.top) : rect.bottom
+    return { top: rect.top, left: rect.left, width: rect.width, height: Math.max(0, bottom - rect.top) }
+  }
+  return { top: 0, left: 0, width: innerWidth, height: innerHeight }
+}
+interface GhostSnapshot {
+  element: HTMLElement
+  clone: HTMLElement
+  descendants: GhostDescendant[]
+  rect: DOMRect
+  opacity: number
+  wrapperClass?: string
+}
+function spawnGhosts(host: HTMLElement, snapshots: GhostSnapshot[]) {
+  if (!snapshots.length) return
+  const clip = visibleBounds(host)
+  if (clip.width <= 0 || clip.height <= 0) return
+  const hostOpacity = effectiveOpacity(host)
+  if (hostOpacity <= 0.001) return
+  const layer = document.createElement('div')
+  layer.dataset.motionGhostLayer = ''
+  layer.inert = true
+  layer.setAttribute('aria-hidden', 'true')
+  Object.assign(layer.style, {
+    position: 'fixed',
+    top: `${clip.top}px`,
+    left: `${clip.left}px`,
+    width: `${clip.width}px`,
+    height: `${clip.height}px`,
+    overflow: 'hidden',
+    pointerEvents: 'none',
+    zIndex: '5',
+    contain: 'layout style paint',
+  })
+  const wrappers = new Map<string, HTMLElement>()
+  const trackedSources: HTMLElement[] = []
+  for (const snap of snapshots.slice(0, motion.maxGhosts)) {
+    const clone = sanitizeGhost(snap.clone)
+    Object.assign(clone.style, {
+      position: 'absolute',
+      top: `${snap.rect.top - clip.top}px`,
+      left: `${snap.rect.left - clip.left}px`,
+      width: `${snap.rect.width}px`,
+      height: `${snap.rect.height}px`,
+      minHeight: '0',
+      aspectRatio: 'auto',
+      margin: '0',
+      boxSizing: 'border-box',
+      pointerEvents: 'none',
+      transform: 'none',
+      opacity: String(Math.min(1, snap.opacity / hostOpacity)),
+    })
+    if (snap.wrapperClass) {
+      let wrapper = wrappers.get(snap.wrapperClass)
+      if (!wrapper) {
+        wrapper = document.createElement('div')
+        wrapper.className = snap.wrapperClass
+        Object.assign(wrapper.style, {
+          position: 'absolute',
+          inset: '0',
+          display: 'block',
+          padding: '0',
+          margin: '0',
+          border: '0',
+          minHeight: '0',
+          aspectRatio: 'auto',
+          pointerEvents: 'none',
+        })
+        wrappers.set(snap.wrapperClass, wrapper)
+        layer.append(wrapper)
+      }
+      wrapper.append(clone)
+    } else {
+      layer.append(clone)
+    }
+    activeGhosts.set(snap.element, { layer, clone, descendants: snap.descendants })
+    trackedSources.push(snap.element)
+  }
+  host.append(layer)
+  ghosts.add(layer)
+  play(layer, [{ opacity: 1 }, { opacity: 0 }], { duration: motion.depart, easing: motion.smooth, fill: 'forwards' }, undefined, () => {
+    layer.remove()
+    ghosts.delete(layer)
+    for (const source of trackedSources) {
+      if (activeGhosts.get(source)?.layer === layer) activeGhosts.delete(source)
+    }
+  })
+}
 export function settleExits() {
+  clearGhosts()
   const entries = [...pending.entries()]
   pending.clear()
   entries.forEach(([element, complete]) => { cancel(element); complete() })
 }
 export function settleMotion() {
+  clearGhosts()
   const completions = [...pending.values()]
   pending.clear()
   running.forEach(animation => animation.cancel())
   running.clear()
   completions.forEach(complete => complete())
+}
+export function transitionView(options: {
+  host: HTMLElement
+  departing: () => Array<{ element: HTMLElement; wrapperClass?: string }>
+  cancelTargets: HTMLElement[]
+  requested: boolean
+  mutate: () => void
+  incoming: () => Array<{ elements: HTMLElement[]; delay: number; requireVisible?: boolean }>
+}) {
+  if (!canAnimate(options.requested)) {
+    settleExits()
+    options.cancelTargets.forEach(cancel)
+    options.mutate()
+    return
+  }
+  const ghostSamples = sampleActiveGhosts()
+  const rawSnapshots: GhostSnapshot[] = []
+  for (const { element, wrapperClass } of options.departing()) {
+    if (rawSnapshots.length >= motion.maxGhosts) break
+    if (element.hidden || !visible(element)) continue
+    const opacity = effectiveOpacity(element)
+    if (opacity <= 0.001) continue
+    const { clone, descendants } = cloneWithAnimatedState(element)
+    rawSnapshots.push({
+      element,
+      clone,
+      descendants,
+      rect: element.getBoundingClientRect(),
+      opacity,
+      wrapperClass,
+    })
+  }
+  settleExits()
+  options.cancelTargets.forEach(cancel)
+  options.mutate()
+  spawnGhosts(options.host, rawSnapshots.filter(snap => Boolean(snap.element.closest('[hidden]'))))
+  for (const group of options.incoming()) {
+    for (const element of group.elements) {
+      if (element.hidden) continue
+      if (group.requireVisible !== false && !visible(element)) continue
+      const prior = ghostSamples.get(element)
+      if (prior) {
+        retarget(element, prior, motion.viewEnter)
+      } else {
+        play(
+          element,
+          [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: motion.viewEnter, delay: group.delay, easing: motion.smooth, fill: 'backwards' },
+        )
+      }
+    }
+  }
+}
+export function transitionFilter(options: {
+  host: HTMLElement
+  container: HTMLElement
+  items: HTMLElement[]
+  empty: HTMLElement | null
+  requested: boolean
+  mutate: () => void
+}) {
+  if (!canAnimate(options.requested)) {
+    settleExits()
+    options.items.forEach(cancel)
+    if (options.empty) cancel(options.empty)
+    options.mutate()
+    return
+  }
+  const ghostSamples = sampleActiveGhosts()
+  const beforeContainerClass = options.container.className
+  const before = new Map<HTMLElement, { rect: DOMRect; opacity: number; ghost: { clone: HTMLElement; descendants: GhostDescendant[] } }>()
+  for (const item of options.items) {
+    if (!item.hidden && visible(item)) {
+      before.set(item, {
+        rect: item.getBoundingClientRect(),
+        opacity: effectiveOpacity(item),
+        ghost: cloneWithAnimatedState(item),
+      })
+    }
+  }
+  const beforeEmpty = options.empty && !options.empty.hidden && visible(options.empty)
+    ? {
+        rect: options.empty.getBoundingClientRect(),
+        opacity: effectiveOpacity(options.empty),
+        ghost: cloneWithAnimatedState(options.empty),
+      }
+    : null
+  settleExits()
+  options.items.forEach(cancel)
+  if (options.empty) cancel(options.empty)
+  options.mutate()
+
+  const departing: GhostSnapshot[] = []
+  for (const [item, snap] of before) {
+    if (item.hidden && snap.opacity > 0.001) {
+      departing.push({
+        element: item,
+        clone: snap.ghost.clone,
+        descendants: snap.ghost.descendants,
+        rect: snap.rect,
+        opacity: snap.opacity,
+        wrapperClass: beforeContainerClass,
+      })
+    }
+  }
+  if (beforeEmpty && options.empty?.hidden && beforeEmpty.opacity > 0.001) {
+    departing.push({
+      element: options.empty,
+      clone: beforeEmpty.ghost.clone,
+      descendants: beforeEmpty.ghost.descendants,
+      rect: beforeEmpty.rect,
+      opacity: beforeEmpty.opacity,
+    })
+  }
+  spawnGhosts(options.host, departing)
+
+  const incoming: HTMLElement[] = []
+  for (const item of options.items) {
+    if (item.hidden || !visible(item)) continue
+    const prior = before.get(item) ?? ghostSamples.get(item)
+    if (prior) {
+      retarget(item, prior, motion.filterEnter)
+    } else if (incoming.length < motion.maxGhosts) {
+      incoming.push(item)
+    }
+  }
+  incoming.forEach((item, index) => {
+    const step = Math.min(index, motion.maxStaggered - 1)
+    play(
+      item,
+      [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: motion.filterEnter, delay: motion.stagger + step * motion.stagger, easing: motion.smooth, fill: 'backwards' },
+    )
+  })
+  if (options.empty && !options.empty.hidden && visible(options.empty)) {
+    const priorEmpty = beforeEmpty ?? ghostSamples.get(options.empty)
+    if (priorEmpty) {
+      retarget(options.empty, priorEmpty, motion.filterEnter)
+    } else {
+      play(
+        options.empty,
+        [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: motion.filterEnter, delay: motion.stagger, easing: motion.smooth, fill: 'backwards' },
+      )
+    }
+  }
 }
 export function enter(element: HTMLElement, requested: boolean) {
   if (!canAnimate(requested) || !visible(element)) return

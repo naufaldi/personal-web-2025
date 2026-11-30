@@ -1,4 +1,4 @@
-import { isModifierOnlyKey, isNativeLinkAction, reflow, setDisclosure, settleMotion, settleExits } from './motion'
+import { isModifierOnlyKey, isNativeLinkAction, isVisible, motion, setDisclosure, settleMotion, transitionFilter, transitionView } from './motion'
 import { decodeFragment } from './fragments'
 const root = document.querySelector<HTMLElement>('[data-editorial]')
 if (root) {
@@ -89,33 +89,90 @@ if (root) {
     decorateProjectLinks()
   }
   function filter(animate: boolean) {
-    settleExits()
-    reflow([...features, ...records], animate, () => {
-      board.classList.toggle('is-filtered', category !== 'All' || Boolean(query))
-      features.forEach(feature => { feature.hidden = !matches(feature, feature.dataset.featureCategory) })
-      records.forEach(record => {
-        record.hidden = !matches(record, record.dataset.category)
-        if (record.hidden) setDisclosure(record, false)
-    })
-    filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.editorialFilter === category)))
-    const count = records.filter(record => !record.hidden).length
-    updateEmpty()
-    status.textContent = `${count} entries. ${category}.${query ? ` Search: ${query}.` : ''}`
+    const inIndex = !directory.hidden
+    transitionFilter({
+      host: root!,
+      container: inIndex ? directory : board,
+      items: inIndex ? records : features,
+      empty,
+      requested: animate,
+      mutate: () => {
+        board.classList.toggle('is-filtered', category !== 'All' || Boolean(query))
+        features.forEach(feature => { feature.hidden = !matches(feature, feature.dataset.featureCategory) })
+        records.forEach(record => {
+          record.hidden = !matches(record, record.dataset.category)
+          if (record.hidden) setDisclosure(record, false)
+        })
+        filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.editorialFilter === category)))
+        const count = records.filter(record => !record.hidden).length
+        updateEmpty()
+        status.textContent = `${count} entries. ${category}.${query ? ` Search: ${query}.` : ''}`
+      },
     })
   }
   directory.hidden = true
   root.querySelectorAll<HTMLElement>('[data-editorial-filters]').forEach(el => { el.hidden = false })
   syncControlsHeight()
+  const directoryChildren = [...directory.children].filter((el): el is HTMLElement => el instanceof HTMLElement)
+  const directoryIntro = directoryChildren.filter(el => !el.hasAttribute('data-record'))
   function view(index: boolean, animate = false) {
     if (board.hidden === index) return
-    settleExits()
-    reflow([...features, ...records], animate, () => {
-      board.hidden = index
-      directory.hidden = !index
-      toggleLabel.textContent = index ? '← Back to collection' : 'Open index ↗'
-      toggle.setAttribute('aria-expanded', String(index))
-      status.textContent = index ? 'Index view.' : 'Collection view.'
-      updateEmpty()
+    transitionView({
+      host: root!,
+      departing: () => {
+        const list: Array<{ element: HTMLElement; wrapperClass?: string }> = []
+        if (index) {
+          list.push({ element: board })
+        } else {
+          const dirClass = directory.className
+          for (const child of directoryChildren) {
+            if (!child.hidden) list.push({ element: child, wrapperClass: dirClass })
+          }
+        }
+        if (empty && !empty.hidden) list.push({ element: empty })
+        return list
+      },
+      cancelTargets: [board, directory, ...(empty ? [empty] : []), ...features, ...records, ...directoryChildren],
+      requested: animate,
+      mutate: () => {
+        board.hidden = index
+        directory.hidden = !index
+        toggleLabel.textContent = index ? '← Back to collection' : 'Open index ↗'
+        toggle.setAttribute('aria-expanded', String(index))
+        status.textContent = index ? 'Index view.' : 'Collection view.'
+        updateEmpty()
+      },
+      incoming: () => {
+        if (!index) {
+          return [{ elements: [board, ...(empty && !empty.hidden ? [empty] : [])], delay: motion.stagger }]
+        }
+        if (!records.length) {
+          return directoryChildren
+            .filter(child => !child.hidden)
+            .slice(0, motion.maxStaggered + 1)
+            .map((child, i) => ({ elements: [child], delay: motion.stagger * (i + 1), requireVisible: false }))
+        }
+        const groups: Array<{ elements: HTMLElement[]; delay: number; requireVisible?: boolean }> = []
+        if (directoryIntro.length) {
+          groups.push({ elements: directoryIntro, delay: motion.stagger, requireVisible: false })
+        }
+        if (empty && !empty.hidden) {
+          groups.push({ elements: [empty], delay: motion.stagger * 2 })
+        } else {
+          const visibleRows: HTMLElement[] = []
+          for (const record of records) {
+            if (!record.hidden && isVisible(record)) {
+              visibleRows.push(record)
+              if (visibleRows.length >= motion.maxGhosts) break
+            }
+          }
+          visibleRows.forEach((row, i) => {
+            const step = Math.min(i, motion.maxStaggered - 1)
+            groups.push({ elements: [row], delay: motion.stagger * (step + 2) })
+          })
+        }
+        return groups
+      },
     })
   }
   toggle.setAttribute('aria-controls', directory.id)
@@ -195,9 +252,10 @@ if (root) {
       event.preventDefault()
       reveal(target.dataset.reveal, target, event.detail > 0)
     } else if (target.hasAttribute('data-profile')) {
-      view(false)
+      view(false, event.detail > 0)
       records.forEach(record => setDisclosure(record, false))
     } else if (target.dataset.editorialFilter) {
+      if (target.dataset.editorialFilter === category) return
       category = target.dataset.editorialFilter
       filter(event.detail > 0)
       syncUrl(null)
