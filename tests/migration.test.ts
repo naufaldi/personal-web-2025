@@ -130,6 +130,11 @@ describe('Astro static migration contract', () => {
   test('404 and crawler files remain static and the SPA rewrite is gone', async () => {
     const missing = await readFile('dist/404.html', 'utf8')
     expect(missing).toContain('noindex, nofollow')
+    const body = missing.slice(missing.indexOf('<body'))
+    const firstControl = body.match(/<(a|button|input|select|textarea)\b[^>]*>/)?.[0] ?? ''
+    expect(firstControl).toContain('class="skip-link')
+    expect(firstControl).toContain('href="#not-found"')
+    expect(missing).toMatch(/<main id="not-found"[^>]*tabindex="-1"/)
     expect(missing).toContain('Home')
     expect(missing).toContain('href="/projects"')
     const redirects = await readFile('dist/_redirects', 'utf8')
