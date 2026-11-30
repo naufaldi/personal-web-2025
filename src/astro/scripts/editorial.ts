@@ -199,6 +199,35 @@ if (root) {
     filter(false)
     syncUrl(null)
   })
+  function canRestoreReturnTarget(target: HTMLElement | null, closed: HTMLDetailsElement) {
+    if (!target || !target.isConnected) return false
+    const returnRecord = target.closest<HTMLDetailsElement>('[data-record]')
+    if (returnRecord) {
+      if (returnRecord === closed || returnRecord.hidden || !matches(returnRecord, returnRecord.dataset.category)) return false
+    }
+    const returnFeature = target.closest<HTMLElement>('[data-feature-category]')
+    if (returnFeature) {
+      if (returnFeature.hidden || !matches(returnFeature, returnFeature.dataset.featureCategory)) return false
+    }
+    if (target.closest('[hidden]:not([data-board]):not([data-directory])')) return false
+    return true
+  }
+  function restoreReturnTarget(closed: HTMLDetailsElement) {
+    if (!canRestoreReturnTarget(returnTarget, closed)) return false
+    const target = returnTarget!
+    const wasIndex = !directory.hidden
+    const previousStatus = status.textContent
+    view(directory.contains(target))
+    const returnRecord = target.closest<HTMLDetailsElement>('[data-record]')
+    const wasOpen = returnRecord?.open ?? false
+    if (returnRecord && !returnRecord.open) setDisclosure(returnRecord, true)
+    target.focus()
+    if (document.activeElement === target) return true
+    if (returnRecord && !wasOpen) setDisclosure(returnRecord, false)
+    view(wasIndex)
+    status.textContent = previousStatus
+    return false
+  }
   records.forEach(record => record.querySelector('summary')!.addEventListener('click', () => { returnTarget = null }))
   root.addEventListener('keydown', event => {
     if (!isModifierOnlyKey(event)) settleMotion()
@@ -207,16 +236,7 @@ if (root) {
       if (open) {
         event.preventDefault()
         setDisclosure(open, false)
-        if (returnTarget && returnTarget.isConnected) {
-          view(directory.contains(returnTarget))
-          const returnRecord = returnTarget.closest<HTMLDetailsElement>('[data-record]')
-          if (returnRecord) {
-            returnRecord.hidden = false
-            if (!returnRecord.open) setDisclosure(returnRecord, true)
-          }
-          returnTarget.focus()
-        }
-        else open.querySelector('summary')!.focus()
+        if (!restoreReturnTarget(open)) open.querySelector('summary')!.focus()
         returnTarget = null
       }
     }
