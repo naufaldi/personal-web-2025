@@ -125,17 +125,11 @@ atau beberapa real project yang pernah saya /dan teman-teman buat :
 
 ### **Referensi penamaan komponen bisa dilihat pada**
 
-[
-
-Naming Styled Components
-
-At Inturn we spend a lot of time debating and crafting best practices around common patterns. Recently, after converting our styling system to emotion (a styled component library), we ran into a…
-
-![Image](https://miro.medium.com/fit/c/152/152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png)inturn-engOrry Baram
-
-![Image](https://miro.medium.com/max/1200/1*sI1qso8UqytGP7ZQRSwTjg.jpeg)
-
-](https://medium.com/inturn-eng/naming-styled-components-d7097950a245?ref=blog.naufaldi.com)
+> **[Naming Styled Components](https://medium.com/inturn-eng/naming-styled-components-d7097950a245?ref=blog.naufaldi.com)**
+>
+> Orry Baram (inturn-eng)
+>
+> At Inturn we spend a lot of time debating and crafting best practices around common patterns. Recently, after converting our styling system to emotion (a styled component library), we ran into a…
 
 ## 😆 Menggunakan Metodelogi Penamaan
 

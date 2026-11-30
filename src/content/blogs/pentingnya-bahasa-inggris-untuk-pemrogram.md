@@ -51,15 +51,9 @@ Bagi saya sendiri, tidak baik / tidak cocok bila terlalu fokus belajar bahasa in
 
 Memang tidak belajar bahasa inggris, tidak akan ditanyakan sama malaikat atau tidak menjadi dosa. Namun, kebanyakan _tutorial_ itu dalam bahasa inggris. Bahkan, banyak sekali istilah dalam bahasa pemrograman yang tidak ada padanannya dalam bahasa indonesia. Kalau kita melihat di Wikipedia contohnya.
 
-[
-
-Daftar istilah teknologi informasi - Wikipedia bahasa Indonesia, ensiklopedia bebas
-
-![Image](https://id.wikipedia.org/static/apple-touch/wikipedia.png)Wikimedia Foundation, Inc.Contributors to Wikimedia projects
-
-![Image](https://id.wikipedia.org/static/images/footer/wikimedia-button.png)
-
-](https://id.wikipedia.org/wiki/Daftar_istilah_teknologi_informasi?ref=blog.naufaldi.com)
+> **[Daftar istilah teknologi informasi - Wikipedia bahasa Indonesia, ensiklopedia bebas](https://id.wikipedia.org/wiki/Daftar_istilah_teknologi_informasi?ref=blog.naufaldi.com)**
+>
+> Contributors to Wikimedia projects (Wikimedia Foundation, Inc.)
 
 Ada banyak sekali kata-kata yang mungkin bagi kita terasa asing dan tidak ditemukan dalam istilah diatas.
 

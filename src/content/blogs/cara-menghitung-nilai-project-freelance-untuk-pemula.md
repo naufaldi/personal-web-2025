@@ -36,17 +36,9 @@ Landingpage, dengan 3 halaman. Home, About dan Contact us, bisa dibuka di deksto
 
 **Link Notion :**
 
-[
-
-Notion – The all-in-one workspace for your notes, tasks, wikis, and databases.
-
-A new tool that blends your everyday work apps into one. It’s the all-in-one workspace for you and your team
-
-![Image](https://rafif.notion.site/images/logo-ios.png)Notion
-
-![Image](https://www.notion.so/images/meta/default.png)
-
-](https://rafif.notion.site/267c8f3a5e7c4faab2e487dedc29aee7?v=fc3fa20bfb7147068a7d803abcdeef9a&pvs=4&ref=blog.naufaldi.com)
+> **[Notion – The all-in-one workspace for your notes, tasks, wikis, and databases.](https://rafif.notion.site/267c8f3a5e7c4faab2e487dedc29aee7?v=fc3fa20bfb7147068a7d803abcdeef9a&pvs=4&ref=blog.naufaldi.com)**
+>
+> A new tool that blends your everyday work apps into one. It’s the all-in-one workspace for you and your team
 
 **Catatan :**
 
@@ -83,14 +75,6 @@ Dengan mengikuti langkah-langkah ini, kita dapat dengan bijak menghitung biaya p
 
 Berikut ini saya sertakan referensi saat perhitungan sebuah proyek di proyek lamaku, semoga bisa memberikan sedikit gambaran mengenai hal ini
 
-[
-
-Notion – The all-in-one workspace for your notes, tasks, wikis, and databases.
-
-A new tool that blends your everyday work apps into one. It’s the all-in-one workspace for you and your team
-
-![Image](https://rafif.notion.site/images/logo-ios.png)Notion
-
-![Image](https://www.notion.so/images/meta/default.png)
-
-](https://rafif.notion.site/82480ddaded241a4b9f206fe725258be?v=14613940b1cf434fa62de8458f2cd6d3&pvs=4&ref=blog.naufaldi.com)
+> **[Notion – The all-in-one workspace for your notes, tasks, wikis, and databases.](https://rafif.notion.site/82480ddaded241a4b9f206fe725258be?v=14613940b1cf434fa62de8458f2cd6d3&pvs=4&ref=blog.naufaldi.com)**
+>
+> A new tool that blends your everyday work apps into one. It’s the all-in-one workspace for you and your team

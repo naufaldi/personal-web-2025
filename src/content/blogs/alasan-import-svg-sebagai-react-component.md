@@ -101,7 +101,7 @@ const Tutorial = () => {
 export default Tutorial
 ```
 
-Ya, sesimple itu. `IconSearch` adalah nama dari komponen SVG kita. Sedangkan `ReactComponent as BlaBlaBla` adalah salah satu fitur yang dimiliki oleh `[[email protected]](/cdn-cgi/l/email-protection)` versi keatas, dan `[[email protected]](/cdn-cgi/l/email-protection)` versi keatas.
+Ya, sesimple itu. `IconSearch` adalah nama dari komponen SVG kita. Sedangkan `ReactComponent as BlaBlaBla` adalah salah satu fitur yang dimiliki oleh `react-scripts@2.0.0` versi keatas, dan `react@16.3.0` versi keatas.
 
 Dengan kita menggunakan cara ini, kita bisa mengubah SVG sesuai yang kita mau. Mau merubah warna atau fill SVG? Mau merubah size? Mau merubah warna saat hover element atau pseudoclass lain? Bisa.
 
@@ -111,14 +111,6 @@ Besok, saya tuliskan bagaimana cara menggunakannya. Stay tune ya!
 
 ### Dukung Saya di Karyakarsa :
 
-[
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-![Image](https://karyakarsa.com/naufaldisatriya/icons/favicon-96x96.png)
-
-![Image](https://karyakarsa.s3.ap-southeast-1.amazonaws.com/header-5e38f4d4bc716.jpg)
-
-](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)
+> **[Dukung Naufaldi Rafif S di Karyakarsa!](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)**
+>
+> Dukung Naufaldi Rafif S di Karyakarsa!

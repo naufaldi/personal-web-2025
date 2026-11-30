@@ -36,29 +36,13 @@ Leaflet is a robust, open-source JavaScript library specifically designed for mo
 
 ### **HTML and Javascript Vanilla**
 
-[
-
-Documentation - Leaflet - a JavaScript library for interactive maps
-
-![Image](https://leafletjs.com/docs/images/favicon.ico)a JavaScript library for interactive maps
-
-![Image](https://leafletjs.com/docs/images/logo.png)
-
-](https://leafletjs.com/reference.html?ref=blog.naufaldi.com#map-example)
+> **[Documentation - Leaflet - a JavaScript library for interactive maps](https://leafletjs.com/reference.html?ref=blog.naufaldi.com#map-example)**
 
 ### **ReactJS**
 
-[
-
-Introduction | React Leaflet
-
-Core concepts
-
-![Image](https://react-leaflet.js.org/img/logo.svg)React Leaflet
-
-![Image](https://react-leaflet.js.org/img/logo.svg)
-
-](https://react-leaflet.js.org/docs/start-introduction/?ref=blog.naufaldi.com)
+> **[Introduction | React Leaflet](https://react-leaflet.js.org/docs/start-introduction/?ref=blog.naufaldi.com)**
+>
+> Core concepts
 
 ### **NextJS**
 

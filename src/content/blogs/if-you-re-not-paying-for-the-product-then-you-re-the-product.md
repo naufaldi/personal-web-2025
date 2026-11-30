@@ -75,12 +75,4 @@ Facebook dan Iklan Mereka
 
 ### Gallery Iklan Facebook
 
-[
-
-Ad Library
-
-![Image](https://static.xx.fbcdn.net/rsrc.php/yJ/r/wx10i_qoQ9o.ico)
-
-![Image](https://facebook.com/security/hsts-pixel.gif?c=3.2.5)
-
-](https://www.facebook.com/ads/library)
+> **[Ad Library](https://www.facebook.com/ads/library)**

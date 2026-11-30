@@ -56,26 +56,14 @@ Sekiranya, hanya itu saja yang bisa saya bagikan terkait dengan OnClick untuk ro
 
 ## Sumber :
 
-[
+> **[Using history](https://scotch.io/courses/using-react-router-4/using-history?ref=blog.naufaldi.com)**
+>
+> Alex Sears (Scotch)
+>
+> Using History Now that we have the user’s info showing, we need to add the functionality to redirect to the /users route after deleting the user through the API. Since we need to redirect after the API returns a response, we can’t just use Link to go back. We ne
 
-Using history
-
-Using History Now that we have the user’s info showing, we need to add the functionality to redirect to the /users route after deleting the user through the API. Since we need to redirect after the API returns a response, we can’t just use Link to go back. We ne
-
-![Image](https://scotch.io/apple-touch-icon.png)ScotchAlex Sears
-
-![Image](https://scotch-res.cloudinary.com/image/upload/w_auto,q_auto:good,f_auto/media/1/MyiYcendTBiZK0iU35n6_using-the-react-router-4.png.jpg)
-
-](https://scotch.io/courses/using-react-router-4/using-history?ref=blog.naufaldi.com)
-
-[
-
-React-router: How to manually invoke Link?
-
-I’m new to ReactJS and to React-Router. I have a component that receives through props a &lt;Link/&gt; object from react-router. Whenever the user clicks on a ‘next’ button inside this component I ...
-
-![Image](https://cdn.sstatic.net/Sites/stackoverflow/Img/apple-touch-icon.png?v=c78bd457575a)Stack OverflowAlan Souza
-
-![Image](https://cdn.sstatic.net/Sites/stackoverflow/Img/apple-touch-icon@2.png?v=73d79a89bded)
-
-](https://stackoverflow.com/questions/29244731/react-router-how-to-manually-invoke-link?ref=blog.naufaldi.com)
+> **[React-router: How to manually invoke Link?](https://stackoverflow.com/questions/29244731/react-router-how-to-manually-invoke-link?ref=blog.naufaldi.com)**
+>
+> Alan Souza (Stack Overflow)
+>
+> I’m new to ReactJS and to React-Router. I have a component that receives through props a &lt;Link/&gt; object from react-router. Whenever the user clicks on a ‘next’ button inside this component I ...

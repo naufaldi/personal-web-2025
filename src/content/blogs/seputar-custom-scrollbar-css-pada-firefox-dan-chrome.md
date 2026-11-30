@@ -24,17 +24,9 @@ Saat saya mencoba untuk mencari tahu pseudo class dari scrollbar, sangat disayan
 
 Versi Non Standard
 
-[
-
-::-webkit-scrollbar
-
-The ::-webkit-scrollbar CSS pseudo-element affects the style of the scrollbar of an element.
-
-![Image](https://developer.mozilla.org/static/img/favicon144.e7e21ca263ca.png)MDN Web Docs
-
-![Image](https://developer.mozilla.org/static/img/opengraph-logo.72382e605ce3.png)
-
-](https://developer.mozilla.org/en-US/docs/Web/CSS/::-webkit-scrollbar?ref=blog.naufaldi.com)
+> **[::-webkit-scrollbar](https://developer.mozilla.org/en-US/docs/Web/CSS/::-webkit-scrollbar?ref=blog.naufaldi.com)**
+>
+> The ::-webkit-scrollbar CSS pseudo-element affects the style of the scrollbar of an element.
 
 Lantas bagaimana dengan `prefix` firefox? Bukankah ada? Sayangnya saat mencoba untuk mencarinya, saya tidak menemukan banyak artikel yang membantu. Bahkan di [stackoverflow](https://stackoverflow.com/questions/6165472/custom-css-scrollbar-for-firefox?ref=blog.naufaldi.com) disebutkan, tidak ada alternative(?) untuk prefix firefox.
 
@@ -58,17 +50,9 @@ Salah satu solusi yang bisa saya sarankan adalah dengan menggunakan vanilla Java
 
 Custom Scroll berfungsi dengan baik di Firefox
 
-[
-
-Home
-
-SimpleBar does only one thing: replace the browser’s default scrollbar with a custom CSS-styled one without losing performances. For React, Vue, Angular or VanillaJS!
-
-![Image](http://grsmto.github.io/simplebar/icons/icon-512x512.png?v=b051ec857fe1d96071e085d070e14967)SimpleBar · Custom scrollbars made simple.
-
-![Image](http://grsmto.github.io/simplebar/static/logo-b9548eb4e7099f8133fd4d039b2dff43.svg)
-
-](http://grsmto.github.io/simplebar/?ref=blog.naufaldi.com)
+> **[Home](http://grsmto.github.io/simplebar/?ref=blog.naufaldi.com)**
+>
+> SimpleBar does only one thing: replace the browser’s default scrollbar with a custom CSS-styled one without losing performances. For React, Vue, Angular or VanillaJS!
 
 Bisa pula menggunakan pustaka kalau teman-teman menggunakan ReactJS dengan [React Custom Scroll](https://www.npmjs.com/package/react-custom-scroll?ref=blog.naufaldi.com)
 
@@ -78,17 +62,11 @@ Custom Scroll berfungsi dengan baik di Firefox
 
 **Sumber Pustaka di Github :**
 
-[
-
-rommguy/react-custom-scroll
-
-Easily customize the browser scroll bar with native OS scroll behavior - rommguy/react-custom-scroll
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubrommguy
-
-![Image](https://avatars3.githubusercontent.com/u/3725593?s=400&v=4)
-
-](https://github.com/rommguy/react-custom-scroll?ref=blog.naufaldi.com#readme)
+> **[rommguy/react-custom-scroll](https://github.com/rommguy/react-custom-scroll?ref=blog.naufaldi.com#readme)**
+>
+> rommguy (GitHub)
+>
+> Easily customize the browser scroll bar with native OS scroll behavior - rommguy/react-custom-scroll
 
 Solusi lain adalah bilang saja ke desainernya untuk tidak menggunakan custom scrollbar.
 

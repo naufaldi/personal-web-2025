@@ -110,16 +110,10 @@ NVM Memudahkan kita dalam menggunakan node untuk setiap Web Apps yang memiliki d
 
 # Reference
 
-[
-
-GitHub - nvm-sh/nvm: Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions
-
-Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions - GitHub - nvm-sh/nvm: Node Version Manager - POSIX-compliant bash script to manage multiple active nod...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnvm-sh
-
-![Image](https://opengraph.githubassets.com/34022bce02117a94b84693b74d15d8f7dad01ccc102c08fdb228d72bbac4d1c6/nvm-sh/nvm)
-
-](https://github.com/nvm-sh/nvm?ref=blog.naufaldi.com#installing-and-updating)
+> **[GitHub - nvm-sh/nvm: Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions](https://github.com/nvm-sh/nvm?ref=blog.naufaldi.com#installing-and-updating)**
+>
+> nvm-sh (GitHub)
+>
+> Node Version Manager - POSIX-compliant bash script to manage multiple active node.js versions - GitHub - nvm-sh/nvm: Node Version Manager - POSIX-compliant bash script to manage multiple active nod...
 
 > [How To Install NVM on macOS with Homebrew](https://tecadmin.net/install-nvm-macos-with-homebrew/?ref=blog.naufaldi.com)

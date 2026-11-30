@@ -45,17 +45,11 @@ Selain itu, ada fitur fitur yang memutuskan aku untuk menggunakan table ini. Ant
 
 Salah satu krusialnya juga menggunakan React Data Table, karena compatible dengan Typescript. Update dari React Data Table, saat tulisan ini ditulis (  5 Januari 2022 ) , type diupdate pada 30 hari yang lalu.
 
-[
-
-Update types.ts by Dragate · Pull Request #938 · jbetancur/react-data-table-component
-
-Since 7.4.0 (e0236e0), Primitive type was introduced which didn&#39;t allow data to have optional/undefined fields or have null values in a typescript project. This PR addresses this issue.EDIT: H...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubjbetancur
-
-![Image](https://opengraph.githubassets.com/d01a38f82c19c125e1053c780c69cfcd4551a65c4832657009277e55b4f37ea8/jbetancur/react-data-table-component/pull/938)
-
-](https://github.com/jbetancur/react-data-table-component/pull/938?ref=blog.naufaldi.com)
+> **[Update types.ts by Dragate · Pull Request #938 · jbetancur/react-data-table-component](https://github.com/jbetancur/react-data-table-component/pull/938?ref=blog.naufaldi.com)**
+>
+> jbetancur (GitHub)
+>
+> Since 7.4.0 (e0236e0), Primitive type was introduced which didn&#39;t allow data to have optional/undefined fields or have null values in a typescript project. This PR addresses this issue.EDIT: H...
 
 Saat ini, komunitas sedang mengembangkan React Data Table versi 7 yang akan menggunakan Typescript(versi sebelumnya menggunakan Javascript)  sehingga type checking lebih mudah.
 
@@ -63,17 +57,11 @@ Jadi, kalau mau simple Table yang juga dukungan komunitas cukup tinggi, bisa men
 
 Github :
 
-[
-
-GitHub - jbetancur/react-data-table-component: A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling.
-
-A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling. - GitHub - jbetancur/react-data-table-component: A responsive table library with ...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubjbetancur
-
-![Image](https://opengraph.githubassets.com/9b4df10deeede5b89819125020f17d75ac12e743c9faf1c80aaeef88cce8cea3/jbetancur/react-data-table-component)
-
-](https://github.com/jbetancur/react-data-table-component?ref=blog.naufaldi.com)
+> **[GitHub - jbetancur/react-data-table-component: A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling.](https://github.com/jbetancur/react-data-table-component?ref=blog.naufaldi.com)**
+>
+> jbetancur (GitHub)
+>
+> A responsive table library with built-in sorting, pagination, selection, expandable rows, and customizable styling. - GitHub - jbetancur/react-data-table-component: A responsive table library with ...
 
 # React Table
 
@@ -90,17 +78,9 @@ Apalagi, creatornya Tanner Linsley sudah memiliki banyak produk untuk React sepe
 *   React Visual
 *   dst
 
-[
-
-tannerlinsley - Overview
-
-Husband, Co-Founder, Open source fanatic, React Junkie, Javascripter - tannerlinsley
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHub
-
-![Image](https://avatars.githubusercontent.com/u/5580297?v=4?s=400)
-
-](https://github.com/tannerlinsley?ref=blog.naufaldi.com)
+> **[tannerlinsley - Overview](https://github.com/tannerlinsley?ref=blog.naufaldi.com)**
+>
+> Husband, Co-Founder, Open source fanatic, React Junkie, Javascripter - tannerlinsley
 
 Awalnya, saat sebelum menggunakan React Data Table, dan memerlukan beberap fitur tambahan. Sayangnya, pada React Data Table, tidak ada. Akhirnya aku migrasi ke React Table. Salah satu fiturnya yaitu
 
@@ -108,34 +88,22 @@ Awalnya, saat sebelum menggunakan React Data Table, dan memerlukan beberap fitur
 
 Ini berguna saat Table dengan width yang panjang, user tetap mengetahui row ini memiliki data dari mana (biasanya data column pertama menjadi acuan)
 
-[
-
-Sticky columns · Issue #848 · tannerlinsley/react-table
-
-Is there any plan to add a feature for fixed or ‘sticky’ columns allowing for horizontal scrolling, in addition to vertical
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubtannerlinsley
-
-![Image](https://opengraph.githubassets.com/af1e7d8673751d72c44364ebec62bc029a226a9de1463476033d746d32d2671e/tannerlinsley/react-table/issues/848)
-
-](https://github.com/tannerlinsley/react-table/issues/848?ref=blog.naufaldi.com)
+> **[Sticky columns · Issue #848 · tannerlinsley/react-table](https://github.com/tannerlinsley/react-table/issues/848?ref=blog.naufaldi.com)**
+>
+> tannerlinsley (GitHub)
+>
+> Is there any plan to add a feature for fixed or ‘sticky’ columns allowing for horizontal scrolling, in addition to vertical
 
 Sayangnya, ada beberapa type yang tidak sesuai apabila kita menggunakan Typescript. Misalnya pernah dibahas di  
 [https://github.com/tannerlinsley/react-table/issues/3468](https://github.com/tannerlinsley/react-table/issues/3468?ref=blog.naufaldi.com)
 
 jadi, kita harus mengakali supaya React Table bisa compatible dengan Type-nya. Ini dibahas juga pada issues #3064
 
-[
-
-React useTable hook with typescript · Issue #3064 · tannerlinsley/react-table
-
-So I have a JavaScript class with useTable. In Java script its been used like below import {useTable, useFilters,useAsyncDebounce,useSortBy,usePagination,} from &quot;react-table&quot;; const {getT...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubtannerlinsley
-
-![Image](https://opengraph.githubassets.com/b5d12b399108fe596600753a50695d860ad3bf67e8add4ad0d16e787a9412521/tannerlinsley/react-table/issues/3064)
-
-](https://github.com/tannerlinsley/react-table/issues/3064?ref=blog.naufaldi.com)
+> **[React useTable hook with typescript · Issue #3064 · tannerlinsley/react-table](https://github.com/tannerlinsley/react-table/issues/3064?ref=blog.naufaldi.com)**
+>
+> tannerlinsley (GitHub)
+>
+> So I have a JavaScript class with useTable. In Java script its been used like below import {useTable, useFilters,useAsyncDebounce,useSortBy,usePagination,} from &quot;react-table&quot;; const {getT...
 
 Jadi ya harus berhati hati saat menggunakan React-Table dan mengalami permasalah di type checking. Walaupun begitu, aku tetap menggunakan React Table, karena fiturnya lengkap seperti
 
@@ -150,14 +118,6 @@ Bahkan kita bisa menambahakan plugin dari komunitas lain apabila dari official R
 
 Oh ya, React Table sendiri memang masih Javascript, makanya type checking beberapa ada yang error dan ada yang tidak. Namun, sekarang komunitas sedang ngembangin React Table Typescript.
 
-[
-
-React Table
-
-Hooks for building lightweight, fast and extendable datagrids for React. The best and most top-rated fully open-source table library for React!
-
-![Image](https://react-table.tanstack.com/_next/static/images/favicon-07c3e551b48272d4685be76a6a7fb11c.png)Hooks for building lightweight, fast and extendable datagrids for React
-
-![Image](https://react-table.tanstack.com/_next/static/images/og-dark-96face4cad6f204cbcc2b548b1276abd.png)
-
-](https://react-table.tanstack.com/?ref=blog.naufaldi.com)
+> **[React Table](https://react-table.tanstack.com/?ref=blog.naufaldi.com)**
+>
+> Hooks for building lightweight, fast and extendable datagrids for React. The best and most top-rated fully open-source table library for React!

@@ -112,14 +112,6 @@ Ini akan membantu kita untuk menuliskan kode, sehingga kita akan diberikan insig
 
 Sebenarnya untuk meningkatkan produktivitas lebih baik menggunakan banyak ekstension, yang bisa teman-teman cek di
 
-[
-
-\[Premium Video Course\] Kursus Pengenalan Visual Studio Code · Karyakarsa
-
-![Image](https://karyakarsa.com/naufaldisatriya/icons/favicon-96x96.png)
-
-![Image](https://assets.karyakarsa.com/image-60d07d02bb5f1.png@800w.png)
-
-](https://karyakarsa.com/naufaldisatriya/kursus-pengen?ref=blog.naufaldi.com)
+> **[\[Premium Video Course\] Kursus Pengenalan Visual Studio Code · Karyakarsa](https://karyakarsa.com/naufaldisatriya/kursus-pengen?ref=blog.naufaldi.com)**
 
 karena salah satu kehebatan VSCode itu di extension dan eksistem yang benar-benar mendukung untuk "melakukan segala sesuatu di text editor".

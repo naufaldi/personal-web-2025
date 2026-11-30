@@ -134,32 +134,18 @@ Selesai.
 
 ## Kesimpulan
 
-Kurang lebih seperti itu cara saya membuat reusable component di [ReactJS](reactjs.org/)/[NextJS](nextjs.org/) dengan [TailwindCSS](https://tailwindcss.com/?ref=blog.naufaldi.com) dan bantuan [classnames](https://www.npmjs.com/package/classnames?ref=blog.naufaldi.com). Kalau teman-teman ada cara lain, bisa sharing atau berbagi di Twitter / hubungi saya via Twitter.
+Kurang lebih seperti itu cara saya membuat reusable component di [ReactJS](https://reactjs.org/)/[NextJS](https://nextjs.org/) dengan [TailwindCSS](https://tailwindcss.com/?ref=blog.naufaldi.com) dan bantuan [classnames](https://www.npmjs.com/package/classnames?ref=blog.naufaldi.com). Kalau teman-teman ada cara lain, bisa sharing atau berbagi di Twitter / hubungi saya via Twitter.
 
 ### Dukung saya di Karyakarsa :
 
-[
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-![Image](https://karyakarsa.com/naufaldisatriya/icons/favicon-96x96.png)
-
-![Image](https://karyakarsa.s3.ap-southeast-1.amazonaws.com/header-5e38f4d4bc716.jpg)
-
-](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)
+> **[Dukung Naufaldi Rafif S di Karyakarsa!](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)**
+>
+> Dukung Naufaldi Rafif S di Karyakarsa!
 
 ## Sumber Belajar Lain :
 
-[
-
-Building Reusable React Components Using Tailwind — Smashing Magazine
-
-Tailwind is a popular utility-first CSS framework that provides low-level class names to web developers. In this article, we’ll explore ways to build reusable React components using Tailwind.
-
-![Image](https://www.smashingmagazine.com/images/favicon/app-icon-512x512.png)Smashing MagazineMore aboutTilo…
-
-![Image](https://cloud.netlifyusercontent.com/assets/344dbf88-fdf9-42bb-adb4-46f01eedd629/679ef6ca-6993-4573-a557-28341ae5cc7d/reusable-react-components-tailwind.png)
-
-](https://www.smashingmagazine.com/2020/05/reusable-react-components-tailwind/?ref=blog.naufaldi.com)
+> **[Building Reusable React Components Using Tailwind — Smashing Magazine](https://www.smashingmagazine.com/2020/05/reusable-react-components-tailwind/?ref=blog.naufaldi.com)**
+>
+> Tilo… (Smashing Magazine)
+>
+> Tailwind is a popular utility-first CSS framework that provides low-level class names to web developers. In this article, we’ll explore ways to build reusable React components using Tailwind.

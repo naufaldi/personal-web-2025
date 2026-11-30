@@ -189,14 +189,8 @@ If everything is correct, it should display something like this:
 
 ## Full Code:
 
-[
-
-nextjs-leaflet/src/lib/pages/home/index.tsx at main · naufaldi/nextjs-leaflet
-
-Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://opengraph.githubassets.com/cecda923488aa4db32699a054986deed9a23cf5b1d203bbd2319a4e1cee857ad/naufaldi/nextjs-leaflet)
-
-](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/home/index.tsx?ref=blog.naufaldi.com)
+> **[nextjs-leaflet/src/lib/pages/home/index.tsx at main · naufaldi/nextjs-leaflet](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/home/index.tsx?ref=blog.naufaldi.com)**
+>
+> naufaldi (GitHub)
+>
+> Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by creating an account on GitHub.

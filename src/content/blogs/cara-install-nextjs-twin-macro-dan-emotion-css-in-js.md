@@ -145,28 +145,16 @@ Twin's ini saya rekomendasikan, apabila teman-teman berencana untuk menggunakan 
 
 Selain itu, saya membuat boilerplate/starter untuk membuat NextJS+Twin's+Emotion di Github:
 
-[
-
-naufaldi/nextjs-twinmacro-emotion
-
-Starter Project For NextJS, Twin.macro and Emotion - naufaldi/nextjs-twinmacro-emotion
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://avatars.githubusercontent.com/u/13159420?s=400&v=4)
-
-](https://github.com/naufaldi/nextjs-twinmacro-emotion?ref=blog.naufaldi.com)
+> **[naufaldi/nextjs-twinmacro-emotion](https://github.com/naufaldi/nextjs-twinmacro-emotion?ref=blog.naufaldi.com)**
+>
+> naufaldi (GitHub)
+>
+> Starter Project For NextJS, Twin.macro and Emotion - naufaldi/nextjs-twinmacro-emotion
 
 ## Referensi
 
-[
-
-ben-rogerson/twin.examples
-
-Packed with examples for different frameworks, this repo helps you get started with twin a whole lot faster. - ben-rogerson/twin.examples
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubben-rogerson
-
-![Image](https://repository-images.githubusercontent.com/292246407/0b9e4580-3226-11eb-9621-640bb2391c37)
-
-](https://github.com/ben-rogerson/twin.examples/tree/master/next-emotion?ref=blog.naufaldi.com)
+> **[ben-rogerson/twin.examples](https://github.com/ben-rogerson/twin.examples/tree/master/next-emotion?ref=blog.naufaldi.com)**
+>
+> ben-rogerson (GitHub)
+>
+> Packed with examples for different frameworks, this repo helps you get started with twin a whole lot faster. - ben-rogerson/twin.examples

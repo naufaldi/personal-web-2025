@@ -221,40 +221,22 @@ Footer.js
 
 ### Referensi Tulisan:
 
-[
+> **[ben-rogerson/twin.macro](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)**
+>
+> ben-rogerson (GitHub)
+>
+> 🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro
 
-ben-rogerson/twin.macro
-
-🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubben-rogerson
-
-![Image](https://repository-images.githubusercontent.com/241534790/69c92980-3222-11eb-992f-a0802be3963d)
-
-](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)
-
-[
-
-The Power of twin.macro
-
-I’ll explain what is twin.macro and I’ll show you all of the features provided by twin.macro....
-
-![Image](https://res.cloudinary.com/practicaldev/image/fetch/s--t7tVouP9--/c_limit,f_png,fl_progressive,q_80,w_192/https://practicaldev-herokuapp-com.freetls.fastly.net/assets/devlogo-pwa-512.png)DEV CommunityAngel Martinez
-
-![Image](https://res.cloudinary.com/practicaldev/image/fetch/s--xs2Gl0_f--/c_imagga_scale,f_auto,fl_progressive,h_500,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/i/bnimsixcpkqm82y2iith.png)
-
-](https://dev.to/angelmtztrc/the-powerful-of-twin-macro-5gjn?ref=blog.naufaldi.com)
+> **[The Power of twin.macro](https://dev.to/angelmtztrc/the-powerful-of-twin-macro-5gjn?ref=blog.naufaldi.com)**
+>
+> Angel Martinez (DEV Community)
+>
+> I’ll explain what is twin.macro and I’ll show you all of the features provided by twin.macro....
 
 ### Sumber Kode Github:
 
-[
-
-naufaldi/example-emotion-twin-macro-nextjs
-
-Project Example Emotion and Twin Macro with NextJS - naufaldi/example-emotion-twin-macro-nextjs
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://avatars.githubusercontent.com/u/13159420?s=400&v=4)
-
-](https://github.com/naufaldi/example-emotion-twin-macro-nextjs?ref=blog.naufaldi.com)
+> **[naufaldi/example-emotion-twin-macro-nextjs](https://github.com/naufaldi/example-emotion-twin-macro-nextjs?ref=blog.naufaldi.com)**
+>
+> naufaldi (GitHub)
+>
+> Project Example Emotion and Twin Macro with NextJS - naufaldi/example-emotion-twin-macro-nextjs

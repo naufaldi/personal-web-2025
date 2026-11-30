@@ -135,3 +135,61 @@ describe('Blog markdown Ghost footer regression', () => {
     expect(offenders).toEqual([])
   })
 })
+
+function proseLines(markdown: string): { lineNumber: number; line: string }[] {
+  const result: { lineNumber: number; line: string }[] = []
+  let fence: string | null = null
+  markdown.split(/\r?\n/).forEach((line, index) => {
+    const open = line.match(/^[ ]{0,3}(`{3,}|~{3,})/)
+    if (fence) {
+      if (open && open[1][0] === fence[0] && open[1].length >= fence.length) fence = null
+      return
+    }
+    if (open) {
+      fence = open[1]
+      return
+    }
+    result.push({ lineNumber: index + 1, line })
+  })
+  return result
+}
+
+async function findBlogOffenders(test: (line: string, full: string) => boolean, proseOnly = true) {
+  const files = (await readdir(BLOGS_DIR)).filter(file => file.endsWith('.md')).sort()
+  const offenders: string[] = []
+  for (const file of files) {
+    const content = await readFile(path.join(BLOGS_DIR, file), 'utf8')
+    const lines = proseOnly
+      ? proseLines(content)
+      : content.split(/\r?\n/).map((line, index) => ({ lineNumber: index + 1, line }))
+    for (const { lineNumber, line } of lines) {
+      if (test(line, content)) offenders.push(`${file}:${lineNumber}`)
+    }
+  }
+  return offenders
+}
+
+describe('Blog markdown imported-content regressions', () => {
+  test('link destinations never start with a bare domain (#89)', async () => {
+    const bareDomainLink = /\]\((?!https?:|mailto:|#|\/|\.)(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:[/?#][^)]*)?\)/i
+    expect(bareDomainLink.test('[x](twitter.com/f2aldi)')).toBe(true)
+    expect(bareDomainLink.test('[x](https://twitter.com/f2aldi)')).toBe(false)
+    expect(bareDomainLink.test('[x](/blogs/some-article/)')).toBe(false)
+    expect(await findBlogOffenders(line => bareDomainLink.test(line))).toEqual([])
+  })
+
+  test('no imported bookmark card is split across paragraphs (#90)', async () => {
+    const splitOpen = (line: string) => line.trim() === '['
+    const splitClose = (line: string) => /^\]\(\S+\)\s*$/.test(line)
+    expect(await findBlogOffenders(line => splitOpen(line) || splitClose(line))).toEqual([])
+  })
+
+  test('no Cloudflare email-protection placeholder remains, including inside code (#91)', async () => {
+    const placeholder = /email[\s\u00a0]protected|\/cdn-cgi\/l\/email-protection/
+    // Unrecoverable: a third party's obfuscated address inside a quoted demo `mailto:`.
+    // No source evidence of the original value exists, so it stays as imported.
+    const knownUnrecoverable = ['menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js.md:210']
+    const offenders = await findBlogOffenders(line => placeholder.test(line), false)
+    expect(offenders.filter(entry => !knownUnrecoverable.includes(entry))).toEqual([])
+  })
+})

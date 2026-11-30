@@ -20,17 +20,9 @@ Micro-interactions One of the most exciting trends in front-end design is the us
 
 Example:
 
-[
-
-Framer Tutorial: 7 Simple Microinteractions to Improve Your Prototypes | Toptal®
-
-Framer Studio is a powerful tool for creating interactive prototypes. Learn how to create seven useful microinteractions in no time to improve your prototype.
-
-![Image](https://frontier-assets.toptal.com/89b0401f301ac887beee.png)Toptal
-
-![Image](https://bs-uploads.toptal.io/blackfish-uploads/components/seo/content/og_image_file/og_image/736482/0820R_Microinteractions_Lina_Social-482526bd5a5a68fb6d8c096b298e97ad.png)
-
-](https://www.toptal.com/designers/framer-js/microinteractions-in-framer-studio?ref=blog.naufaldi.com)
+> **[Framer Tutorial: 7 Simple Microinteractions to Improve Your Prototypes | Toptal®](https://www.toptal.com/designers/framer-js/microinteractions-in-framer-studio?ref=blog.naufaldi.com)**
+>
+> Framer Studio is a powerful tool for creating interactive prototypes. Learn how to create seven useful microinteractions in no time to improve your prototype.
 
 ### Dark Mode
 
@@ -46,17 +38,9 @@ Minimalistic and clean design continue to be popular, with many websites opting 
 
 Example:
 
-[
-
-Minimalist designs, themes, templates and downloadable graphic elements on Dribbble
-
-Discover 79,000+ Minimalist designs on Dribbble. Your resource to discover and connect with designers worldwide.
-
-![Image](https://cdn.dribbble.com/assets/dribbble-ball-192-23ecbdf987832231e87c642bb25de821af1ba6734a626c8c259a20a0ca51a247.png)
-
-![Image](https://cdn.dribbble.com/userupload/5222792/file/original-204bc5a842161e7e974d1764ab540973.png?compress=1&resize=400x300&vertical=top)
-
-](https://dribbble.com/tags/minimalist?ref=blog.naufaldi.com)
+> **[Minimalist designs, themes, templates and downloadable graphic elements on Dribbble](https://dribbble.com/tags/minimalist?ref=blog.naufaldi.com)**
+>
+> Discover 79,000+ Minimalist designs on Dribbble. Your resource to discover and connect with designers worldwide.
 
 ### Animations
 
@@ -64,17 +48,9 @@ Animations are becoming more prevalent in front-end design, with many websites u
 
 Example:
 
-[
-
-Documentation | Framer for Developers
-
-An open source, production-ready motion library for React on the web.
-
-![Image](https://www.framer.com/images/favicons/icon.png)Framer for Developers
-
-![Image](https://www.framer.com/images/social/api.png)
-
-](https://www.framer.com/motion/?ref=blog.naufaldi.com)
+> **[Documentation | Framer for Developers](https://www.framer.com/motion/?ref=blog.naufaldi.com)**
+>
+> An open source, production-ready motion library for React on the web.
 
 ### 3D Elements and Virtual Reality
 
@@ -82,17 +58,11 @@ The use of 3D elements and virtual reality is becoming more popular in front-end
 
 Example :
 
-[
-
-3D Modeling for UX/UI Design
-
-3D Modeling for UX/UI Design designed by Mako Tsereteli. Connect with them on Dribbble; the global community for designers and creative professionals.
-
-![Image](https://cdn.dribbble.com/assets/dribbble-ball-192-23ecbdf987832231e87c642bb25de821af1ba6734a626c8c259a20a0ca51a247.png)DribbbleMako Tsereteli
-
-![Image](https://cdn.dribbble.com/userupload/5862976/file/original-982262f1388ccba1c3a08e792a78979c.png?resize=1600x1200)
-
-](https://dribbble.com/shots/21059700-3D-Modeling-for-UX-UI-Design?ref=blog.naufaldi.com)
+> **[3D Modeling for UX/UI Design](https://dribbble.com/shots/21059700-3D-Modeling-for-UX-UI-Design?ref=blog.naufaldi.com)**
+>
+> Mako Tsereteli (Dribbble)
+>
+> 3D Modeling for UX/UI Design designed by Mako Tsereteli. Connect with them on Dribbble; the global community for designers and creative professionals.
 
 ### Bold Typography and Larger Text
 
@@ -100,17 +70,9 @@ The use of bold typography and larger text is becoming more popular in front-end
 
 Example :
 
-[
-
-Editorial Design | Figma Community
-
-Figma Community file - UI Design Exploration using editorial style. I hope you are enjoy this design assets.
-
-![Image](https://static.figma.com/uploads/1a667ef53b7c4837049399d0593ffca39e0bec9e)Figma
-
-![Image](https://s3-alpha.figma.com/hub/file/1081845947/bba0d90c-cb70-4b9a-87d3-0edb2ba5e0e8-cover.png)
-
-](https://www.figma.com/community/file/1012705930955746513?fuid=644515545118759607&ref=blog.naufaldi.com)
+> **[Editorial Design | Figma Community](https://www.figma.com/community/file/1012705930955746513?fuid=644515545118759607&ref=blog.naufaldi.com)**
+>
+> Figma Community file - UI Design Exploration using editorial style. I hope you are enjoy this design assets.
 
 ### Motion Design
 

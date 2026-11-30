@@ -14,7 +14,7 @@ canonical: "https://blog.naufaldi.com/membandingkan-tailwindcss-dengan-framework
 
 ## Pranala
 
-TailwindCSS merupakan sebuah Framework CSS yang dibuat oleh [Adam Wathan](https://twitter.com/adamwathan?ref=blog.naufaldi.com). Tidak main-main, pertumbuhan [TailwindCSS](tailwindcss.com/) cukup spektakuler.
+TailwindCSS merupakan sebuah Framework CSS yang dibuat oleh [Adam Wathan](https://twitter.com/adamwathan?ref=blog.naufaldi.com). Tidak main-main, pertumbuhan [TailwindCSS](https://tailwindcss.com/) cukup spektakuler.
 
 ![Image](https://blog.naufaldi.com/content/images/2020/11/image.png)
 
@@ -78,17 +78,9 @@ Ini belum saya coba, tapi sejak versi 2.0 TailwindCSS sudah mendukung Dark Mode.
 
 **Dokumentasi Dark Mode TailwindCSS bisa dibaca disini**
 
-[
-
-Dark Mode - Tailwind CSS
-
-Using Tailwind CSS to style your site in dark mode.
-
-![Image](https://tailwindcss.com/apple-touch-icon.png)Tailwind CSS
-
-![Image](https://tailwindcss.com/_next/static/media/twitter-large-card.85c0ff9e455da585949ff0aa50981857.jpg)
-
-](https://tailwindcss.com/docs/dark-mode?ref=blog.naufaldi.com)
+> **[Dark Mode - Tailwind CSS](https://tailwindcss.com/docs/dark-mode?ref=blog.naufaldi.com)**
+>
+> Using Tailwind CSS to style your site in dark mode.
 
 ## Lantas Kapan Sebaiknya Kita Menggunakan TailwindCSS?
 

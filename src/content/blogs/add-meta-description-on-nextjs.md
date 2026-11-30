@@ -57,26 +57,12 @@ Hal ini tentu saja dapat meningkatkan SEO pada Web App kita.
 
 ## Referensi :
 
-[
+> **[How to Improve your SEO and Social Metadata with Next.js](https://www.netlify.com/blog/2020/05/08/improve-your-seo-and-social-sharing-cards-with-next.js/?ref=blog.naufaldi.com)**
+>
+> Cassidy Williams (Netlify)
+>
+> Check out this Next.js primer on SEO fundamentals. Utilize the Open Graph Protocol to update metadata in your Next apps, ship sites with optimize page titles, and more!
 
-How to Improve your SEO and Social Metadata with Next.js
-
-Check out this Next.js primer on SEO fundamentals. Utilize the Open Graph Protocol to update metadata in your Next apps, ship sites with optimize page titles, and more!
-
-![Image](https://www.netlify.com/img/global/favicon/apple-touch-icon.png)NetlifyCassidy Williams
-
-![Image](https://www.netlify.com/img/blog/good-cards.png)
-
-](https://www.netlify.com/blog/2020/05/08/improve-your-seo-and-social-sharing-cards-with-next.js/?ref=blog.naufaldi.com)
-
-[
-
-How to Add a Meta Description Tag to a Next.js Website
-
-Add a meta description to a Next.js website using the built-in Head component.
-
-![Image](https://assets.coderrocketfuel.com/favicon-32x32.png)
-
-![Image](https://assets.coderrocketfuel.com/next-js-article-thumbnail.png)
-
-](https://coderrocketfuel.com/article/how-to-add-a-meta-description-tag-to-a-next-js-website?ref=blog.naufaldi.com)
+> **[How to Add a Meta Description Tag to a Next.js Website](https://coderrocketfuel.com/article/how-to-add-a-meta-description-tag-to-a-next-js-website?ref=blog.naufaldi.com)**
+>
+> Add a meta description to a Next.js website using the built-in Head component.
