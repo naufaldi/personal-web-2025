@@ -51,17 +51,9 @@ Nah, beberapa hari terakhir karena semakin pada aktivitasku dikantor, maka semak
 
 Masalah pertama, adalah Snap store yang tidak aku buka tetiba memakan / menggunakan banyak sekali RAM. Bahkan dengan Swap 2 GB dan RAM 12GB masih kurang mencukupi. Saat aku Google pun, ternyata saya tidak sendiri. Beberapa pembahasannya terkait snap memakan RAM (layaknya Google Chrome)
 
-[
-
-Should the snap-store be using >300Mb of memory?
-
-The snap-store process is intermittently using hundreds of megabytes of RAM. Is this normal? Is there a solution?
-
-![Image](https://cdn.sstatic.net/Sites/askubuntu/Img/apple-touch-icon.png?v=e16e1315edd6)Ask UbuntuJames
-
-![Image](https://cdn.sstatic.net/Sites/askubuntu/Img/apple-touch-icon@2.png?v=c492c9229955)
-
-](https://askubuntu.com/questions/1239860/should-the-snap-store-be-using-300mb-of-memory?ref=blog.naufaldi.com)
+> **[Should the snap-store be using >300Mb of memory?](https://askubuntu.com/questions/1239860/should-the-snap-store-be-using-300mb-of-memory?ref=blog.naufaldi.com)**
+>
+> The snap-store process is intermittently using hundreds of megabytes of RAM. Is this normal? Is there a solution?
 
 > [Snap-store hogging ram](https://www.reddit.com/r/Ubuntu/comments/gk48xm/snapstore_hogging_ram/?ref_source=embed&ref=share) from [Ubuntu](https://www.reddit.com/r/Ubuntu/?ref=blog.naufaldi.com)
 

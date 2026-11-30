@@ -65,28 +65,12 @@ Voila.!! Scroll Horizontal menghilang secara 100%.  Semoga membantu!
 
 Referensi :
 
-[
-
-How to Enable Word Wrap to Disable Horizontal Scrolling in VS Code
-
-Find out how to disable horizontal scrolling in VS Code by enabling word wrap for all files or per single file!
-
-![Image](https://radu.link/wp-content/uploads/2021/08/cropped-site-icon-1-192x192.png)Radu.linkJanuary 29, 2022 at 19:49
-
-![Image](https://radu.link/wp-content/uploads/2019/06/code-word-wrap.png)
-
-](https://radu.link/enable-word-wrap-visual-studio-code/?ref=blog.naufaldi.com)
+> **[How to Enable Word Wrap to Disable Horizontal Scrolling in VS Code](https://radu.link/enable-word-wrap-visual-studio-code/?ref=blog.naufaldi.com)**
+>
+> Find out how to disable horizontal scrolling in VS Code by enabling word wrap for all files or per single file!
 
 \-
 
-[
-
-GitLens line info causes horizontal scroll in editor · Issue #290 · gitkraken/vscode-gitlens
-
-Just filed an issue with VSCode and want you to be aware as well: microsoft/vscode#43940 With the default settings, Gitlens draws text at the end of the current line showing git blame info. This ca...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubgitkraken
-
-![Image](https://opengraph.githubassets.com/77fd63ebd6aad3819610594887897302a27152a524d83f89c2e17cf086bff224/gitkraken/vscode-gitlens/issues/290)
-
-](https://github.com/gitkraken/vscode-gitlens/issues/290?ref=blog.naufaldi.com)
+> **[GitLens line info causes horizontal scroll in editor · Issue #290 · gitkraken/vscode-gitlens](https://github.com/gitkraken/vscode-gitlens/issues/290?ref=blog.naufaldi.com)**
+>
+> Just filed an issue with VSCode and want you to be aware as well: microsoft/vscode#43940 With the default settings, Gitlens draws text at the end of the current line showing git blame info. This ca...

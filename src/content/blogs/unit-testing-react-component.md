@@ -89,86 +89,30 @@ Unit Test lebih murah dan cepat, End-to-end lebih mahal dan lambat(proses test l
 
 ## Reference
 
-[
+> **[Write tests. Not too many. Mostly integration.](https://kentcdodds.com/blog/write-tests?ref=blog.naufaldi.com)**
+>
+> \[Guillermo Rauch\](https://twitter.com/rauchg) \[tweeted\](https://twitter.com/rauchg/status/807626710350839808) this a while back. Let’s take a dive into what it means.
 
-Write tests. Not too many. Mostly integration.
+> **[How to write unit tests](https://how-to.dev/how-to-write-unit-tests?ref=blog.naufaldi.com)**
+>
+> As a beginner programmer, you often hear advice to test your code. It’s good advice—let’s look at how you can start doing it!What are unit testsTests are a way to explicitly set expectations about code. You establish them to allow the machine to ch...
 
-\[Guillermo Rauch\](https://twitter.com/rauchg) \[tweeted\](https://twitter.com/rauchg/status/807626710350839808) this a while back. Let’s take a dive into what it means.
+> **[The Testing Trophy and Testing Classifications](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications?ref=blog.naufaldi.com)**
+>
+> How to interpret the testing trophy for optimal clarity
 
-![Image](https://kentcdodds.com/favicons/apple-touch-icon.png)Guillermo Rauch rauchg
+> **[How to know what to test](https://kentcdodds.com/blog/how-to-know-what-to-test?ref=blog.naufaldi.com)**
+>
+> Practical advice to help you determine what to test.
 
-![Image](https://kentcdodds.com/img/social?type=2&title=Write+tests.+Not+too+many.+Mostly+integration.&preTitle=Check+out+this+article&img=unsplash%2Fphoto-1469598614039-ccfeb0a21111&url=kentcdodds.com%2Fblog%2Fwrite-tests)
+> **[Unit Testing React Components](https://medium.com/javascript-scene/unit-testing-react-components-aeda9a44aae2?ref=blog.naufaldi.com)**
+>
+> Unit testing is a great discipline which can lead to 40%-80% reductions in bug density. Unit testing also has several other important benefits: But some things are easier to unit test than others…
 
-](https://kentcdodds.com/blog/write-tests?ref=blog.naufaldi.com)
+> **[Avoid the Test User](https://kentcdodds.com/blog/avoid-the-test-user?ref=blog.naufaldi.com)**
+>
+> How your UI code has only two users, but the wrong tests can add a third
 
-[
-
-How to write unit tests
-
-As a beginner programmer, you often hear advice to test your code. It’s good advice—let’s look at how you can start doing it!What are unit testsTests are a way to explicitly set expectations about code. You establish them to allow the machine to ch...
-
-![Image](https://cdn.hashnode.com/res/hashnode/image/upload/v1642449180090/AdwT0d7uh.jpeg?auto=compress,format&format=webp&fm=png)How to devMarcin Wosinek
-
-![Image](https://hashnode.com/utility/r?url=https%3A%2F%2Fcdn.hashnode.com%2Fres%2Fhashnode%2Fimage%2Fupload%2Fv1649236580739%2FfgqFXT3qB.jpg%3Fw%3D1200%26h%3D630%26fit%3Dcrop%26crop%3Dentropy%26auto%3Dcompress%2Cformat%26format%3Dwebp%26fm%3Dpng)
-
-](https://how-to.dev/how-to-write-unit-tests?ref=blog.naufaldi.com)
-
-[
-
-The Testing Trophy and Testing Classifications
-
-How to interpret the testing trophy for optimal clarity
-
-![Image](https://kentcdodds.com/favicons/apple-touch-icon.png)
-
-![Image](https://kentcdodds.com/img/social?type=2&title=The+Testing+Trophy+and+Testing+Classifications&preTitle=Check+out+this+article&img=unsplash%2Fphoto-1527871454777-032ec3f75edc&url=kentcdodds.com%2Fblog%2Fthe-testing-trophy-and-testing-classifications)
-
-](https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications?ref=blog.naufaldi.com)
-
-[
-
-How to know what to test
-
-Practical advice to help you determine what to test.
-
-![Image](https://kentcdodds.com/favicons/apple-touch-icon.png)
-
-![Image](https://kentcdodds.com/img/social?type=2&title=How+to+know+what+to+test&preTitle=Check+out+this+article&img=unsplash%2Fphoto-1494017411273-233a4d225d36&url=kentcdodds.com%2Fblog%2Fhow-to-know-what-to-test)
-
-](https://kentcdodds.com/blog/how-to-know-what-to-test?ref=blog.naufaldi.com)
-
-[
-
-Unit Testing React Components
-
-Unit testing is a great discipline which can lead to 40%-80% reductions in bug density. Unit testing also has several other important benefits: But some things are easier to unit test than others…
-
-![Image](https://miro.medium.com/fit/c/152/152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png)JavaScript SceneEric Elliott
-
-![Image](https://miro.medium.com/max/1200/1*RzR_S8UJeDn0b_sEQa2V8Q.jpeg)
-
-](https://medium.com/javascript-scene/unit-testing-react-components-aeda9a44aae2?ref=blog.naufaldi.com)
-
-[
-
-Avoid the Test User
-
-How your UI code has only two users, but the wrong tests can add a third
-
-![Image](https://kentcdodds.com/favicons/apple-touch-icon.png)
-
-![Image](https://kentcdodds.com/img/social?type=2&title=Avoid+the+Test+User&preTitle=Check+out+this+article&img=unsplash%2Fphoto-1497138169556-ba5743a6031c&url=kentcdodds.com%2Fblog%2Favoid-the-test-user)
-
-](https://kentcdodds.com/blog/avoid-the-test-user?ref=blog.naufaldi.com)
-
-[
-
-Static vs Unit vs Integration vs E2E Testing for Frontend Apps
-
-What these mean, why they matter, and why they don’t
-
-![Image](https://kentcdodds.com/favicons/apple-touch-icon.png)
-
-![Image](https://kentcdodds.com/img/social?type=2&title=Static+vs+Unit+vs+Integration+vs+E2E+Testing+for+Frontend+Apps&preTitle=Check+out+this+article&img=kentcdodds.com%2Fcontent%2Fblog%2Funit-vs-integration-vs-e2e-tests%2Fbanner&url=kentcdodds.com%2Fblog%2Fstatic-vs-unit-vs-integration-vs-e2e-tests)
-
-](https://kentcdodds.com/blog/static-vs-unit-vs-integration-vs-e2e-tests?ref=blog.naufaldi.com)
+> **[Static vs Unit vs Integration vs E2E Testing for Frontend Apps](https://kentcdodds.com/blog/static-vs-unit-vs-integration-vs-e2e-tests?ref=blog.naufaldi.com)**
+>
+> What these mean, why they matter, and why they don’t

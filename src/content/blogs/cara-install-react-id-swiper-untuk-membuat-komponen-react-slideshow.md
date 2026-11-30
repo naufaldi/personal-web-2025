@@ -26,25 +26,19 @@ Hal ini bisa terjadi saat saya mencari mana saja pustaka slideshow yang bisa bek
 
 Menggunakan NPM
 
-`npm install [[email protected]](/cdn-cgi/l/email-protection) [[email protected]](/cdn-cgi/l/email-protection)`
+`npm install react-id-swiper swiper@5.4`
 
 Menggunakan Yarn
 
-`yarn add [[email protected]](/cdn-cgi/l/email-protection) [[email protected]](/cdn-cgi/l/email-protection)`
+`yarn add react-id-swiper swiper@5.4`
+
+> Catatan pemulihan: versi persis pada perintah asli hilang saat migrasi arsip. Versi Swiper 5.4 diambil dari artikel lanjutan di bawah, yang menyarankan downgrade ke Swiper 5.4. Versi React ID Swiper yang dipakai saat itu tidak tercatat, sehingga perintah di atas tidak mengunci versinya.
 
 Mengapa menggunakan versi tersebut? Karena, saat tulisan ini dibuat ( 1 November 2020) React ID Swiper belum memperbaiki / memperbarui sumber css pada Swiper 6.1 . Karena pada versi Swiper JS tersebut, pustaka tersebut merubah lokasi file cssnya. Bisa dilihat pada tulisan saya berikut :
 
-[
-
-Mengatasi Error Module not found: Can’t resolve ‘swiper/swiper.css’ di React ID Swiper
-
-React ID Swiper adalah salah satu library yang saya gunakan untuk membuatslideshow. Library ini saat saya membacanya sangat mudah dokumentasinya. Tautanlibrary ini bisa teman-teman lihat pada situs berikut : React ID Swiper : https://react-id-swiper.ashernguyen.site Saat saya melakukan install…
-
-![Image](https://blog.cerita-faldi.xyz/favicon.ico)Cerita FaldiFaldi
-
-![Image](https://images.unsplash.com/photo-1541742410245-c2653591f8d3?ixlib=rb-1.2.1&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=2000&fit=max&ixid=eyJhcHBfaWQiOjExNzczfQ)
-
-](https://blog.naufaldi.com/mengatasi-error-css-react-id-swiper/)
+> **[Mengatasi Error Module not found: Can’t resolve ‘swiper/swiper.css’ di React ID Swiper](https://blog.naufaldi.com/mengatasi-error-css-react-id-swiper/)**
+>
+> React ID Swiper adalah salah satu library yang saya gunakan untuk membuatslideshow. Library ini saat saya membacanya sangat mudah dokumentasinya. Tautanlibrary ini bisa teman-teman lihat pada situs berikut : React ID Swiper : https://react-id-swiper.ashernguyen.site Saat saya melakukan install…
 
 ### #Import CSS Swiper
 

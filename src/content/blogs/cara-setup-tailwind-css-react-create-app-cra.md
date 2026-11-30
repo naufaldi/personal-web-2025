@@ -137,56 +137,24 @@ Direktori CRA + TailwindCSS
 
 ### Kode di Github :
 
-[
-
-naufaldi/cra-tailwind
-
-Create React App + Tailwind. Contribute to naufaldi/cra-tailwind development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://avatars0.githubusercontent.com/u/13159420?s=400&v=4)
-
-](https://github.com/naufaldi/cra-tailwind?ref=blog.naufaldi.com)
+> **[naufaldi/cra-tailwind](https://github.com/naufaldi/cra-tailwind?ref=blog.naufaldi.com)**
+>
+> Create React App + Tailwind. Contribute to naufaldi/cra-tailwind development by creating an account on GitHub.
 
 Semoga membantu!
 
 ### Dukung saya di Karyakarsa ya..
 
-[
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-![Image](https://karyakarsa.com/icons/favicon-96x96.png)
-
-![Image](https://karyakarsa.s3.ap-southeast-1.amazonaws.com/header-5e38f4d4bc716.jpg)
-
-](https://karyakarsa.com/naufaldisatriya?ref=blog.naufaldi.com)
+> **[Dukung Naufaldi Rafif S di Karyakarsa!](https://karyakarsa.com/naufaldisatriya?ref=blog.naufaldi.com)**
+>
+> Dukung Naufaldi Rafif S di Karyakarsa!
 
 ### Sumber Lain :
 
-[
+> **[Config Tailwind CSS in React JS project in TL;DR way](https://dev.to/gillarohith/config-tailwind-css-in-react-js-project-in-tl-dr-way-1m6k?ref=blog.naufaldi.com)**
+>
+> TL;DR Link to the React, Tailwind GitHub template https://github.com/Rohithgilla12/react-tailwind-tem...
 
-Config Tailwind CSS in React JS project in TL;DR way
-
-TL;DR Link to the React, Tailwind GitHub template https://github.com/Rohithgilla12/react-tailwind-tem...
-
-![Image](https://res.cloudinary.com/practicaldev/image/fetch/s--t7tVouP9--/c_limit,f_png,fl_progressive,q_80,w_192/https://practicaldev-herokuapp-com.freetls.fastly.net/assets/devlogo-pwa-512.png)DEV CommunityRohith Gilla
-
-![Image](https://res.cloudinary.com/practicaldev/image/fetch/s--GarkiKyH--/c_imagga_scale,f_auto,fl_progressive,h_500,q_auto,w_1000/https://dev-to-uploads.s3.amazonaws.com/i/luypje6wq63ddym8kgql.png)
-
-](https://dev.to/gillarohith/config-tailwind-css-in-react-js-project-in-tl-dr-way-1m6k?ref=blog.naufaldi.com)
-
-[
-
-Using Tailwind CSS with Create React App
-
-![Image](https://daveceddia.com/images/apple-touch-icon-144x144-precomposed.png)Dave CeddiaDave Ceddia
-
-![Image](https://daveceddia.com/images/create-react-app-with-tailwind.png)
-
-](https://daveceddia.com/tailwind-create-react-app/?ref=blog.naufaldi.com#production)
+> **[Using Tailwind CSS with Create React App](https://daveceddia.com/tailwind-create-react-app/?ref=blog.naufaldi.com#production)**
 
 > [How to configure create-react-app to use Tailwind CSS](https://blog.logrocket.com/create-react-app-and-tailwindcss/?ref=blog.naufaldi.com)

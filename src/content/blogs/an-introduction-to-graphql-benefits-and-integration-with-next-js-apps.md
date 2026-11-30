@@ -165,26 +165,10 @@ In conclusion, the rise of GraphQL marks a significant advancement in the realm 
 
 # Reference
 
-[
+> **[Introduction to GraphQL | GraphQL](https://graphql.org/learn/?ref=blog.naufaldi.com)**
+>
+> A query language for your API — GraphQL provides a complete description of the data in your API, gives clients the power to ask for exactly what they need and nothing more, makes it easier to evolve APIs over time, and enables powerful developer tools.
 
-Introduction to GraphQL | GraphQL
-
-A query language for your API — GraphQL provides a complete description of the data in your API, gives clients the power to ask for exactly what they need and nothing more, makes it easier to evolve APIs over time, and enables powerful developer tools.
-
-GraphQL
-
-![Image](https://graphql.org/img/og-image.png)
-
-](https://graphql.org/learn/?ref=blog.naufaldi.com)
-
-[
-
-An Introduction to GraphQL | DigitalOcean
-
-In this article, you will review what GraphQL is, familiarize yourself with important terminology and concepts of GraphQL, and discover how the GraphQL specification compares with the REST architectural style.
-
-![Image](https://www.digitalocean.com/_next/static/media/android-chrome-512x512.5f2e6221.png)DigitalOceanTania Rascia
-
-![Image](https://community-cdn-digitalocean-com.global.ssl.fastly.net/GGKoRg9bd1m8VSdqbTBLLcnb)
-
-](https://www.digitalocean.com/community/tutorials/an-introduction-to-graphql?ref=blog.naufaldi.com)
+> **[An Introduction to GraphQL | DigitalOcean](https://www.digitalocean.com/community/tutorials/an-introduction-to-graphql?ref=blog.naufaldi.com)**
+>
+> In this article, you will review what GraphQL is, familiarize yourself with important terminology and concepts of GraphQL, and discover how the GraphQL specification compares with the REST architectural style.

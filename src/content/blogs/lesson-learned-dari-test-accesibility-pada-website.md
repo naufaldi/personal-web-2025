@@ -69,44 +69,20 @@ Accesbility ini tentu saja masih bisa ditest lagi dengan melakukan wawancara kep
 
 Selain itu, saya semakin paham mengenai ARIA pada HTML. Karena saya sering sekali menghapus "aria" pada element html 💆‍♂️
 
-[
-
-ARIA
-
-Accessible Rich Internet Applications (ARIA) is a set of attributes that define ways to make web content and web applications (especially those developed with JavaScript) more accessible to people with disabilities. It supplements HTML so that interactions and widgets commonly used in applications c…
-
-![Image](https://developer.mozilla.org/static/img/favicon144.e7e21ca263ca.png)MDN Web Docs
-
-![Image](https://developer.mozilla.org/static/img/opengraph-logo.72382e605ce3.png)
-
-](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA?ref=blog.naufaldi.com)
+> **[ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA?ref=blog.naufaldi.com)**
+>
+> Accessible Rich Internet Applications (ARIA) is a set of attributes that define ways to make web content and web applications (especially those developed with JavaScript) more accessible to people with disabilities. It supplements HTML so that interactions and widgets commonly used in applications c…
 
 ### Dukung saya di Karyakarsa :
 
-[
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-Dukung Naufaldi Rafif S di Karyakarsa!
-
-![Image](https://karyakarsa.com/naufaldisatriya/icons/favicon-96x96.png)
-
-![Image](https://karyakarsa.s3.ap-southeast-1.amazonaws.com/header-5e38f4d4bc716.jpg)
-
-](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)
+> **[Dukung Naufaldi Rafif S di Karyakarsa!](https://karyakarsa.com/naufaldisatriya/tip?ref=blog.naufaldi.com)**
+>
+> Dukung Naufaldi Rafif S di Karyakarsa!
 
 **Sumber**
 
 > [Accessibility: Konsep untuk Pastikan Situs Web Mudah Diakses Penyandang Disabilitas](https://glints.com/id/lowongan/accessibility-adalah/?ref=blog.naufaldi.com)
 
-[
-
-Web Content Accessibility Guidelines (WCAG) 2 Level AA Conformance
-
-The Website of the World Wide Web Consortium’s Web Accessibility Initiative.
-
-Web Accessibility Initiative (WAI)W3C Web Accessibility Initiative (WAI)
-
-![Image](https://www.w3.org/WAI/assets/images/social-sharing-default.jpg)
-
-](https://www.w3.org/WAI/WCAG2AA-Conformance?ref=blog.naufaldi.com)
+> **[Web Content Accessibility Guidelines (WCAG) 2 Level AA Conformance](https://www.w3.org/WAI/WCAG2AA-Conformance?ref=blog.naufaldi.com)**
+>
+> The Website of the World Wide Web Consortium’s Web Accessibility Initiative.

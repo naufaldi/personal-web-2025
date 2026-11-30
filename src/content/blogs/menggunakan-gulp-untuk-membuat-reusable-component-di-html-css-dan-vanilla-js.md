@@ -44,17 +44,9 @@ Jawabannya ada pada gulp plugin dengan memberikan kita fasilitas dalam melakukan
 
 Karena, saya sendiri juga baru dalam menggunakan Gulp dan pertama kali mencoba Tailwind pada Gulp, saya mencoba mencari Boilerplate Gulp dan Tailwind dan menemukan repositorinya:
 
-[
-
-lazymozek/gulp-with-tailwindcss
-
-Gulp with TailwindCSS Starter Kit. Contribute to lazymozek/gulp-with-tailwindcss development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHublazymozek
-
-![Image](https://avatars.githubusercontent.com/u/75535242?s=400&v=4)
-
-](https://github.com/lazymozek/gulp-with-tailwindcss?ref=blog.naufaldi.com)
+> **[lazymozek/gulp-with-tailwindcss](https://github.com/lazymozek/gulp-with-tailwindcss?ref=blog.naufaldi.com)**
+>
+> Gulp with TailwindCSS Starter Kit. Contribute to lazymozek/gulp-with-tailwindcss development by creating an account on GitHub.
 
 Berangkat dari repositoy tersebut, saya merubah / menambahkan `gulp-file-include` dengan menambahkan
 
@@ -256,17 +248,9 @@ Bila teman-teman merasa kebingungan karena belum pernah menggunakan Gulp. Saya m
 
 Kode dari tutorial ini bisa teman-teman dapatkan melalui Github saya di
 
-[
-
-naufaldi/gulp-tailwind-include-html
-
-Gulp HTML Import with TailwindCSS. Contribute to naufaldi/gulp-tailwind-include-html development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://avatars.githubusercontent.com/u/13159420?s=400&v=4)
-
-](https://github.com/naufaldi/gulp-tailwind-include-html?ref=blog.naufaldi.com)
+> **[naufaldi/gulp-tailwind-include-html](https://github.com/naufaldi/gulp-tailwind-include-html?ref=blog.naufaldi.com)**
+>
+> Gulp HTML Import with TailwindCSS. Contribute to naufaldi/gulp-tailwind-include-html development by creating an account on GitHub.
 
 ## Referensi
 

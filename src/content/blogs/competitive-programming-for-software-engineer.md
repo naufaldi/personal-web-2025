@@ -55,59 +55,27 @@ Beberapa situs yang cukup populer digunakan untuk melakukan assesment terhadap S
 
 ### Leetcode
 
-[
-
-LeetCode - The World’s Leading Online Programming Learning Platform
-
-Level up your coding skills and quickly land a job. This is the best place to expand your knowledge and get prepared for your next interview.
-
-![Image](https://leetcode.com/favicon-192x192.png)LeetCode
-
-![Image](https://leetcode.com/static/images/LeetCode_Sharing.png)
-
-](https://leetcode.com/?ref=blog.naufaldi.com)
+> **[LeetCode - The World’s Leading Online Programming Learning Platform](https://leetcode.com/?ref=blog.naufaldi.com)**
+>
+> Level up your coding skills and quickly land a job. This is the best place to expand your knowledge and get prepared for your next interview.
 
 ### Hackerrank
 
-[
-
-HackerRank - Online Coding Tests and Technical Interviews
-
-HackerRank is the market-leading technical assessment and remote interview solution for hiring developers. Start hiring at the pace of innovation!
-
-![Image](https://www.hackerrank.com/wp-content/uploads/2020/05/hackerrank_cursor_favicon_480px-300x300.png)HackerRank
-
-![Image](https://www.hackerrank.com/wp-content/uploads/2022/10/Homepage-Social-Share-1024x468.png)
-
-](https://www.hackerrank.com/?ref=blog.naufaldi.com)
+> **[HackerRank - Online Coding Tests and Technical Interviews](https://www.hackerrank.com/?ref=blog.naufaldi.com)**
+>
+> HackerRank is the market-leading technical assessment and remote interview solution for hiring developers. Start hiring at the pace of innovation!
 
 ### Codewars
 
-[
-
-Codewars - Achieve mastery through coding practice and developer mentorship
-
-A coding practice website for all programming levels – Join a community of over 3 million developers and improve your coding skills in over 55 programming languages!
-
-![Image](https://uploads-ssl.webflow.com/img/webclip.png)CodewarsJake HoffnerMarch 9, 2023
-
-![Image](https://uploads-ssl.webflow.com/62e3ee10882dc50bcae8d07a/634816d46fc4a32b2a583416_codewars-og-image.png)
-
-](https://www.codewars.com/dashboard?ref=blog.naufaldi.com)
+> **[Codewars - Achieve mastery through coding practice and developer mentorship](https://www.codewars.com/dashboard?ref=blog.naufaldi.com)**
+>
+> A coding practice website for all programming levels – Join a community of over 3 million developers and improve your coding skills in over 55 programming languages!
 
 ### HackerEarth
 
-[
-
-HackerEarth | Helping 7.6M+ developers level up and 1000+ recruiters hire top tech talent.
-
-HackerEarth is a global hub of 7.6M+ developers. We help companies accurately assess, interview, and hire top tech talent.
-
-![Image](https://static-fastly.hackerearth.com/newton/production/static/images/common/favicon.png)HackerEarth
-
-![Image](https://static-fastly.hackerearth.com/newton/static/images/he-header-logo.svg)
-
-](https://www.hackerearth.com/?ref=blog.naufaldi.com)
+> **[HackerEarth | Helping 7.6M+ developers level up and 1000+ recruiters hire top tech talent.](https://www.hackerearth.com/?ref=blog.naufaldi.com)**
+>
+> HackerEarth is a global hub of 7.6M+ developers. We help companies accurately assess, interview, and hire top tech talent.
 
 * * *
 

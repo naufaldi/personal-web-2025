@@ -67,17 +67,9 @@ Solusi inilah yang akhirnya saya gunakan setelah seharian mencari di github `rea
 
 Saya menemukan diskusinya pada tautan github dibawah ini :
 
-[
-
-\[SSR\] Rehydrating app contains the wrong classnames. · Issue #162 · contra/react-responsive
-
-I use the match render prop callback to set a prop which itself toggles a className. This renders fine on the server but on first load the client does not re-render to correctly display the classNa...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubcontra
-
-![Image](https://opengraph.githubassets.com/7324e56ea4839a26fec81176eb1835882d419452691badad0958be3e9ec6aed9/contra/react-responsive/issues/162)
-
-](https://github.com/contra/react-responsive/issues/162?ref=blog.naufaldi.com)
+> **[\[SSR\] Rehydrating app contains the wrong classnames. · Issue #162 · contra/react-responsive](https://github.com/contra/react-responsive/issues/162?ref=blog.naufaldi.com)**
+>
+> I use the match render prop callback to set a prop which itself toggles a className. This renders fine on the server but on first load the client does not re-render to correctly display the classNa...
 
 Saya pun menggunakan Hooks sesuai dengan rekomendasi salah satu komentar pada diskusi tersebut.
 

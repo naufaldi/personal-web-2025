@@ -76,17 +76,9 @@ Size PNG Compress VS unCompress
 
 Sebenarnya, ada satu lagi cara terkait pattern blur ini, yaitu dengan menggunakan CSS. Sayangnya, pendekatan ini cocok apabila blur / pattern yang digunakan memiliki bentuk yang sederhana seperti lingkaran, oval atau persegi. Pembahasan lebih lengkap bisa dilihat pada :
 
-[
-
-ExploreCSS — Blurred Background & Fractal Noise Effect Untuk Desain Kekinian.
-
-Tulisan kali ini kayaknya santai aja ya, berawal dari tweet-nya bang DimasWibowo terkait desainnya apakah bisa di develop? apakah menyusahkan developer? Dari cuitan tersebut, saya jadi inget dengan…
-
-![Image](https://miro.medium.com/fit/c/152/152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png)TLabCircleagilBAKA
-
-![Image](https://miro.medium.com/max/1200/1*tXpcQBkTuhbG93slzuo8nA.png)
-
-](https://medium.com/tlabcircle/explorecss-blurred-background-fractal-noise-effect-untuk-desain-kekinian-ec9342a8fc5d?ref=blog.naufaldi.com)
+> **[ExploreCSS — Blurred Background & Fractal Noise Effect Untuk Desain Kekinian.](https://medium.com/tlabcircle/explorecss-blurred-background-fractal-noise-effect-untuk-desain-kekinian-ec9342a8fc5d?ref=blog.naufaldi.com)**
+>
+> Tulisan kali ini kayaknya santai aja ya, berawal dari tweet-nya bang DimasWibowo terkait desainnya apakah bisa di develop? apakah menyusahkan developer? Dari cuitan tersebut, saya jadi inget dengan…
 
 ## Penutup
 

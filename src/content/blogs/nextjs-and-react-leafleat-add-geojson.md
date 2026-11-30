@@ -315,14 +315,6 @@ export default GeoJSON;
 
 For more clear code, you can see in here
 
-[
-
-nextjs-leaflet/src/lib/pages/geojson/index.tsx at main · naufaldi/nextjs-leaflet
-
-Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubnaufaldi
-
-![Image](https://opengraph.githubassets.com/4e3b0e572b945670ea94885b3785aa558f395990615d44c86dcc5b9ce4754994/naufaldi/nextjs-leaflet)
-
-](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/geojson/index.tsx?ref=blog.naufaldi.com)
+> **[nextjs-leaflet/src/lib/pages/geojson/index.tsx at main · naufaldi/nextjs-leaflet](https://github.com/naufaldi/nextjs-leaflet/blob/main/src/lib/pages/geojson/index.tsx?ref=blog.naufaldi.com)**
+>
+> Setup NextJS with leaflet. Contribute to naufaldi/nextjs-leaflet development by creating an account on GitHub.

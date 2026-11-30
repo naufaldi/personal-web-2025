@@ -16,27 +16,11 @@ canonical: "https://blog.naufaldi.com/menggunakan-wowjs-dan-anime/"
 
 Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps NextJS. Namun, belakangan ini menyadari adakalanya Framer Motion terlalu Overkill. Memang, overkill atau over engineering itu bagus untuk kita belajar. Namun, saya juga perlu explorasi yang lain. Kira-kira menyesuaikan kebutuhan untuk  project yang akan dibangun. Misalnya saja beberapa situs yang saya buat menggunakan Framer Motion untuk sekedar animasi on scroll page yaitu
 
-[
+> **[Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.](https://crypto-landingpage.vercel.app/?ref=blog.naufaldi.com)**
+>
+> Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.
 
-Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.
-
-Landingpage Cryptocurrency. Build from NextJS by DipaInhouse.
-
-![Image](https://crypto-landingpage.vercel.app/favicon.ico)CoinbaseNiko ChristiAccountant - Morkisa
-
-![Image](https://crypto-landingpage.vercel.app/assets/pattern/eclipse-1.svg)
-
-](https://crypto-landingpage.vercel.app/?ref=blog.naufaldi.com)
-
-[
-
-Collabs Landingpage
-
-![Image](https://collabs-landing.vercel.app/favicon.ico)
-
-![Image](https://collabs-landing.vercel.app/assets/img/cursor-animation/hero-2.svg)
-
-](https://collabs-landing.vercel.app/?ref=blog.naufaldi.com)
+> **[Collabs Landingpage](https://collabs-landing.vercel.app/?ref=blog.naufaldi.com)**
 
 Memang menggunakan Framer Motion membuat kita menjadi lebih mudah untuk melakukan kustomisasi dalam membuat animasi, kita bahkan bisa menganimasikan element apapun. Nah, saat waktu project yang kita kerjakan sangat sedikit, waktu untuk memberikan animasi begitu sedikit, maka saya memerlukan sebuah library yang bisa memberikan _animasi on scroll_ secara instant. Karena, Framer Motion memerlukan library tambahan seperti `react-intersection-observer` untuk bisa mendeteksi inview atau saat sebuah element berada pada view user.
 
@@ -50,17 +34,9 @@ Sumber : https://github.com/matthieua/WOW
 
 Sehingga saya pun mencari solusi lain dan menemukan AOS.
 
-[
-
-AOS - Animate on scroll library
-
-Animate On Scroll library using CSS3
-
-Animate on scroll library
-
-![Image](https://michalsnik.github.io/aos/img/github_octocat.png)
-
-](https://michalsnik.github.io/aos/?ref=blog.naufaldi.com)
+> **[AOS - Animate on scroll library](https://michalsnik.github.io/aos/?ref=blog.naufaldi.com)**
+>
+> Animate On Scroll library using CSS3
 
 ![Image](https://blog.naufaldi.com/content/images/2021/06/Screen-Shot-2021-06-22-at-16.58.14.png)
 
@@ -191,26 +167,10 @@ Semoga membantu!
 
 ## Referensi :
 
-[
+> **[michalsnik/aos](https://github.com/michalsnik/aos?ref=blog.naufaldi.com)**
+>
+> Animate on scroll library. Contribute to michalsnik/aos development by creating an account on GitHub.
 
-michalsnik/aos
-
-Animate on scroll library. Contribute to michalsnik/aos development by creating an account on GitHub.
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubmichalsnik
-
-![Image](https://opengraph.githubassets.com/4a639a8f775d87e394706ac2a964c496b2135ac047e29832c687aece8a994ac0/michalsnik/aos)
-
-](https://github.com/michalsnik/aos?ref=blog.naufaldi.com)
-
-[
-
-AOS - Animate on scroll library
-
-Animate On Scroll library using CSS3
-
-Animate on scroll library
-
-![Image](https://michalsnik.github.io/aos/img/github_octocat.png)
-
-](https://michalsnik.github.io/aos/?ref=blog.naufaldi.com)
+> **[AOS - Animate on scroll library](https://michalsnik.github.io/aos/?ref=blog.naufaldi.com)**
+>
+> Animate On Scroll library using CSS3

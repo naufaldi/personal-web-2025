@@ -262,16 +262,8 @@ When selecting a state management solution for your frontend project, consider t
 
 # Reference
 
-[
-
-React State Management Libraries and How to Choose
-
-An overview of the best state management libraries and how to choose the right state management strategy for your app.
-
-![Image](https://daveceddia.com/images/apple-touch-icon-144x144-precomposed.png)Dave CeddiaDave Ceddia
-
-![Image](https://daveceddia.com/images/react-state-management.png)
-
-](https://daveceddia.com/react-state-management/?ref=blog.naufaldi.com)
+> **[React State Management Libraries and How to Choose](https://daveceddia.com/react-state-management/?ref=blog.naufaldi.com)**
+>
+> An overview of the best state management libraries and how to choose the right state management strategy for your app.
 
 > [A guide to choosing the right React state management solution](http://blog.logrocket.com/guide-choosing-right-react-state-management-solution/?ref=blog.naufaldi.com)

@@ -152,14 +152,6 @@ Saya sendiri memutuskan untuk menggunakan babel dan menjadikannya sebagai React 
 
 ## Sumber :
 
-[
-
-How To Import SVGs into NextJS
-
-How to import SVGs into your NextJS TypeScript project using a custom babel or webpack configuration.
-
-![Image](https://miro.medium.com/fit/c/152/152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png)Frontend DigestMalcolm Laing
-
-![Image](https://miro.medium.com/max/1200/0*Sc5mz4SGyfftQeb_)
-
-](https://medium.com/frontend-digest/how-to-import-svgs-into-nextjs-8ec6100e613f?ref=blog.naufaldi.com)
+> **[How To Import SVGs into NextJS](https://medium.com/frontend-digest/how-to-import-svgs-into-nextjs-8ec6100e613f?ref=blog.naufaldi.com)**
+>
+> How to import SVGs into your NextJS TypeScript project using a custom babel or webpack configuration.

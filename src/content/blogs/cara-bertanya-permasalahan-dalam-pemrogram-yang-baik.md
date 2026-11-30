@@ -43,7 +43,7 @@ Bisa juga dalam Frontend atau proses Slicing sebuah desain kita mengetahui kondi
 
 ### Screenshot kode/ Attachment Kode / Desain tersebut
 
-Opini saya untuk menyakan mengenai frontend bisa menggunakan [codepen.io](codepen.io/) atau [codesanbox](codesandbox.io/) untuk bisa attachment kode yang akan kita tanyakan. Bisa pula menggunakan screenshot dengan [Carbon](carbon.now.sh/) agar hasil screenshot bisa lebih jelas. Asalkan tidak melakukan "Foto layar komputer yang berisi kode". Ini sangat tidak direkomendasikan.
+Opini saya untuk menyakan mengenai frontend bisa menggunakan [codepen.io](https://codepen.io/) atau [codesanbox](https://codesandbox.io/) untuk bisa attachment kode yang akan kita tanyakan. Bisa pula menggunakan screenshot dengan [Carbon](https://carbon.now.sh/) agar hasil screenshot bisa lebih jelas. Asalkan tidak melakukan "Foto layar komputer yang berisi kode". Ini sangat tidak direkomendasikan.
 
 ### Format Bertanya
 

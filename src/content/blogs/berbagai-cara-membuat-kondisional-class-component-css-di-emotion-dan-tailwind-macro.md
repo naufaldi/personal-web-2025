@@ -92,20 +92,12 @@ export default () => {
 
 * * *
 
-Beberapa cara tersebut yang bisa kita lakukan dalam melakukan kondisional `style` saat menggunakan Twin's. Kalau mungkin teman-teman memiliki cara tersendiri, silahkan mention ke [@f2ladi](twitter.com/f2aldi) ya!
+Beberapa cara tersebut yang bisa kita lakukan dalam melakukan kondisional `style` saat menggunakan Twin's. Kalau mungkin teman-teman memiliki cara tersendiri, silahkan mention ke [@f2ladi](https://twitter.com/f2aldi) ya!
 
 Semoga Membantu!
 
 ## Referensi :
 
-[
-
-ben-rogerson/twin.macro
-
-🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubben-rogerson
-
-![Image](https://repository-images.githubusercontent.com/241534790/69c92980-3222-11eb-992f-a0802be3963d)
-
-](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)
+> **[ben-rogerson/twin.macro](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com)**
+>
+> 🦹‍♂️ Twin blends the magic of Tailwind with the flexibility of css-in-js (emotion, styled-components and goober) at build time. - ben-rogerson/twin.macro

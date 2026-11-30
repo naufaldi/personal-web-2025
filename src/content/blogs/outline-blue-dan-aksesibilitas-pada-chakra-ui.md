@@ -48,17 +48,9 @@ Beruntungnya, pada salah satu pembahasan `outline` ini di [Issues Github Chakra 
 
 Menggunakan Package focus-visible
 
-[
-
-focus-visible
-
-Polyfill for :focus-visible pseudo-selector
-
-![Image](https://static.npmjs.com/1996fcfdf7ca81ea795f67f093d7f449.png)npm
-
-![Image](https://static.npmjs.com/338e4905a2684ca96e08c7780fc68412.png)
-
-](https://www.npmjs.com/package/focus-visible?ref=blog.naufaldi.com)
+> **[focus-visible](https://www.npmjs.com/package/focus-visible?ref=blog.naufaldi.com)**
+>
+> Polyfill for :focus-visible pseudo-selector
 
 Salah satu packages yang bisa menghilangkan `focus` pada pengguna mouse namun bisa memunculkan `focus` pada pengguna keyboard.
 
@@ -137,38 +129,14 @@ Sehingga munculah pertanyaan baru. Apakah yang akan terjadi apabila kita hanya m
 
 ## Referensi
 
-[
+> **[Quick tip: Never remove CSS outlines - The A11Y Project](https://www.a11yproject.com/posts/2013-01-25-never-remove-css-outlines/?ref=blog.naufaldi.com)**
+>
+> Removing CSS outlines without proper fallbacks can make it impossible to navigate your site with a keyboard.
 
-Quick tip: Never remove CSS outlines - The A11Y Project
+> **[Accessibility on-demand with Chakra-ui and focus-visible](https://medium.com/@keeganfamouss/accessibility-on-demand-with-chakra-ui-and-focus-visible-19413b1bc6f9?ref=blog.naufaldi.com)**
+>
+> tl;dr The Chakra-ui component library overrides the default accessibility outline with it’s own box-shadow property. Use the focus-visible package on npm to override this css property instead of the…
 
-Removing CSS outlines without proper fallbacks can make it impossible to navigate your site with a keyboard.
-
-![Image](https://www.a11yproject.com/apple-touch-icon.png)The A11Y Project The A11Y ProjectGuilherme Simões
-
-![Image](https://a11yproject.com/img/social/og-image-home.png)
-
-](https://www.a11yproject.com/posts/2013-01-25-never-remove-css-outlines/?ref=blog.naufaldi.com)
-
-[
-
-Accessibility on-demand with Chakra-ui and focus-visible
-
-tl;dr The Chakra-ui component library overrides the default accessibility outline with it’s own box-shadow property. Use the focus-visible package on npm to override this css property instead of the…
-
-![Image](https://miro.medium.com/fit/c/152/152/1*sHhtYhaCe2Uc3IU0IgKwIQ.png)MediumKeegan Famouss
-
-![Image](https://miro.medium.com/max/1200/1*mmn9zryoWF3WKw7a345zMw.png)
-
-](https://medium.com/@keeganfamouss/accessibility-on-demand-with-chakra-ui-and-focus-visible-19413b1bc6f9?ref=blog.naufaldi.com)
-
-[
-
-Blue outline borders around all clickable components ugly · Issue #708 · chakra-ui/chakra-ui
-
-I&#39;m getting blue outline borders around all my clickable components, for example Button, Tab, and AccordionHeader. I realize this is likely related to default behavior in Chrome, but it&#39;s q...
-
-![Image](https://github.githubassets.com/favicons/favicon.svg)GitHubchakra-ui
-
-![Image](https://opengraph.githubassets.com/258ba5407b9b3449a6829f05d551cbbd1854b4cf2d50c327b2b8e50353bbc12a/chakra-ui/chakra-ui/issues/708)
-
-](https://github.com/chakra-ui/chakra-ui/issues/708?ref=blog.naufaldi.com)
+> **[Blue outline borders around all clickable components ugly · Issue #708 · chakra-ui/chakra-ui](https://github.com/chakra-ui/chakra-ui/issues/708?ref=blog.naufaldi.com)**
+>
+> I&#39;m getting blue outline borders around all my clickable components, for example Button, Tab, and AccordionHeader. I realize this is likely related to default behavior in Chrome, but it&#39;s q...
