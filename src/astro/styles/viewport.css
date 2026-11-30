@@ -114,6 +114,12 @@
   @media (max-width: 79.999rem) and (max-height: 47.999rem) {
     html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: none; }
   }
+  @media (min-width: 80rem) and (max-height: 43rem) {
+    html[data-collection-site] .writing-board:not(.is-filtered) { flex-basis: auto; min-height: 0; row-gap: 12px; }
+    html[data-collection-site] .writing-board:not(.is-filtered) > .archive-title { font-size: clamp(64px, 12vh, 84px); }
+    html[data-collection-site] .writing-board:not(.is-filtered) .writing-excerpt { display: none; }
+    html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: 80px; }
+  }
   html[data-collection-site] .photography-grid { flex: 1 0 530px; height: auto; min-height: 530px; margin-top: 20px; }
   /* The TOC sticks inside main's content box, so size it from main, not the viewport. */
   html[data-collection-site] .reading-main { align-content: start; container-type: size; }
