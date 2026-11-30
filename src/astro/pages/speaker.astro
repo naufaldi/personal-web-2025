@@ -3,14 +3,13 @@ import EmptyState from '../components/EmptyState.astro'
 import Document from '../layouts/Document.astro'
 import CollectionHeader from '../components/CollectionHeader.astro'
 import Photo from '../components/CollectionPhoto.astro'
-import { communityEntries, featuredCommunity, communityPhotos } from '@/data/communityCollection'
+import { COMMUNITY_FILTERS, communityEntries, featuredCommunity, communityPhotos } from '@/data/communityCollection'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
 import '../styles/community.css'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/speaker')!
-const categories = ['All', 'Workshops', 'Talks', 'Mentoring', 'Community']
 const communityImageSizes = (placement: string) => placement === 'mentoring'
   ? '(min-width: 1024px) 30vw, (min-width: 768px) 61vw, 90vw'
   : placement === 'people'
@@ -24,38 +23,56 @@ const communityImageSizes = (placement: string) => placement === 'mentoring'
     <main id="community" tabindex="-1">
       <div class="editorial-board company-board" data-board>
         <h1 class="editorial-title font-display">IN GOOD<br />COMPANY</h1>
-        <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-vermilion">01</span><br />Workshops<br />Mentoring<br />Learning</p>
-        {featuredCommunity.map(({ entry, placement, image, alt, label }, index) => <figure class={`company-${placement}`} data-feature-category={entry.category}>
+        <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-vermilion">01</span><br />Ambassadors<br />Hosted events<br />Mentoring</p>
+        {featuredCommunity.map(({ entry, placement, image, alt, label }, index) => <figure class={`company-${placement}`} data-feature-category={entry.filterValue}>
           <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}`}>
             {image ? <Photo image={image} alt={alt!} eager={index < 2} sizes={communityImageSizes(placement)} /> : <div class:list={['company-paper', { 'company-poster': placement === 'workshop' }]}>
-              <p class="font-mono text-caption">{entry.category} /</p>
+              <p class="font-mono text-caption">{entry.kindLabel} /</p>
               <h2>{placement === 'workshop' ? `Grid.
 Flexbox.
 Possibilities.` : `People.
 Ideas.
 Conversations.`}</h2>
-              <p class="font-mono text-caption">{entry.eventName}<br />{entry.date}</p>
+              <p class="font-mono text-caption">{entry.eventName}{entry.date && <><br />{entry.date}</>}</p>
             </div>}
-            <span class="company-caption">{entry.category} /<br />{label}<br />{image && <span class="archive-caption">{communityPhotos[entry.id] ? entry.date : 'Community photo archive'}</span>}<span class="editorial-link font-mono text-nav">View details ↗</span></span>
+            <span class="company-caption">{entry.isHostedEvent ? `Hosted · ${entry.category}` : entry.category} /<br />{label}<br />{image && <span class="archive-caption">{communityPhotos[entry.id] ? entry.date : 'Community photo archive'}</span>}<span class="editorial-link font-mono text-nav">View details ↗</span></span>
           </a>
         </figure>)}
       </div>
       <EmptyState />
       <div class="editorial-controls font-mono text-nav">
-        <div class="community-filters" role="group" aria-label="Filter engagements" data-editorial-filters hidden>{categories.map(category => <button type="button" data-editorial-filter={category} aria-pressed={category === 'All'}>{category}</button>)}</div>
+        <div class="community-filters" role="group" aria-label="Filter engagements" data-editorial-filters hidden>{COMMUNITY_FILTERS.map(category => <button type="button" data-editorial-filter={category} aria-pressed={category === 'All'}>{category}</button>)}</div>
         <a href="#index" data-view-toggle>Open index ↗</a>
       </div>
       <section class="editorial-index" id="index" aria-labelledby="community-index-heading" data-directory>
         <h2 class="font-display text-reading-title" id="community-index-heading" tabindex="-1">People, ideas, conversations.</h2>
-        <p class="text-body reading-copy">Talks, workshops, mentoring, and voluntary work. A record of learning with other people.</p>
-        {communityEntries.map(entry => <details id={`engagement-${entry.id}`} data-record data-category={entry.category}>
-          <summary><span class="font-mono text-caption">{entry.category}<br />{entry.date}</span><span class="text-heading index-title">{entry.eventName}</span></summary>
+        <p class="text-body reading-copy">Ambassador roles, hosted events, talks, workshops, mentoring, and voluntary community work. A record of building and learning with other people.</p>
+        {communityEntries.map(entry => <details id={`engagement-${entry.id}`} data-record data-category={entry.filterValue}>
+          <summary>
+            <span class="font-mono text-caption">
+              <span class:list={[{ 'entry-kind-ambassador': entry.isAmbassador, 'entry-kind-hosted': entry.isHostedEvent }]}>{entry.kindLabel}</span>
+              {entry.date && <><br />{entry.date}</>}
+            </span>
+            <span class="index-title-group">
+              <span class="text-heading index-title">{entry.eventName}</span>
+              {entry.ambassadorRole && <span class="font-mono text-caption index-relation">Hosted as {entry.ambassadorRole.eventName}</span>}
+              {entry.hostedEvents.length > 0 && <span class="font-mono text-caption index-relation">{entry.hostedEvents.length === 1 ? '1 hosted event' : `${entry.hostedEvents.length} hosted events`} · {entry.hostedEvents.map(event => event.eventName).join(', ')}</span>}
+            </span>
+          </summary>
           <div>
             {entry.role && <p class="font-mono text-caption">{entry.role}{entry.venue && <> / {entry.venue}</>}</p>}
+            {entry.ambassadorRole && <p class="font-mono text-caption entry-relation">Ambassador role: <a class="editorial-link font-mono text-nav" href={`#engagement-${entry.ambassadorRole.id}`} data-reveal={`engagement-${entry.ambassadorRole.id}`}>{entry.ambassadorRole.eventName} ↗</a></p>}
             <p class="text-body">{entry.brief}</p>
             {entry.topics && entry.topics.length > 0 && <ul class="event-topics text-body">{entry.topics.map(topic => <li>{topic}</li>)}</ul>}
+            {entry.hostedEvents.length > 0 && <div class="entry-relations">
+              <p class="font-mono text-caption">Hosted events under this role</p>
+              <ul class="entry-relation-list">
+                {entry.hostedEvents.map(event => <li><a class="editorial-link font-mono text-nav" href={`#engagement-${event.id}`} data-reveal={`engagement-${event.id}`}>{event.eventName}{event.date ? ` (${event.date})` : ''} ↗</a></li>)}
+              </ul>
+            </div>}
             {communityPhotos[entry.id] && <div class="event-gallery">{communityPhotos[entry.id].map(photo => <figure><Photo image={photo.image} alt={photo.alt} /><figcaption class="font-mono text-caption">{photo.caption}</figcaption></figure>)}</div>}
-            {entry.links && Object.entries(entry.links).map(([name, href]) => <a class="editorial-link font-mono text-nav" href={href}>{name === 'website' ? (href.startsWith('https://luma.com/') ? 'Event on Luma' : 'Visit website') : name === 'x' ? 'Follow on X' : name === 'youtube' ? 'Watch on YouTube' : 'LinkedIn'} ↗</a>)}</div>
+            {entry.links && Object.entries(entry.links).map(([name, href]) => <a class="editorial-link font-mono text-nav" href={href}>{name === 'website' ? (href.startsWith('https://luma.com/') ? 'Event on Luma' : 'Visit website') : name === 'x' ? 'Follow on X' : name === 'youtube' ? 'Watch on YouTube' : 'LinkedIn'} ↗</a>)}
+          </div>
         </details>)}
       </section>
       <p class="sr-only" role="status" aria-live="polite" data-editorial-status></p>

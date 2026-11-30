@@ -113,6 +113,13 @@ if (root) {
   function reveal(id: string, trigger?: HTMLElement, animate = false) {
     const record = records.find(record => record.id === id)
     if (!record) return
+    if (!matches(record, record.dataset.category)) {
+      category = 'All'
+      query = ''
+      if (search) search.value = ''
+      filter(false)
+      syncUrl(null)
+    }
     if (directory.contains(record)) view(true)
     record.hidden = false
     setDisclosure(record, true, animate)
@@ -200,7 +207,15 @@ if (root) {
       if (open) {
         event.preventDefault()
         setDisclosure(open, false)
-        if (returnTarget) { view(directory.contains(returnTarget)); returnTarget.focus() }
+        if (returnTarget && returnTarget.isConnected) {
+          view(directory.contains(returnTarget))
+          const returnRecord = returnTarget.closest<HTMLDetailsElement>('[data-record]')
+          if (returnRecord) {
+            returnRecord.hidden = false
+            if (!returnRecord.open) setDisclosure(returnRecord, true)
+          }
+          returnTarget.focus()
+        }
         else open.querySelector('summary')!.focus()
         returnTarget = null
       }

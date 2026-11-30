@@ -78,14 +78,6 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Updated: 2026-02-25
 - Summary: Overview How to Ship AI Slop into Production is a presentation deck about engineering culture, AI generated code quality, and the guardrails needed to keep AI assisted development useful in real production systems. The talk starts from a blunt premise: AI slop is often amplified engineer slop. The deck turns that idea…
 
-### Viralkan – Community Road Damage Reporting Platform
-
-- URL: https://naufaldi.com/projects/viralkan-app
-- Description: A full-stack civic engagement platform enabling citizens to report road damage, built from scratch with React, Hono, PostgreSQL, and PostGIS. Designed to centralize community reports and amplify citizen voices through social media virality.
-- Stack: React 18, Vite, TypeScript, Hono, PostgreSQL, PostGIS, Cloudflare R2, Tailwind CSS, Firebase Auth, Docker, Caddy
-- Updated: 2025-01-17
-- Summary: Overview Viralkan is a community driven civic engagement platform that enables citizens in Bekasi, Indonesia to report road damage and infrastructure issues. Built entirely from scratch, the platform serves as a centralized hub for collecting, verifying, and sharing road condition reports—helping citizens avoid damage…
-
 ### Pangan Indonesia – Food Price Data API & Cache System
 
 - URL: https://naufaldi.com/projects/pangan-be
@@ -93,6 +85,14 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Stack: Python, FastAPI, PostgreSQL, SQLAlchemy, Pydantic, Alembic, APScheduler, Docker, Caddy
 - Updated: 2025-01-17
 - Summary: Overview Pangan is a backend system for aggregating, caching, and serving Indonesian food price data from government sources. The system fetches commodity price data from official APIs, validates and normalizes it, stores it efficiently in PostgreSQL, and exposes a high performance REST API with advanced filtering and…
+
+### Viralkan – Community Road Damage Reporting Platform
+
+- URL: https://naufaldi.com/projects/viralkan-app
+- Description: A full-stack civic engagement platform enabling citizens to report road damage, built from scratch with React, Hono, PostgreSQL, and PostGIS. Designed to centralize community reports and amplify citizen voices through social media virality.
+- Stack: React 18, Vite, TypeScript, Hono, PostgreSQL, PostGIS, Cloudflare R2, Tailwind CSS, Firebase Auth, Docker, Caddy
+- Updated: 2025-01-17
+- Summary: Overview Viralkan is a community driven civic engagement platform that enables citizens in Bekasi, Indonesia to report road damage and infrastructure issues. Built entirely from scratch, the platform serves as a centralized hub for collecting, verifying, and sharing road condition reports—helping citizens avoid damage…
 
 ### Industry Talent - Job Listing Platform
 
@@ -192,14 +192,6 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Description: Banyak orang gagal probation bukan karena ga bisa kerja, tapi karena ga tau apa yang dinilai. Artikel ini bahas cara lolos probation dengan strategi yang jelas.
 - Summary: Banyak orang gagal probation. Bukan karena ga bisa kerja. Tapi karena ga tau apa yang dinilai. Lebaran selesai. Bursa kerja mulai bergerak. Banyak yang resign, banyak yang mulai di tempat baru. Kalau kamu salah satunya, satu hal yang paling bikin deg degan ya masa probation. Bia…
 
-### How to Setup MiniMax in OpenCode
-
-- URL: https://naufaldi.com/blogs/setup-minimax-opencode
-- Category: Technical writer
-- Published: Tue Jan 20 2026 07:00:00 GMT+0700 (Western Indonesia Time)
-- Description: Step-by-step guide to configure MiniMax-M2.1 as your AI coding assistant in OpenCode, from installation to authentication.
-- Summary: OpenCode is a powerful AI coding assistant that supports multiple LLM providers. This guide shows you how to set up MiniMax M2.1, a state of the art coding model, as your OpenCode provider. What You'll Get By the end of this guide, you'll have: OpenCode installed and ready to us…
-
 ### How to Add MiniMax MCP Tools to OpenCode
 
 - URL: https://naufaldi.com/blogs/setup-mcp-minimax-opencode
@@ -207,6 +199,14 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Published: Tue Jan 20 2026 07:00:00 GMT+0700 (Western Indonesia Time)
 - Description: Extend OpenCode with MiniMax MCP server to add web_search and understand_image capabilities for enhanced AI-assisted coding.
 - Summary: The Model Context Protocol (MCP) allows OpenCode to access external tools and services. This guide shows you how to add the MiniMax MCP server to OpenCode, giving your AI assistant the ability to search the web and analyze images directly within your coding workflow. What You'll…
+
+### How to Setup MiniMax in OpenCode
+
+- URL: https://naufaldi.com/blogs/setup-minimax-opencode
+- Category: Technical writer
+- Published: Tue Jan 20 2026 07:00:00 GMT+0700 (Western Indonesia Time)
+- Description: Step-by-step guide to configure MiniMax-M2.1 as your AI coding assistant in OpenCode, from installation to authentication.
+- Summary: OpenCode is a powerful AI coding assistant that supports multiple LLM providers. This guide shows you how to set up MiniMax M2.1, a state of the art coding model, as your OpenCode provider. What You'll Get By the end of this guide, you'll have: OpenCode installed and ready to us…
 
 ### When Docker Isn't Enough: Surviving a k3s Compromise on Your VPS
 
@@ -336,14 +336,6 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Description: Recently, during an interview, I was asked a question that caught me off guard: "How would you improve this code?" I had experience optimizing code in projects—
 - Summary: Recently, during an interview, I was asked a question that caught me off guard: "How would you improve this code?" I had experience optimizing code in projects—creating reusable components, improving load times, and enhancing data fetching—but I found myself unable to formulate…
 
-### The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge
-
-- URL: https://naufaldi.com/blogs/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge
-- Category: My journey
-- Published: Thu Sep 26 2024 07:00:00 GMT+0700 (Western Indonesia Time)
-- Description: ![Image](https://blog.naufaldi.com/content/images/2024/09/image.png)
-- Summary: Baldur Gate 3 Currently, there are two types of games that I enjoy: Story driven Games Strategy Games The games I prefer must have specific gameplay elements that I enjoy. For story driven games, they need to have gameplay similar to Baldur's Gate 3 with a turn based mode, or an…
-
 ### NextJS Leaflet : Adding Geoman to Leaflet
 
 - URL: https://naufaldi.com/blogs/nextjs-leaflet-adding-geoman-to-leaflet
@@ -351,6 +343,14 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - Published: Thu Sep 26 2024 07:00:00 GMT+0700 (Western Indonesia Time)
 - Description: Geoman is a powerful library that enables the creation and editing of geospatial data on maps. It integrates seamlessly with Leaflet, making it an excellent cho
 - Summary: Geoman is a powerful library that enables the creation and editing of geospatial data on maps. It integrates seamlessly with Leaflet, making it an excellent choice for anyone working with interactive web maps. One of the best features of Geoman is its easy integration with Leafl…
+
+### The Dual Passion: Story-Driven and Strategy Games as My Escape and Challenge
+
+- URL: https://naufaldi.com/blogs/the-dual-passion-story-driven-and-strategy-games-as-my-escape-and-challenge
+- Category: My journey
+- Published: Thu Sep 26 2024 07:00:00 GMT+0700 (Western Indonesia Time)
+- Description: ![Image](https://blog.naufaldi.com/content/images/2024/09/image.png)
+- Summary: Baldur Gate 3 Currently, there are two types of games that I enjoy: Story driven Games Strategy Games The games I prefer must have specific gameplay elements that I enjoy. For story driven games, they need to have gameplay similar to Baldur's Gate 3 with a turn based mode, or an…
 
 ### Reflection on a Senior Frontend Engineer Interview
 
@@ -378,16 +378,16 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 
 ## Speaking and mentoring
 
-- Astra Commons Jakarta: A scheduled community gathering over coffee to exchange ideas about building with Astra. The format leaves room for conversations and connections without a formal demo programme.
-- Grok Bot Meetup Jakarta: A community meetup scheduled in Jakarta. See the event page for the current programme and registration details.
+- IDSW 2026: I served on the organizing team for IDSW 2026, supporting marketing, social media, documentation, and event operations across the conference.
+- DevDay Exchange Community: Jakarta: I helped organize and moderate DevDay Exchange Community: Jakarta as a local Codex Developer Ambassador, co-hosting alongside Aniek S, Iman Putra Fattah, and Kaitlyn Denise at Garuda Spark Innovation Hub, fX Sudirman.
+- OpenAI x SEA Lab: I served as a judge for OpenAI x SEA Lab as part of my community work in November 2026.
+- How to Start Building an AI SaaS for Enterprise with AstraFlow: I co-hosted this online workshop with UCLOUD Global on starting an enterprise AI SaaS with AstraFlow. The session walked through a customer-support example, making a first AstraFlow API request, and understanding token costs and pricing.
+- Astra Commons Jakarta: I led and hosted Astra Commons Jakarta alongside Aniek S and Pierre as a local Codex Developer Ambassador for the GPT-6 Astra launch. We gathered builders over coffee at ReVerse Coffee & Tea for open conversations and community connections without a formal demo programme.
+- Grok Bot Meetup Jakarta: I co-hosted and spoke at this hands-on, phone-first Grok Bot workshop in Jakarta as a SpaceXAI Ambassador. We walked through using a personal AI assistant from a smartphone for everyday tasks, lightweight automation, and practical workflows beyond coding, alongside community case studies and Q&A.
 - Enterprise LLM Architecture: Multimodal, Code & Production APIs #4: A practical workshop on moving LLM integrations toward production. The programme covers model and region selection, cost estimation, latency measurement, API integration, key safety, monitoring and reliability.
 - Cursor Meetup Jakarta: From PRD to Deployment: A hands-on workshop connecting a clear problem statement to a deployed product. Participants work through product requirements, documentation and design specifications, implementation, testing and deployment with Cursor.
 - OpenAI Build Week Community Hackathon Jakarta: A one-day build sprint around useful AI workflows for people in Indonesia. The programme combines a Codex introduction, individual building time, mentor check-ins and demonstrations of working prototypes.
 - Stop Reading, Start Vibeing: Which AI Model Wins for Developers? #1: A hands-on comparison of AI models using developer tasks. Participants explore how cost, speed, context and output quality affect the journey from an idea through documentation, planning, coding, review and iteration.
-- Codex Community Meetup Jakarta: A community meetup about practical experiences using Codex. The programme includes developer stories, questions and answers, community demonstrations, and my session sharing Codex experience.
-- From Prompt to Product Jakarta #0: Hands-on Video Generation Workshop: An evening of hands-on video generation and comparing models with real prompts. My session covers choosing the right AI model, followed by Patrick’s video generation workshop and live demonstrations.
-- MiniMax: Building Agent Environments & Infrastructure with Nix: A workshop led by Rasyidan A. F. on reproducible environments for coding agents. The programme covers Nix shells and flakes, MiniMax integration, agent orchestration, monitoring and infrastructure as code.
-- Cafe Cursor Jakarta: A post-Eid gathering for coffee, side projects and conversations with other builders, including visiting members of the Cursor team.
 
 ## Personal sections
 

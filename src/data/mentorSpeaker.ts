@@ -12,6 +12,9 @@ export interface MentorSpeakerItem {
   date: string
   type: 'mentoring' | 'speaker' | 'voluntary'
   category?: 'Workshops' | 'Talks' | 'Mentoring' | 'Community'
+  entryKind?: 'ambassador'
+  hosted?: boolean
+  ambassadorRoleId?: string
   role?: string
   venue?: string
   topics?: string[]
@@ -21,13 +24,74 @@ export interface MentorSpeakerItem {
 
 export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   {
+    "id": "idsw-2026",
+    "eventName": "IDSW 2026",
+    "date": "21–22 November 2026",
+    "category": "Community",
+    "role": "Organizing team (marketing, social media, documentation & event operations)",
+    "brief": "I served on the organizing team for IDSW 2026, supporting marketing, social media, documentation, and event operations across the conference.",
+    "type": "voluntary",
+    "links": {
+      "linkedin": "https://www.linkedin.com/posts/naufaldirafif_thank-you-november-bulan-ini-beneran-hectic-activity-7530886949511872512-GAPo"
+    }
+  },
+  {
+    "id": "luma-devday-exchange-jakarta",
+    "eventName": "DevDay Exchange Community: Jakarta",
+    "date": "15 November 2026",
+    "category": "Community",
+    "hosted": true,
+    "ambassadorRoleId": "21",
+    "role": "Moderator and organizer; co-host with Aniek S, Iman Putra Fattah, and Kaitlyn Denise",
+    "venue": "Garuda Spark Innovation Hub, fX Sudirman",
+    "brief": "I helped organize and moderate DevDay Exchange Community: Jakarta as a local Codex Developer Ambassador, co-hosting alongside Aniek S, Iman Putra Fattah, and Kaitlyn Denise at Garuda Spark Innovation Hub, fX Sudirman.",
+    "type": "voluntary",
+    "links": {
+      "website": "https://luma.com/dtu7sxtr",
+      "linkedin": "https://www.linkedin.com/posts/naufaldirafif_thank-you-november-bulan-ini-beneran-hectic-activity-7530886949511872512-GAPo"
+    }
+  },
+  {
+    "id": "openai-sea-lab-2026",
+    "eventName": "OpenAI x SEA Lab",
+    "date": "7 November 2026",
+    "category": "Community",
+    "role": "Judge",
+    "brief": "I served as a judge for OpenAI x SEA Lab as part of my community work in November 2026.",
+    "type": "voluntary",
+    "links": {
+      "linkedin": "https://www.linkedin.com/posts/naufaldirafif_thank-you-november-bulan-ini-beneran-hectic-activity-7530886949511872512-GAPo"
+    }
+  },
+  {
+    "id": "luma-astraflow",
+    "eventName": "How to Start Building an AI SaaS for Enterprise with AstraFlow",
+    "date": "10 October 2026",
+    "category": "Workshops",
+    "hosted": true,
+    "role": "Co-host with UCLOUD Global",
+    "venue": "Zoom",
+    "brief": "I co-hosted this online workshop with UCLOUD Global on starting an enterprise AI SaaS with AstraFlow. The session walked through a customer-support example, making a first AstraFlow API request, and understanding token costs and pricing.",
+    "topics": [
+      "Customer-support example",
+      "First AstraFlow API request",
+      "Token costs and pricing"
+    ],
+    "type": "voluntary",
+    "links": {
+      "website": "https://luma.com/c0socj8g"
+    }
+  },
+  {
     "id": "luma-astra",
     "eventName": "Astra Commons Jakarta",
     "date": "12 September 2026",
     "category": "Community",
+    "hosted": true,
+    "ambassadorRoleId": "21",
     "role": "Host with Aniek S and Pierre",
     "venue": "ReVerse Coffee & Tea",
-    "brief": "A scheduled community gathering over coffee to exchange ideas about building with Astra. The format leaves room for conversations and connections without a formal demo programme.",
+    "brief": "I led and hosted Astra Commons Jakarta alongside Aniek S and Pierre as a local Codex Developer Ambassador for the GPT-6 Astra launch. We gathered builders over coffee at ReVerse Coffee & Tea for open conversations and community connections without a formal demo programme.",
     "topics": [
       "Community conversations",
       "Builder connections"
@@ -40,13 +104,15 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
   {
     "id": "luma-grok",
     "eventName": "Grok Bot Meetup Jakarta",
-    "date": "3 October 2026",
-    "category": "Community",
-    "role": "Host",
-    "venue": "Jakarta",
-    "brief": "A community meetup scheduled in Jakarta. See the event page for the current programme and registration details.",
+    "date": "4 October 2026",
+    "category": "Workshops",
+    "hosted": true,
+    "ambassadorRoleId": "22",
+    "role": "Co-host and speaker",
+    "venue": "Ganara Art FX Sudirman, Jakarta",
+    "brief": "I co-hosted and spoke at this hands-on, phone-first Grok Bot workshop in Jakarta as a SpaceXAI Ambassador. We walked through using a personal AI assistant from a smartphone for everyday tasks, lightweight automation, and practical workflows beyond coding, alongside community case studies and Q&A.",
     "topics": [],
-    "type": "voluntary",
+    "type": "speaker",
     "links": {
       "website": "https://luma.com/spacexai-zb6b"
     }
@@ -56,6 +122,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Enterprise LLM Architecture: Multimodal, Code & Production APIs #4",
     "date": "22 August 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Co-host with UCLOUD Global",
     "venue": "Online",
     "brief": "A practical workshop on moving LLM integrations toward production. The programme covers model and region selection, cost estimation, latency measurement, API integration, key safety, monitoring and reliability.",
@@ -74,6 +141,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Cursor Meetup Jakarta: From PRD to Deployment",
     "date": "1 August 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Co-host with Aniek S",
     "venue": "Hacktiv8, Jakarta",
     "brief": "A hands-on workshop connecting a clear problem statement to a deployed product. Participants work through product requirements, documentation and design specifications, implementation, testing and deployment with Cursor.",
@@ -92,6 +160,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "OpenAI Build Week Community Hackathon Jakarta",
     "date": "18 July 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Co-host with Aniek S and Bagas Wastu",
     "venue": "Hellolive, Jakarta",
     "brief": "A one-day build sprint around useful AI workflows for people in Indonesia. The programme combines a Codex introduction, individual building time, mentor check-ins and demonstrations of working prototypes.",
@@ -110,6 +179,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Stop Reading, Start Vibeing: Which AI Model Wins for Developers? #1",
     "date": "12 July 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Co-host with UCLOUD Global",
     "venue": "Ciputra International Superblock, Tower 3, Level 5",
     "brief": "A hands-on comparison of AI models using developer tasks. Participants explore how cost, speed, context and output quality affect the journey from an idea through documentation, planning, coding, review and iteration.",
@@ -128,6 +198,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Codex Community Meetup Jakarta",
     "date": "13 June 2026",
     "category": "Talks",
+    "hosted": true,
     "role": "Host and speaker",
     "venue": "Hellolive, Jakarta",
     "brief": "A community meetup about practical experiences using Codex. The programme includes developer stories, questions and answers, community demonstrations, and my session sharing Codex experience.",
@@ -146,6 +217,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "From Prompt to Product Jakarta #0: Hands-on Video Generation Workshop",
     "date": "9 June 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Co-host and speaker with UCLOUD Global and Patrick",
     "venue": "Jakarta",
     "brief": "An evening of hands-on video generation and comparing models with real prompts. My session covers choosing the right AI model, followed by Patrick’s video generation workshop and live demonstrations.",
@@ -164,6 +236,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "MiniMax: Building Agent Environments & Infrastructure with Nix",
     "date": "25 April 2026",
     "category": "Workshops",
+    "hosted": true,
     "role": "Host; session by Rasyidan A. F.",
     "venue": "Zoom",
     "brief": "A workshop led by Rasyidan A. F. on reproducible environments for coding agents. The programme covers Nix shells and flakes, MiniMax integration, agent orchestration, monitoring and infrastructure as code.",
@@ -182,6 +255,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Cafe Cursor Jakarta",
     "date": "5 April 2026",
     "category": "Community",
+    "hosted": true,
     "role": "Co-host with David Winalda",
     "venue": "South Jakarta",
     "brief": "A post-Eid gathering for coffee, side projects and conversations with other builders, including visiting members of the Cursor team.",
@@ -199,6 +273,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Cursor Jakarta Meetup",
     "date": "24 January 2026",
     "category": "Community",
+    "hosted": true,
     "role": "Co-host with Aris Setiawan, Bagas Wastu and Walvenardo",
     "venue": "Hacktiv8, Jakarta",
     "brief": "An in-person gathering exploring the move from vibe coding to agentic workflows and shipping software. The format includes peer discussion and opportunities to share projects.",
@@ -216,6 +291,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     "eventName": "Cursor Meetup Jakarta: Agentic AI Workflows",
     "date": "20 December 2025",
     "category": "Talks",
+    "hosted": true,
     "role": "Co-host and speaker with Aris Setiawan",
     "venue": "Zoom",
     "brief": "A virtual session on agentic AI mental models and everyday coding workflows. I cover the broader concepts, while Aris shares Cursor practices, followed by questions and a community open mic.",
@@ -234,6 +310,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     eventName: 'Agentic AI for Builders: From Prompt to Autonomous Coding Loop',
     brief: 'Meetup on how autonomous coding agents run through structured cycles: Plan, Act, Verify, and Iterate. Covered decomposing tasks, multi-step execution, evaluating intermediate outputs, and self-correction toward a defined goal—treating AI as a workflow, not a single-shot generator.',
     date: '27 February 2026',
+    hosted: true,
     role: 'Host and speaker',
     venue: 'Online',
     links: { website: 'https://luma.com/lrq146dp' },
@@ -245,6 +322,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     brief: 'A two-hour workshop using MiniMax M2.1 with OpenCode. The programme covers environment setup, guiding model intent, managing context and a research, plan and execute workflow.',
     date: '11 January 2026',
     category: 'Workshops',
+    hosted: true,
     role: 'Host and speaker',
     venue: 'Zoom',
     type: 'speaker',
@@ -362,6 +440,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     brief: 'Developer ambassador work for Codex, focused on helping developers understand coding-agent workflows, verification habits, and practical AI-assisted software delivery.',
     date: 'April 2026 - Present',
     type: 'voluntary',
+    entryKind: 'ambassador',
     links: {
       website: 'https://openai.com/codex',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
@@ -373,6 +452,7 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     brief: 'Developer ambassador work for Cursor, sharing agentic coding practices, editor workflows, and practical ways engineers can use AI-assisted development in real projects.',
     date: 'January 2026 - Present',
     type: 'voluntary',
+    entryKind: 'ambassador',
     links: {
       website: 'https://cursor.com',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
@@ -384,9 +464,21 @@ export const mentorSpeakerEngagements: MentorSpeakerItem[] = [
     brief: 'Developer ambassador work for MiniMax, helping builders understand AI development workflows, product capabilities, and practical adoption through community sharing.',
     date: 'December 2025 - Present',
     type: 'voluntary',
+    entryKind: 'ambassador',
     links: {
       website: 'https://www.minimax.io',
       linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
+    },
+  },
+  {
+    id: '22',
+    eventName: 'SpaceXAI Ambassador',
+    brief: 'Listed as SpaceXAI Ambassador on the Grok Bot Meetup Jakarta event page (4 October 2026).',
+    date: '',
+    type: 'voluntary',
+    entryKind: 'ambassador',
+    links: {
+      website: 'https://luma.com/spacexai-zb6b',
     },
   },
   {
