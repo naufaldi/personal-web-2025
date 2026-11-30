@@ -19,6 +19,7 @@ const route = routes.find(route => route.path === '/about')!
   <div class="collection-layout inner-collection" data-editorial>
     <CollectionHeader />
     <main id="profile" tabindex="-1">
+      <div class="editorial-controls font-mono text-nav"><nav aria-label="Profile views"><a href="#profile" data-profile>Profile</a><a id="experiences-heading" href="/experience">Experience</a><a href="/speaker">Mentoring ↗</a></nav><a href="#index" data-view-toggle><span data-view-toggle-label>Open index ↗</span></a></div>
       <div class="editorial-board about-board" data-board>
         <h1 class="editorial-title font-display">ABOUT</h1>
         <p class="editorial-margin font-mono text-caption">People<br />Technology<br />Community<br />A more open web</p>
@@ -33,7 +34,6 @@ const route = routes.find(route => route.path === '/about')!
         <figure class="about-tools"><Photo image={personal} alt="Two game controllers in front of a screen" sizes="(min-width: 1024px) 15vw, (min-width: 768px) 29vw, 85vw" /><figcaption>Off screen /<br />Making room for life</figcaption></figure>
         <figure class="about-quiet"><Photo image={friends} alt="A gathering with friends at a cafe" sizes="(min-width: 1024px) 15vw, (min-width: 768px) 29vw, 85vw" /><figcaption>People /<br />Conversations beyond code</figcaption></figure>
       </div>
-      <div class="editorial-controls font-mono text-nav"><nav aria-label="Profile views"><a href="#profile" data-profile>Profile</a><a id="experiences-heading" href="/experience">Experience</a><a href="/speaker">Mentoring ↗</a></nav><a href="#index" data-view-toggle>Open index ↗</a></div>
       <section class="editorial-index" id="index" aria-labelledby="about-index-heading" data-directory>
         <h2 id="about-index-heading" class="font-display text-reading-title" tabindex="-1">A little more about me.</h2>
         <p class="text-body reading-copy">{aboutBio.bioParagraphs[2]}</p>

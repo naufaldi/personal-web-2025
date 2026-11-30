@@ -21,6 +21,10 @@ const communityImageSizes = (placement: string) => placement === 'mentoring'
   <div class="collection-layout inner-collection" data-editorial>
     <CollectionHeader />
     <main id="community" tabindex="-1">
+      <div class="editorial-controls font-mono text-nav">
+        <div class="community-filters" role="group" aria-label="Filter engagements" data-editorial-filters hidden>{COMMUNITY_FILTERS.map(category => <button type="button" data-editorial-filter={category} aria-pressed={category === 'All'}>{category}</button>)}</div>
+        <a href="#index" data-view-toggle><span data-view-toggle-label>Open index ↗</span></a>
+      </div>
       <div class="editorial-board company-board" data-board>
         <h1 class="editorial-title font-display">IN GOOD<br />COMPANY</h1>
         <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-vermilion">01</span><br />Ambassadors<br />Hosted events<br />Mentoring</p>
@@ -40,10 +44,6 @@ Conversations.`}</h2>
         </figure>)}
       </div>
       <EmptyState />
-      <div class="editorial-controls font-mono text-nav">
-        <div class="community-filters" role="group" aria-label="Filter engagements" data-editorial-filters hidden>{COMMUNITY_FILTERS.map(category => <button type="button" data-editorial-filter={category} aria-pressed={category === 'All'}>{category}</button>)}</div>
-        <a href="#index" data-view-toggle>Open index ↗</a>
-      </div>
       <section class="editorial-index" id="index" aria-labelledby="community-index-heading" data-directory>
         <h2 class="font-display text-reading-title" id="community-index-heading" tabindex="-1">People, ideas, conversations.</h2>
         <p class="text-body reading-copy">Ambassador roles, hosted events, talks, workshops, mentoring, and voluntary community work. A record of building and learning with other people.</p>
