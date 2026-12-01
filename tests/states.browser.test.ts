@@ -7,7 +7,7 @@ function browser(...args: string[]) {
 function evaluate<T>(script: string): T {
   return JSON.parse(browser('eval', script, '--json')).data.result as T
 }
-const origin = 'http://127.0.0.1:4341'
+const origin = process.env.MOTION_TEST_ORIGIN ?? 'http://127.0.0.1:4341'
 test('Community offers its matching index instead of a blank board', () => {
   browser('open', `${origin}/speaker`)
   expect(evaluate<boolean>(`(() => {

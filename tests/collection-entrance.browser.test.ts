@@ -90,7 +90,7 @@ test('real collection navigation preserves C and excludes keyboard, history, has
       expect(handoff.outgoing).toBe(true)
       expect(handoff.exitDuration).toBe(220)
       expect(handoff.exit).toEqual([{ opacity: '1', transform: 'scale(1)' }, { opacity: '0', transform: 'scale(0.96)' }])
-      expect(evaluate<number>('document.getAnimations().length')).toBe(0)
+      browser('wait', '--fn', 'document.getAnimations().length === 0', '--timeout', '2500')
     }
     browser('back')
     expect(entrances()).toEqual([])

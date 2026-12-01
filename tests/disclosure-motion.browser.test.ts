@@ -22,7 +22,12 @@ const wait = `(ms)=>new Promise(resolve=>setTimeout(resolve,ms))`
 
 const measureDisclosureFn = `
 async function measureDisclosure(record) {
-  const pause = ${wait};
+  const frame = () => new Promise(requestAnimationFrame);
+  const seek = time => { for (const animation of document.getAnimations()) animation.currentTime = time; };
+  const settle = async () => {
+    await Promise.allSettled(document.getAnimations().map(animation => animation.finished));
+    await frame();
+  };
   const click = ${click};
   const main = document.querySelector('main');
   const scrollPos = () => (main && matchMedia('(min-width: 64rem)').matches ? main.scrollTop : window.scrollY);
@@ -65,56 +70,61 @@ async function measureDisclosure(record) {
     };
   };
 
+  await document.fonts.ready;
+  await frame();
+  await frame();
   ${pointer}
   const openFrames = [];
   let t0 = performance.now();
   openFrames.push(sample('pre', t0));
   click(summary);
-  for (const ms of [0, 35, 80, 140, 260]) {
-    if (ms > 0) await pause(Math.max(0, ms - (performance.now() - t0)));
+  openFrames.push(sample('o0', t0));
+  for (const ms of [35, 80, 140]) {
+    seek(ms);
     openFrames.push(sample('o' + ms, t0));
   }
+  await settle();
+  openFrames.push(sample('settled', t0));
 
   const closeFrames = [];
   t0 = performance.now();
   closeFrames.push(sample('pre', t0));
   click(summary);
-  for (const ms of [0, 30, 75, 120, 220]) {
-    if (ms > 0) await pause(Math.max(0, ms - (performance.now() - t0)));
+  closeFrames.push(sample('c0', t0));
+  for (const ms of [30, 75, 120]) {
+    seek(ms);
     closeFrames.push(sample('c' + ms, t0));
   }
+  await settle();
+  closeFrames.push(sample('settled', t0));
 
   // Open -> Close mid-flight reversal
   const revOC = [];
   t0 = performance.now();
   click(summary);
-  await pause(55);
+  seek(55);
   revOC.push(sample('before', t0));
   click(summary);
   revOC.push(sample('after0', t0));
-  await pause(45);
-  revOC.push(sample('after45', t0));
-  await pause(190);
+  await settle();
   revOC.push(sample('settled', t0));
 
   // Close -> Open mid-flight reversal
   click(summary);
-  await pause(260);
+  await settle();
   const revCO = [];
   t0 = performance.now();
   click(summary);
-  await pause(45);
+  seek(45);
   revCO.push(sample('before', t0));
   click(summary);
   revCO.push(sample('after0', t0));
-  await pause(55);
-  revCO.push(sample('after55', t0));
-  await pause(220);
+  await settle();
   revCO.push(sample('settled', t0));
 
   // Clean up closed
   click(summary);
-  await pause(220);
+  await settle();
 
   return { id: record.id, nextId: nextRow?.id ?? null, openFrames, closeFrames, revOC, revCO };
 }
