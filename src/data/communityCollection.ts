@@ -7,6 +7,11 @@ import codexWorking from '@/assets/collected/events/codex-build-working.webp'
 import codexGroup from '@/assets/collected/events/codex-build-group.webp'
 import community from '@/assets/collected/community.jpg'
 import devdayPanel from '@/assets/collected/events/devday-2026-panel.webp'
+import idswGroup from '@/assets/collected/events/idsw-2026-group.webp'
+import astraflowCover from '@/assets/collected/events/astraflow-cover.webp'
+import grokBotCover from '@/assets/collected/events/grok-bot-jakarta-cover.webp'
+import astraCommonsCover from '@/assets/collected/events/astra-commons-jakarta-cover.webp'
+import enterpriseLlmCover from '@/assets/collected/events/enterprise-llm-cover.webp'
 
 export const COMMUNITY_FILTERS = [
   'All',
@@ -168,9 +173,13 @@ export const HOSTED_BOARD_LIMIT = 6
 export const hostedBoard: CommunityEntry[] = hostedTimeline.slice(0, HOSTED_BOARD_LIMIT)
 export const olderHostedCount = hostedTimeline.length - hostedBoard.length
 
-/** Documentary photos from the event organisers' Drive albums, shown on the Hosted events board. */
-export const hostedBoardPhotos: Record<string, { image: ImageMetadata; alt: string }> = {
-  'luma-devday-exchange-jakarta': { image: devdayPanel, alt: 'Panel seated on stage in front of the DevDay screen at DevDay Exchange Community: Jakarta' },
+export const hostedBoardPhotos: Record<string, { image: ImageMetadata; alt: string; artwork?: true }> = {
+  'idsw-2026': { image: idswGroup, alt: 'Seven people posing in front of the blue IDSW backdrop' },
+  'luma-devday-exchange-jakarta': { image: devdayPanel, alt: 'Five panelists on the DevDay stage seen from behind the seated audience' },
+  'luma-astraflow': { image: astraflowCover, alt: 'Blue glass servers and a UCLOUD Global logo on the AstraFlow event cover', artwork: true },
+  'luma-grok': { image: grokBotCover, alt: 'Grok Bot Meetup Jakarta poster with colorful characters and organizer logos', artwork: true },
+  'luma-astra': { image: astraCommonsCover, alt: 'Astra Commons event cover with a spiral of stars on a black background', artwork: true },
+  'luma-enterprise': { image: enterpriseLlmCover, alt: 'Enterprise LLM Architecture event cover with blue server illustrations', artwork: true },
 }
 
 interface FeaturedEntry { entry: CommunityEntry; placement: string; image?: ImageMetadata; alt?: string; label: string }

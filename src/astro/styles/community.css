@@ -67,6 +67,7 @@
 .company-role-past .company-role-card { background: transparent; box-shadow: inset 0 0 0 1px var(--color-hairline); }
 .company-role-past .company-role-card h2, .company-role-past .company-role-status { color: var(--color-ink-muted); }
 .company-hosted .media-frame { aspect-ratio: 4 / 3; }
+.company-hosted-artwork .media-frame img { object-fit: contain; }
 .company-hosted-title { color: var(--color-ink); font-weight: 600; }
 .company-hosted-more .company-role-card { background: transparent; box-shadow: inset 0 0 0 1px var(--color-hairline); }
 

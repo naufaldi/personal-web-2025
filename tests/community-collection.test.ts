@@ -8,7 +8,6 @@ import {
   eventDateValue,
   featuredCommunity,
   hostedBoard,
-  hostedBoardPhotos,
   hostedTimeline,
   olderHostedCount,
 } from '../src/data/communityCollection'
@@ -307,8 +306,6 @@ describe('community collection mapping and integrity', () => {
     for (const entry of hostedTimeline) {
       expect(entry.isHostedEvent || entry.isOrganizedEvent).toBe(true)
     }
-    expect(Object.keys(hostedBoardPhotos)).toEqual(['luma-devday-exchange-jakarta'])
-    for (const photo of Object.values(hostedBoardPhotos)) expect(photo.alt.length).toBeGreaterThan(20)
     expect(() =>
       buildHostedTimeline(buildCommunityEntries([
         { id: 'h1', eventName: 'Event', brief: 'Brief', date: 'Soon', type: 'voluntary', hosted: true },

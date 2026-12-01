@@ -79,11 +79,14 @@ describe('Astro static migration contract', () => {
     expect(community.match(/data-feature-category/g)).toHaveLength(5 + 3 + 6 + 1)
     // Role cards and hosted results are board features that render only under their filter.
     expect(community.match(/data-feature-filtered-only/g)).toHaveLength(3 + 6 + 1)
-    const hostedBoardIds = [...community.matchAll(/data-hosted-board="([^"]+)"/g)].map((match) => match[1])
+    const hostedCards = [...community.matchAll(/data-hosted-board="([^"]+)"[^>]*>([\s\S]*?)<\/figure>/g)]
+    const hostedBoardIds = hostedCards.map((match) => match[1])
     expect(hostedBoardIds).toEqual(['idsw-2026', 'luma-devday-exchange-jakarta', 'luma-astraflow', 'luma-grok', 'luma-astra', 'luma-enterprise'])
     expect(community).not.toContain('data-hosted-board="openai-sea-lab-2026"')
-    expect(community).not.toContain('idsw-2026-team')
-    expect(community).toContain('devday-2026-panel')
+    for (const [, , card] of hostedCards) {
+      expect(card).toMatch(/<img\b[^>]*\bsrc="\/_astro\/[^"/]+\.webp"/)
+      expect(card).toMatch(/<img\b[^>]*\balt="[^"]+"/)
+    }
     expect(community).toContain('11 older hosted events')
     expect(community).toContain('id="engagement-idsw-2026" data-record data-category="Hosted events|Community"')
     expect(community).toContain('Organizing team · Community')

@@ -24,7 +24,9 @@ The Hosted events filter derives its board from the data, not a handpicked list.
 
 IDSW 2026 (21–22 November 2026) is marked `organized`. It appears under Hosted events labelled "Organizing team · Community", with the role "Organizing team (marketing, social media, documentation & event operations)". It does not claim sole hosting or MC duties. DevDay Exchange Community: Jakarta (15 November 2026) keeps its listed co-hosts.
 
-The DevDay panel photograph comes from the November event album and is served as a local WebP with embedded metadata removed.
+The DevDay panel photograph (`DMD06781.JPG`) comes from the DevDay 2nd Cam album. The IDSW group photograph (`DSCF7037.JPG`) comes from the IDSW Day 2 album. The original JPEGs' capture dates match the events: 15 November and 22 November 2026, respectively.
+
+The other four cards use the covers from their Luma listings: [AstraFlow](https://luma.com/c0socj8g), [Grok Bot Meetup Jakarta](https://luma.com/spacexai-zb6b), [Astra Commons Jakarta](https://luma.com/a7x5kjwz), and [Enterprise LLM Architecture](https://luma.com/s1sx8gln). All six images are local WebPs with embedded metadata removed. The square Luma covers are shown uncropped.
 
 ## Selected photographs
 
