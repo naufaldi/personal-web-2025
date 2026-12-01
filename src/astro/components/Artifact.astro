@@ -3,8 +3,10 @@ import { Image } from 'astro:assets'
 import type { CollectionArtifact } from '@/data/collected'
 interface Props { artifact: CollectionArtifact; number: number; total: number }
 const { artifact: { section, variant, visual, title }, number, total } = Astro.props
+const isPortrait = variant === 'portrait'
 const imageSizes: Record<Exclude<CollectionArtifact['variant'], 'note'>, string> = {
-  portrait: '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw',
+  // Match the portrait's grid spans and gutters rather than charging for the full viewport width.
+  portrait: '(min-width: 64rem) calc((min(100vw, 96rem) - 7rem) / 3), (min-width: 48rem) calc((100vw - 4.5rem) / 2), calc(100vw - 4rem)',
   software: '(min-width: 1024px) 23vw, (min-width: 768px) 45vw, 90vw',
   album: '(min-width: 1024px) 15vw, (min-width: 768px) 29vw, 85vw',
   community: '(min-width: 1024px) 30vw, (min-width: 768px) 61vw, 90vw',
@@ -16,7 +18,18 @@ const imageSizes: Record<Exclude<CollectionArtifact['variant'], 'note'>, string>
   <a class="artifact-link" href={section.href} aria-labelledby={`section-${section.id}`}>
     <div class="artifact-face">
       {visual.kind === 'image' ? <div class="media-frame">
-        <Image src={visual.image} alt={visual.alt} widths={[360, 640, 768, 960]} sizes={imageSizes[variant as Exclude<CollectionArtifact['variant'], 'note'>]} format="webp" quality={82} loading={variant === 'portrait' || variant === 'software' ? 'eager' : 'lazy'} fetchpriority={variant === 'portrait' ? 'high' : 'auto'} decoding="async" style={{ objectPosition: visual.position }} />
+        <Image
+          src={visual.image}
+          alt={visual.alt}
+          widths={isPortrait ? [360, 560, 672, 768, 960] : [360, 640, 768, 960]}
+          sizes={imageSizes[variant as Exclude<CollectionArtifact['variant'], 'note'>]}
+          format="webp"
+          quality={isPortrait ? 76 : 82}
+          loading={isPortrait || variant === 'software' ? 'eager' : 'lazy'}
+          fetchpriority={isPortrait ? 'high' : 'auto'}
+          decoding="async"
+          style={{ objectPosition: visual.position }}
+        />
         <span class="media-unavailable" hidden>Image unavailable</span>
       </div> : <div class="personal-note"><h2>{visual.title}</h2><p>{visual.excerpt}</p></div>}
     </div>
