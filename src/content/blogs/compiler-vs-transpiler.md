@@ -105,11 +105,17 @@ But when they notice some scenes are repeated a lot, they quickly record those s
 
 ### Compiler Flow
 
+<img src="/images/blog/compiler-flow.svg" width="320" height="216" loading="lazy" decoding="async" alt="Go, C or Rust source goes through gc, gcc or rustc to produce an executable such as an .exe or ELF file.">
+
 ```mermaid
 flowchart LR
   A[Your Code<br/>Go, C, Rust] --> B[Compiler<br/>gc, gcc, rustc]
   B --> C[Binary Executable<br/>.exe, ELF]
 ```
+
+### Transpiler Flow
+
+<img src="/images/blog/transpiler-flow.svg" width="320" height="294" loading="lazy" decoding="async" alt="Babel or TypeScript transforms ES6+, TypeScript or JSX into JavaScript such as ES5, which runs in V8, SpiderMonkey or Node.js.">
 
 ```mermaid
 flowchart LR

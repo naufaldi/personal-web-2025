@@ -38,8 +38,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "6.3.11",
     "astro": "^5",
-    "front-matter": "^4.0.2",
-    "mermaid": "^11.12.2"
+    "front-matter": "^4.0.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

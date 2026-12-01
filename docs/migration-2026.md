@@ -308,3 +308,7 @@ Everything under `src/components`, `src/pages` and `src/hooks` was unreachable f
 `bun run build` passes with 113 pages and 111 HTML aliases; `bun run check` reports 0 errors with the two pre-existing `mdast` deprecation hints.
 
 The Cloudflare-only follow-up removed the copied `.html` files. They caused Wrangler to serve `/path/index.html` directly even in slashless mode. With only Astro's directory index, Wrangler redirects `/path/`, `/path.html`, and `/path/index.html` to `/path` without losing the query string.
+
+## Static article diagrams
+
+The compiler/transpiler article serves two local SVG images with descriptive alt text and keeps the original flowchart fences as readable source. Mermaid and its DOMPurify dependency are no longer installed or shipped. When editing either flow, update its SVG in `public/images/blog/` and the matching prose, alt text and source fence in `src/content/blogs/compiler-vs-transpiler.md` together. Check the article at phone width with JavaScript disabled.
