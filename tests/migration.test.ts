@@ -176,6 +176,19 @@ describe('Astro static migration contract', () => {
     expect(html).not.toContain('<script>alert(1)')
   })
 
+  test('Writing RSS lists only indexable articles and is discoverable from page metadata', async () => {
+    const alternate = '<link rel="alternate" type="application/rss+xml" href="https://naufaldi.com/rss.xml"'
+    expect(home).toContain(alternate)
+    expect(await readFile('dist/blogs/index.html', 'utf8')).toContain(alternate)
+
+    const feed = await readFile('dist/rss.xml', 'utf8')
+    const sitemap = await readFile('dist/sitemap.xml', 'utf8')
+    const articleUrls = [...sitemap.matchAll(/<loc>(https:\/\/naufaldi\.com\/blogs\/[^<]+)<\/loc>/g)].map((match) => match[1])
+    const entries = [...feed.matchAll(/<guid isPermaLink="true">([^<]+)<\/guid>/g)].map((match) => match[1])
+    expect(entries.sort()).toEqual(articleUrls.sort())
+    expect(feed).toMatch(/<guid isPermaLink="true">https:\/\/naufaldi\.com\/blogs\/tips-lolos-probation<\/guid>\s*<description>[^<]*<\/description>\s*<pubDate>Tue, 17 Mar 2026 00:00:00 GMT<\/pubDate>/)
+  })
+
   test('404 and crawler files remain static and the SPA rewrite is gone', async () => {
     const missing = await readFile('dist/404.html', 'utf8')
     expect(missing).toContain('noindex, nofollow')
