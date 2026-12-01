@@ -11,7 +11,7 @@ const SITE_DESCRIPTION =
 const DEFAULT_IMAGE = '/image-2.jpg'
 const GENERATED_TODAY = new Date().toISOString().slice(0, 10)
 
-type ContentKind = 'blog' | 'project' | 'short'
+type ContentKind = 'blog' | 'project'
 
 interface MarkdownFrontmatter {
   title?: string
@@ -43,7 +43,6 @@ interface RouteBuildResult {
   routes: SeoRoute[]
   blogs: ContentItem[]
   projects: ContentItem[]
-  shorts: ContentItem[]
 }
 
 const staticRoutes: SeoRoute[] = [
@@ -148,7 +147,6 @@ const staticRoutes: SeoRoute[] = [
 const contentDirectories: Record<ContentKind, string> = {
   blog: 'src/content/blogs',
   project: 'src/content/projects',
-  short: 'src/content/shorts',
 }
 
 const decodeEntities = (value: string) =>
@@ -278,20 +276,9 @@ const readMarkdownDirectory = async (kind: ContentKind) => {
 
 const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
   items.map((item) => {
-    const basePath =
-      item.kind === 'blog'
-        ? '/blogs'
-        : item.kind === 'project'
-          ? '/projects'
-          : '/shorts'
-
-    const priority = item.kind === 'blog' ? 0.75 : item.kind === 'project' ? 0.8 : 0.65
-    const titleSuffix =
-      item.kind === 'blog'
-        ? 'Blog'
-        : item.kind === 'project'
-          ? 'Project'
-          : 'Short Note'
+    const basePath = item.kind === 'blog' ? '/blogs' : '/projects'
+    const priority = item.kind === 'blog' ? 0.75 : 0.8
+    const titleSuffix = item.kind === 'blog' ? 'Blog' : 'Project'
 
     return {
       path: `${basePath}/${item.slug}`,
@@ -433,10 +420,9 @@ export const siteMetadata = {
 }
 
 export const buildSeoRoutes = async (): Promise<RouteBuildResult> => {
-  const [blogs, projects, shorts] = await Promise.all([
+  const [blogs, projects] = await Promise.all([
     readMarkdownDirectory('blog'),
     readMarkdownDirectory('project'),
-    readMarkdownDirectory('short'),
   ])
 
   const contentRoutes = createContentRoutes([...projects, ...blogs])
@@ -450,7 +436,6 @@ export const buildSeoRoutes = async (): Promise<RouteBuildResult> => {
     routes,
     blogs,
     projects,
-    shorts,
   }
 }
 

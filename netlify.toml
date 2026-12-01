@@ -1,7 +1,0 @@
-[build]
-  command = "curl -fsSL https://bun.sh/install | bash && export PATH=\"$HOME/.bun/bin:$PATH\" && bun install && bun run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "20"
-

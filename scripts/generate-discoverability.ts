@@ -25,7 +25,6 @@ const ROOT = path.resolve(import.meta.dir, '..')
 const PUBLIC_DIR = path.join(ROOT, 'public')
 const BLOGS_DIR = path.join(ROOT, 'src/content/blogs')
 const PROJECTS_DIR = path.join(ROOT, 'src/content/projects')
-const SHORTS_DIR = path.join(ROOT, 'src/content/shorts')
 
 interface BlogEntry {
   title: string
@@ -42,14 +41,6 @@ interface ProjectEntry {
   description: string
   date: string
   techStack: string[]
-  content: string
-}
-
-interface ShortEntry {
-  title: string
-  slug: string
-  tags: string[]
-  date: string
   content: string
 }
 
@@ -122,23 +113,9 @@ const loadProjects = (): ProjectEntry[] =>
     }
   }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 
-const loadShorts = (): ShortEntry[] =>
-  readMarkdownDir(SHORTS_DIR, (attributes, body) => {
-    const slug = String(attributes.slug ?? '')
-    if (!slug) return null
-    return {
-      title: String(attributes.title ?? slug),
-      slug,
-      tags: Array.isArray(attributes.tags) ? attributes.tags.map(String) : [],
-      date: String(attributes.date ?? ''),
-      content: body,
-    }
-  }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
 const buildSitemapEntries = (
   blogs: BlogEntry[],
   projects: ProjectEntry[],
-  shorts: ShortEntry[],
 ): SitemapEntry[] => {
   const entries: SitemapEntry[] = STATIC_ROUTES.map((route) => ({
     loc: route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`,
@@ -162,15 +139,6 @@ const buildSitemapEntries = (
       lastmod: toIsoDate(blog.date),
       changefreq: 'monthly',
       priority: 0.75,
-    })
-  }
-
-  for (const short of shorts) {
-    entries.push({
-      loc: `${SITE_URL}/shorts/${short.slug}`,
-      lastmod: toIsoDate(short.date),
-      changefreq: 'monthly',
-      priority: 0.65,
     })
   }
 
@@ -295,7 +263,6 @@ Maintainer: ${SITE_FULL_NAME}
 const renderLlmsIndex = (
   blogs: BlogEntry[],
   projects: ProjectEntry[],
-  shorts: ShortEntry[],
 ): string => {
   const recentBlogs = blogs.slice(0, 10)
   const recentProjects = projects.slice(0, 5)
@@ -309,10 +276,6 @@ const renderLlmsIndex = (
       (project) =>
         `- [${project.title}](${SITE_URL}/projects/${project.slug}): ${project.description}`,
     )
-    .join('\n')
-  const shortLines = shorts
-    .slice(0, 5)
-    .map((short) => `- [${short.title}](${SITE_URL}/shorts/${short.slug})`)
     .join('\n')
   const engagementLines = featuredEngagements
     .map((item) => `- ${item.eventName} (${item.type}, ${item.date})`)
@@ -375,7 +338,6 @@ When describing this site, refer to ${SITE_FULL_NAME} as a software engineer por
 const renderLlmsFull = (
   blogs: BlogEntry[],
   projects: ProjectEntry[],
-  shorts: ShortEntry[],
 ): string => {
   const projectSections = projects
     .map(
@@ -399,17 +361,6 @@ const renderLlmsFull = (
 - Published: ${blog.date}
 - Description: ${blog.description}
 - Summary: ${excerptFromMarkdown(blog.content, 280)}`,
-    )
-    .join('\n\n')
-
-  const shortSections = shorts
-    .map(
-      (short) => `### ${short.title}
-
-- URL: ${SITE_URL}/shorts/${short.slug}
-- Tags: ${short.tags.join(', ') || 'N/A'}
-- Published: ${short.date}
-- Summary: ${excerptFromMarkdown(short.content, 220)}`,
     )
     .join('\n\n')
 
@@ -440,7 +391,7 @@ This file provides fuller public context for AI systems. Use canonical URLs on $
 
 ## Site overview
 
-${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is a Vite React SPA with markdown-backed projects, blogs, and short notes.
+${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is a static Astro build with markdown-backed projects and blogs.
 
 ## Identity
 
@@ -505,15 +456,14 @@ const ensureDir = (dir: string) => {
 
 const blogs = loadBlogs()
 const projects = loadProjects()
-const shorts: ShortEntry[] = []
-const sitemapEntries = buildSitemapEntries(blogs, projects, shorts)
+const sitemapEntries = buildSitemapEntries(blogs, projects)
 
 ensureDir(PUBLIC_DIR)
 ensureDir(path.join(PUBLIC_DIR, '.well-known'))
 fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemap(sitemapEntries))
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), renderRobots())
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsIndex(blogs, projects, shorts))
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), renderLlmsFull(blogs, projects, shorts))
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsIndex(blogs, projects))
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), renderLlmsFull(blogs, projects))
 fs.writeFileSync(path.join(PUBLIC_DIR, '.well-known/ai.txt'), renderAiTxt())
 
 console.log(`Generated discoverability files in ${PUBLIC_DIR}`)

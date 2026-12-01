@@ -31,19 +31,18 @@ Astro generates the homepage and compatibility route HTML at build time. Unmigra
 ```
 personal-web-2025/
 ├── src/astro/layouts/Document.astro   # shared head and metadata
-├── scripts/seo-render.ts              # metadata and static legacy fallback
+├── scripts/seo-render.ts              # metadata and JSON-LD rendering
 ├── scripts/seo-data.ts                # published route inventory
-├── scripts/finalize-static.ts         # HTML aliases and redirects
+├── scripts/finalize-static.ts         # HTML alias copies
 ├── scripts/generate-discoverability.ts
 ├── src/lib/seo.ts                     # canonical facts and JSON-LD builders
-├── src/hooks/usePageMeta.ts           # client-side route metadata
+├── wrangler.jsonc                     # Cloudflare asset routing and 404 handling
 └── public/
     ├── robots.txt
     ├── sitemap.xml                    # generated
     ├── llms.txt                       # generated
     ├── llms-full.txt                  # generated
     ├── site.webmanifest
-    ├── _redirects
     ├── favicon.svg
     ├── icon.svg
     └── .well-known/ai.txt
@@ -55,9 +54,9 @@ Astro copies `public/` into `dist/` on build. Canonical site URL: `https://naufa
 
 ### 1. Baseline SEO (Astro + route metadata)
 
-- [ ] `Document.astro` emits title, description, canonical, robots, OG/Twitter, manifest and JSON-LD; homepage content and legacy fallback are present without JavaScript
-- [ ] Static routes appear in `scripts/seo-data.ts` and match `src/lib/seo.ts` on legacy pages
-- [ ] Detail pages call `usePageMeta()` with title, description, canonical path, and JSON-LD where appropriate
+- [ ] `Document.astro` emits title, description, canonical, robots, OG/Twitter, manifest and JSON-LD; page content is present without JavaScript
+- [ ] Static routes appear in `scripts/seo-data.ts` and match `src/lib/seo.ts`
+- [ ] Detail pages pass their `SeoRoute` to `Document.astro` so title, description, canonical path and JSON-LD stay build-time
 
 ### 2. Generated crawler files
 
@@ -70,7 +69,7 @@ bun run generate:discoverability
 Then verify:
 
 - [ ] New public route appears in `public/sitemap.xml`
-- [ ] New blog/project/short appears in generated LLM files when indexable
+- [ ] New blog/project appears in generated LLM files when indexable
 - [ ] Draft or placeholder content stays excluded
 
 Generation rules:
@@ -84,7 +83,7 @@ Generation rules:
 - [ ] `robots.txt` allows public crawling and references the sitemap
 - [ ] `.well-known/ai.txt` states public AI usage scope and citation preference
 - [ ] `site.webmanifest` stays valid JSON
-- [ ] `dist/_redirects` maps HTML aliases to canonical routes and unknown paths to a 404; it must not rewrite every path to the homepage
+- [ ] `wrangler.jsonc` keeps `not_found_handling: "404-page"` and `html_handling: "drop-trailing-slash"`; there is no SPA fallback and no `_redirects` manifest
 
 ### 4. Copy consistency
 
@@ -114,10 +113,10 @@ Submit the sitemap in Google Search Console.
 
 ## Migration-specific gotchas
 
-1. **Preserve static content:** compatibility pages include readable fallback HTML before React loads. The native homepage never mounts React.
-2. **Metadata belongs in initial HTML:** retain canonical, social tags and JSON-LD for every published URL; client hooks alone are insufficient.
+1. **Preserve static content:** every page is static Astro HTML; no route hydrates React.
+2. **Metadata belongs in initial HTML:** retain canonical, social tags and JSON-LD for every published URL; client scripts alone are insufficient.
 3. **Rebuild after adding markdown:** `bun run build` generates discoverability, route HTML and aliases. Run `bun run test:migration` afterward.
-4. **No homepage catch-all:** unknown paths use `404.html`; the `.html` aliases redirect to their canonical route on Netlify.
+4. **No homepage catch-all:** unknown paths use `404.html`; the `.html` aliases resolve to their canonical route through `html_handling: drop-trailing-slash` in `wrangler.jsonc`.
 5. **Deployment is separate:** local verification does not establish live hosting behavior.
 
 ## When to extend
@@ -125,7 +124,7 @@ Submit the sitemap in Google Search Console.
 | Change | Update |
 |--------|--------|
 | New static route | Add to `scripts/seo-data.ts`; keep legacy metadata aligned; regenerate and verify route HTML |
-| New blog/project/short markdown | Regenerate discoverability files |
+| New blog/project markdown | Regenerate discoverability files |
 | Product positioning change | Sync `scripts/seo-data.ts`, `src/lib/seo.ts`, and generated LLM files |
 | New AI crawler | Add `User-agent` allow rule in `robots.txt` |
 | Stricter AI policy | Update `.well-known/ai.txt` and cross-links in `llms.txt` |

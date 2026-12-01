@@ -6,7 +6,7 @@ This file provides fuller public context for AI systems. Use canonical URLs on h
 
 ## Site overview
 
-Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is a Vite React SPA with markdown-backed projects, blogs, and short notes.
+Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is a static Astro build with markdown-backed projects and blogs.
 
 ## Identity
 

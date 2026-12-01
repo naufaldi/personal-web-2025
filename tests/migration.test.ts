@@ -1,5 +1,6 @@
 import { mentorSpeakerEngagements } from '../src/data/mentorSpeaker'
 import { describe, expect, test } from 'bun:test'
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { buildSeoRoutes } from '../scripts/seo-data'
 import { renderSeoBlock } from '../scripts/seo-render'
@@ -158,7 +159,7 @@ describe('Astro static migration contract', () => {
     expect(html).not.toContain('<script>alert(1)')
   })
 
-  test('404 and crawler files remain static and the SPA rewrite is gone', async () => {
+  test('404 and crawler files remain static and no SPA fallback is emitted', async () => {
     const missing = await readFile('dist/404.html', 'utf8')
     expect(missing).toContain('noindex, nofollow')
     const body = missing.slice(missing.indexOf('<body'))
@@ -168,15 +169,14 @@ describe('Astro static migration contract', () => {
     expect(missing).toMatch(/<main id="not-found"[^>]*tabindex="-1"/)
     expect(missing).toContain('Home')
     expect(missing).toContain('href="/projects"')
-    const redirects = await readFile('dist/_redirects', 'utf8')
-    expect(redirects).not.toContain('/index.html   200')
-    expect(redirects).toContain('/projects.html /projects 301')
-    expect(redirects).not.toContain('/* /404.html 404')
+    // Cloudflare Workers static assets own redirects and 404s via wrangler.jsonc.
+    expect(existsSync('dist/_redirects')).toBe(false)
     for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '.well-known/ai.txt', 'site.webmanifest']) {
       expect((await readFile(`dist/${file}`, 'utf8')).length).toBeGreaterThan(0)
     }
     const sitemap = await readFile('dist/sitemap.xml', 'utf8')
     for (const route of routes) expect(sitemap).toContain(`<loc>${route.canonicalUrl}</loc>`)
     expect(sitemap).not.toContain('/coming-soon<')
+    expect(sitemap).not.toContain('/shorts')
   })
 })

@@ -1,6 +1,6 @@
 # Current migration status
 
-All 110 retained public routes are native Astro: seven collection/profile routes, 17 project details and 86 articles. Shorts and its ten detail URLs are retired and return 404. Source Markdown remains in the repository. React renders the homepage icon on the server only; no route mounts the old React application or loads its CSS. The sections below retain the history of each migration phase.
+All 110 retained public routes are native Astro: seven collection/profile routes, 17 project details and 86 articles. Shorts and its ten detail URLs are retired and return 404; the retired source Markdown and the React surface that rendered it are removed. No route mounts a React application, loads legacy CSS or hydrates a client island, and `@astrojs/react` is no longer installed. The sections below retain the history of each migration phase.
 
 # Collected by Faldi: 2026 migration
 
@@ -94,9 +94,9 @@ All 16 reference PNG hashes were checked against the pre-migration snapshot. No 
 
 ## Remaining work
 
-All retained routes now use native Astro. Shorts is retired. Remaining work is optional cleanup of unused React components/dependencies and verification on physical devices and the eventual hosting environment. Preserve original article/project slugs and source Markdown.
+All retained routes use native Astro. Shorts is retired and its React surface is removed. Remaining work is verification on physical devices and the live Cloudflare deployment. Preserve original article/project slugs and source Markdown.
 
-Preview is local. A later deployment must verify Netlify alias/404 rules, canonical-domain behavior and live crawler files. Host configuration and personal infrastructure were not accessed.
+Preview is local. A later deployment must verify Cloudflare `wrangler.jsonc` alias/404 behavior, canonical-domain behavior and live crawler files. Host configuration and personal infrastructure were not accessed.
 
 ## About migration, September 10
 
@@ -295,3 +295,14 @@ Pointer navigation now uses a shared 220ms outgoing scale from 1 to .96 with opa
 The shared 220ms exit, 380ms C entrance, 55ms stagger, and 600ms image hover are retained. They are the deliberate approved values recorded above after the local A/B/C motion comparison, and the audit that prompted re-examination reported perceived latency without measured dropped frames or a conflicting owner decision. Shortening shared tokens would override the selected editorial pacing without new evidence. Keyboard, history, hash, and reduced-motion paths remain immediate and are regression-tested separately.
 
 Observed comparison on the production build (25 November 2026, `/blogs` → `/projects` pointer navigation, 1440x900, 8 artifacts): the current tokens produce a 765ms C entrance span (380ms duration, staggered delays 0-385ms); a probe-injected shortened variant (250ms duration, delays capped at 100ms) compresses the span to 350ms, making the grid arrive as one fast block rather than a sequenced editorial cascade. The 600ms image hover is a single `--collection-hover` token (verified computable at 0.6s vs 0.2s when overridden); neither measurement showed dropped frames, and the shortened variants trade away the deliberate staggered pacing without a measured performance defect motivating the change. Retention stands; the comparison is recorded here so the next audit can challenge it with new evidence rather than repeat it.
+## Retired React surface and Cloudflare-only hosting, 1 December 2026
+
+Everything under `src/components`, `src/pages` and `src/hooks` was unreachable from `src/astro`, so the whole legacy client application was deleted along with `src/index.css`, `src/entry.app.tsx`, `src/data/shorts.ts`, `src/data/speaker.ts`, `src/content/shorts`, the Supabase/blog-storage/Cloudinary/TOC/Lucide helper modules in `src/lib`, `src/types/mdx.d.ts` and `components.json`. `src/vite-env.d.ts` became `src/astro/env.d.ts` holding only the Astro client reference, and `jsx: "react-jsx"` left `tsconfig.json`.
+
+`@astrojs/react` was removed from `astro.config.mjs`, so no route can hydrate a client island. Dependencies now reduce to `astro`, `@astrojs/markdown-remark`, `front-matter` and `mermaid` (loaded dynamically by `src/astro/scripts/reading.ts`), plus the Astro/Tailwind/Bun toolchain. Removed: React and React DOM, React Router, Framer Motion, the Radix and shadcn primitives, `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-react`, the CodeMirror packages, `react-markdown`, `@mdx-js/*`, all unused `remark-*`/`rehype-slug` plugins, `@supabase/supabase-js`, `cloudinary-build-url`, the Fontsource packages (fonts are self-hosted from `public/fonts`), `turndown`, `xml2js`, and the retired blog-ingestion scripts that used them. `package-lock.json` was deleted so `bun.lock` is the only lockfile.
+
+`scripts/seo-data.ts`, `scripts/generate-discoverability.ts` and `scripts/audit-interactions.ts` no longer read `src/content/shorts`; the `short` content kind and its `ShortEntry` helpers are gone, so the build cannot regenerate retired Shorts URLs. `scripts/finalize-static.ts` now only copies HTML aliases and no longer writes a Netlify `_redirects` manifest, and `public/_redirects` was deleted. Redirects and missing-page behavior come entirely from `wrangler.jsonc`.
+
+`wrangler.jsonc` keeps `not_found_handling: "404-page"` and switches `html_handling` to `drop-trailing-slash` so `/file.html` and `/folder/` redirect to the canonical slash-free URL that Astro emits with `trailingSlash: 'never'`. There is no SPA fallback. `Caddyfile`, `Dockerfile`, `docker-compose.prod.yml`, `netlify.toml` and `.dockerignore` were removed; the site deploys to Cloudflare Workers static assets.
+
+`bun run build` passes with 113 pages and 111 HTML aliases; `bun run check` reports 0 errors with the two pre-existing `mdast` deprecation hints.

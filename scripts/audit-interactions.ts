@@ -2,7 +2,7 @@ import { buildSeoRoutes } from './seo-data'
 import { mkdir } from 'node:fs/promises'
 const origin = process.env.MOTION_TEST_ORIGIN ?? 'http://127.0.0.1:4341'
 const output = 'docs/verification/interaction-audit.json'
-const { routes, shorts } = await buildSeoRoutes()
+const { routes } = await buildSeoRoutes()
 function browser(...args: string[]) {
   const proc = Bun.spawnSync(['agent-browser', '--session', 'faldi-site-audit', ...args], { stdout: 'pipe', stderr: 'pipe' })
   if (proc.exitCode) throw new Error(new TextDecoder().decode(proc.stderr))
@@ -32,7 +32,7 @@ for (const [width,height] of [[1487,1058],[390,844]]) {
     console.log(`${width} ${route.path} ${result.overflow?'OVERFLOW':'ok'} ${result.broken.length?'BROKEN IMAGE':''}`)
   }
 }
-for (const path of ['/definitely-not-a-page','/shorts', ...shorts.map(short => `/shorts/${short.slug}`)]) {
+for (const path of ['/definitely-not-a-page', '/shorts', '/shorts/ai-rule-avoid-bias']) {
   const response=await fetch(origin+path)
   const notFound = response.status === 404 && (await response.text()).includes('404')
   if (!notFound) failures++
