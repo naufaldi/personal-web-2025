@@ -24,7 +24,7 @@
   "scripts": {
     "dev": "astro dev",
     "generate:discoverability": "bun run scripts/generate-discoverability.ts",
-    "build": "bun run generate:discoverability && bun run check && astro build && bun run scripts/finalize-static.ts",
+    "build": "bun run generate:discoverability && bun run check && astro build",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
     "build:release": "bun run build && bun run scripts/stamp-release.ts",

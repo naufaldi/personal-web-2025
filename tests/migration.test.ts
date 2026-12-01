@@ -21,7 +21,7 @@ describe('Astro static migration contract', () => {
     expect(home).toContain('href="/photography"')
   })
 
-  test('every published route has static content, metadata, and matching HTML alias', async () => {
+  test('every published route has one static HTML file with its canonical metadata', async () => {
     for (const route of routes) {
       const html = route.path === '/' ? home : await readFile(`dist${route.path}/index.html`, 'utf8')
       expect(html).toContain(`href="${route.canonicalUrl}"`)
@@ -30,7 +30,7 @@ describe('Astro static migration contract', () => {
       expect(html).toContain('application/ld+json')
       if (route.path !== '/') {
         expect(html).not.toContain('<astro-island')
-        expect(await readFile(`dist${route.path}.html`, 'utf8')).toBe(html)
+        expect(await Bun.file(`dist${route.path}.html`).exists()).toBe(false)
       }
       if (route.content) expect(html).toContain('id="reading-content"')
     }

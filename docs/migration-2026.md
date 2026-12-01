@@ -306,3 +306,5 @@ Everything under `src/components`, `src/pages` and `src/hooks` was unreachable f
 `wrangler.jsonc` keeps `not_found_handling: "404-page"` and switches `html_handling` to `drop-trailing-slash` so `/file.html` and `/folder/` redirect to the canonical slash-free URL that Astro emits with `trailingSlash: 'never'`. There is no SPA fallback. `Caddyfile`, `Dockerfile`, `docker-compose.prod.yml`, `netlify.toml` and `.dockerignore` were removed; the site deploys to Cloudflare Workers static assets.
 
 `bun run build` passes with 113 pages and 111 HTML aliases; `bun run check` reports 0 errors with the two pre-existing `mdast` deprecation hints.
+
+The Cloudflare-only follow-up removed the copied `.html` files. They caused Wrangler to serve `/path/index.html` directly even in slashless mode. With only Astro's directory index, Wrangler redirects `/path/`, `/path.html`, and `/path/index.html` to `/path` without losing the query string.
