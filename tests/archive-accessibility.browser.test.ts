@@ -179,3 +179,14 @@ test('homepage artifact count is derived from the rendered collection', () => {
   expect(new Set(result.totals).size).toBe(1)
   expect(Number(result.totals[0])).toBe(result.count)
 })
+
+test('wrapped code does not add a redundant tab stop on narrow screens', () => {
+  browser('set', 'viewport', '390', '844')
+  open('/blogs/from-fetcher-function-to-custom-hook-a-practical-guide-with-react-query')
+  const sample = "document.querySelector('.reading-prose pre')"
+  expect(evaluate<boolean>(`${sample}.scrollWidth === ${sample}.clientWidth`)).toBe(true)
+  evaluate(`document.querySelector('.reading-prose .copy-code').focus()`)
+  browser('press', 'Tab')
+  expect(evaluate<boolean>(`${sample} === document.activeElement`)).toBe(false)
+  expect(evaluate<string | null>(`${sample}.getAttribute('aria-label')`)).toBeNull()
+})
