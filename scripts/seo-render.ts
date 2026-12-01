@@ -2,7 +2,7 @@ import { createJsonLdForRoute, siteMetadata } from './seo-data'
 import { absoluteImageUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
 
-const escapeHtml = (value: string) =>
+export const escapeHtml = (value: string) =>
   value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

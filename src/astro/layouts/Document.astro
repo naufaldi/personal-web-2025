@@ -3,7 +3,7 @@ import '../styles/states.css'
 import '@/astro/styles/viewport.css'
 import '@/astro/styles/collection-motion.css'
 import PageMotion from '../components/PageMotion.astro'
-import type { SeoRoute } from '@/lib/seo'
+import { SITE_URL, type SeoRoute } from '@/lib/seo'
 import { renderSeoBlock } from '../../../scripts/seo-render'
 interface Props { route: SeoRoute; collection?: boolean }
 const { route, collection = false } = Astro.props
@@ -16,6 +16,7 @@ const { route, collection = false } = Astro.props
     <Fragment set:html={renderSeoBlock(route)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="application/rss+xml" href={`${SITE_URL}/rss.xml`} title="Faldi Writing" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Faldi LLM context" />
     <meta name="theme-color" content={collection ? '#F5F3ED' : '#020817'} />
     {collection && <link rel="preload" href="/fonts/archivo-black-latin-400.woff2" as="font" type="font/woff2" crossorigin />}
