@@ -1,7 +1,7 @@
 .projects-board .archive-title { font-size: clamp(80px,11vw,168px); }
 .projects-board .archive-margin { grid-area: 9 / 1 / 15 / 2; }
 .projects-board .project-artifact-1 { grid-area: 5 / 3 / 23 / 9; margin: 0 24px 0 24px; z-index: 2; }
-.projects-board .project-artifact-1 .archive-paper { background: var(--color-ink); color: var(--color-paper); min-height: 430px; padding: 36px; }
+.projects-board .project-artifact-1 .archive-paper { background: var(--color-text); color: var(--color-page); min-height: 430px; padding: 36px; }
 .projects-board .project-artifact-1 h2 { font-size: clamp(36px,5vw,72px); }
 .projects-board .project-artifact-2 { grid-area: 1 / 9 / 11 / 13; margin-left: 32px; }
 .projects-board .project-artifact-2 .media-frame { aspect-ratio: 2.2; }

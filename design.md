@@ -2,7 +2,21 @@
 
 > One personal collection, composed with type, imagery and space.
 
-**Theme:** warm-light only. **Implementation target:** Astro + Tailwind CSS v4, homepage first. This document defines the agreed visual tokens and shared UI rules. The homepage and migrated collection pages now use these tokens; unmigrated React pages retain their existing styling.
+**Theme:** light only, paper white. **Implementation target:** Astro + Tailwind CSS v4, homepage first.
+
+The style shared with Faldi's other projects (colors, the accent, status colors, type scale, spacing, radius, buttons, forms, header, footer, focus, motion, landing order, social card, metadata) is in [docs/style/ui.md](docs/style/ui.md), with `code.md`, `writing.md` and `git.md` beside it. That folder ships unchanged in every repo and wins where it disagrees with this file. This file keeps only what is specific to naufaldi.com: the collection composition, photography, collection motion and the decision log below. The token tables here describe this site's current implementation of those shared values.
+
+## Decisions
+
+- 2026-12-01, shared style. Wrote `docs/style/` as the one house style for Faldi's projects, modelled on zakiego/lumbung's method (one shared file set, a per-repo site contract and this decision log) but light only. naufaldi.com first; other repos copy it later. Site specifics are in `docs/site-contract.md`.
+- 2026-12-01, accent. Replaced vermilion `#C43D28` with ink blue `oklch(0.5 0.13 255)` (`#2863AB`) and renamed `--color-vermilion` to the role `--color-accent`. Faldi's pick after seeing vermilion on the live "01 / 07" caption numbers: red-orange reads as error. Blue at H 255 is the complement of the warm paper and muted ink (H 85 to 92), the only hue family that is not a status color (red, amber, green) or the AI-product indigo/violet look (H 270+). Chroma 0.13 keeps it a pen ink instead of link blue `#0000EE`, and it echoes the blue shirt in the homepage portrait. 5.47:1 on paper, 5.47:1 for paper text on it (selection). Rejected: vermilion (reads as error), teal (too close to success), indigo and violet (AI-product look), ink only (loses the one mark the collage uses to point). Added `--color-error` `oklch(0.53 0.19 25)` (`#C2272D`), 5.23:1, always with an icon or words. Buttons and filled controls stay ink.
+- 2026-12-01, paper ramp. Neutrals are now one ramp, paper-50 to paper-900 on H 91.5 and C 0.008 with even 0.088 L steps (Faldi's request, modelled on his H 89 reference). The page `#F5F3ED` stays paper-50 because its hue is within 3° of the reference, so the canvas does not shift. Roles: page 50, surface 100, hairline 200, control line 500, muted 700, ink 900. Ink moved from `#111111` to paper-900 `#262521` because it carries the paper hue and still clears 13.82:1; muted moved from `#4B4842` to `#54524E` (7.03:1). The `color-mix` note tint and the inline-code `#eae7df` became `--color-surface`.
+- 2026-12-01, paper ramp revised. paper-50 changed from `#F5F3ED` to `#F3F1EC` because the old page read too warm (Faldi). The whole ramp now uses his reference values exactly, on C 0.007 and H 89: 50 `#F3F1EC` (page), 100 `#EDEBE6` (surface), 200 `#D9D7D2`, 300 `#BFBDB9`, 400 `#A3A19D`, 500 `#888681`, 600 `#6D6C67`, 700 `#54524E`, 800 `#3C3A36`, 900 `#252420` (ink). Roles unchanged. On the new page: ink 13.76:1, muted 6.91:1 (AA, was AAA), accent 5.37:1, error 5.14:1, success 5.02:1, warning 5.48:1; on the surface the lowest is success at 4.76:1, so no accent or status L had to move. This supersedes the H 91.5 ramp in the entry above.
+- 2026-12-01, paper white. The page went `#F5F3ED` → `#F3F1EC` → paper white `oklch(0.985 0.002 95)` (`#FAFAF9`), because both earlier papers read too warm (Faldi). It also has to serve rakit-labs.com, whose palette brief says "no warm paper/beige". The ramp is one hue (H 95, C 0.002–0.003): 100 `#F1F0EE` surface, 200 `#E5E4E2` hairline, 500 `#848381` control line, 700 `#4A4947` muted, 900 `#161614` ink, with even L steps from 200 to 900. On the page: ink 17.35:1, muted 8.61:1, accent 5.81:1, error 5.55:1, success 5.42:1, warning 5.93:1; on the surface the lowest is success at 4.97:1, so no accent or status L moved. Rakit Labs' cobalt `#2747F5` (6.08:1) is the one approved alternate accent. This supersedes the two ramp entries above.
+- 2026-12-01, docs layout. `docs/style/` holds only `ui.md`, `code.md`, `writing.md` and `git.md`, like zakiego/kandang. `ui.md` is one stack-neutral file (values, not token names) split into signature and free-per-product parts, with an "Apply it in your stack" section for CSS, Tailwind, Svelte and Flutter. A token compiler was tried and dropped: each repo maps the values into its own tokens, and this site keeps its hand-written `@theme`. Writing is English everywhere; existing Indonesian posts stay.
+- 2026-12-01, APCA floor. emil-color requires |Lc| 75 for 14–16px text, and the accent marks 14px mono numbers. On paper white the accent measured Lc 76.9 on page but 71.0 on surface, and error, success, warning and cobalt also fell under 75 on surface. Each moved in L only (H kept, C clamped to gamut) to the highest L clearing Lc 75 on surface: accent `oklch(0.5 0.13 255)` → `oklch(0.465 0.13 255)` `#1C59A0` (Lc 80.9 / 75.1), error → `oklch(0.466 0.188 25)` `#AA021A`, success → `oklch(0.45 0.113 150)` `#156631`, warning → `oklch(0.468 0.101 64.5)` `#804C0A`, cobalt `#2747F5` → `#213BEA`. Muted text already passed (87.6 / 81.8). Disabled buttons moved from a line fill (Lc 74.8) to a surface fill (81.8).
+- 2026-12-01, exception: the header has 7 navigation items, over the shared limit of 4, because the site is a set of collections and each needs a direct link.
+- 2026-12-01, known gaps against the shared style, to fix in a later change: the header has no 1px line under it, there is no shared footer row yet, and page titles use "Page – Faldi" instead of "Page · Faldi".
 
 ## Sources and responsibilities
 
@@ -14,13 +28,17 @@ The section format follows the supplied [Refero style reference](https://styles.
 
 | Name | Value | Token | Role |
 | --- | --- | --- | --- |
-| Paper | `#F5F3ED` | `--color-paper` | Canvas and expanded reading surface |
-| Ink | `#111111` | `--color-ink` | Main text, controls and focus rings |
-| Secondary ink | `#4B4842` | `--color-ink-muted` | Captions and secondary text |
-| Vermilion | `#C43D28` | `--color-vermilion` | Sparse selection marks and emphasis |
-| Hairline | `#D7D2C8` | `--color-hairline` | Decorative separators only |
+| Paper ramp | `paper-50` … `paper-900`, `oklch(L 0.003 95)` | `--color-paper-*` | Primitives only; see `docs/style/ui.md` |
+| Page | paper-50 `#FAFAF9` | `--color-page` | Canvas and reading surface |
+| Surface | paper-100 `#F1F0EE` | `--color-surface` | Note paper, inline code |
+| Hairline | paper-200 `#E5E4E2` | `--color-line` | Decorative separators only |
+| Control line | paper-500 `#848381` | `--color-line-control` | Input and control borders (3.63:1) |
+| Secondary ink | paper-700 `#4A4947` | `--color-text-muted` | Captions and secondary text |
+| Ink | paper-900 `#161614` | `--color-text` | Main text, controls and focus rings |
+| Ink blue (accent) | `oklch(0.465 0.13 255)` = `#1C59A0` | `--color-accent` | Sparse marks: caption numbers, current nav and filter underline, hover color, selection, blockquote border, TOC current item |
+| Error | `oklch(0.466 0.188 25)` = `#AA021A` | `--color-error` | Status only, always with an icon or words |
 
-Against paper, calculated contrast is 17.02:1 for ink, 8.21:1 for secondary ink and 4.68:1 for vermilion. These meet normal-text AA; still verify rendered states and text over imagery. Hairline contrast is 1.36:1: never use it as the sole visual boundary identifying a control. Use secondary ink for necessary input boundaries. Selection needs an underline, shape or text state in addition to color.
+Against the page: ink 17.35:1, secondary ink 8.61:1, accent 6.73:1 / APCA Lc 80.9 (75.1 on surface; page text on it for `::selection` 6.73:1), error 7.36:1 / Lc 81.1, control line 3.63:1, hairline 1.22:1. Hairline is never the sole boundary of a control; use the control line. Selection needs an underline, shape or text state in addition to color.
 
 ## Tokens: typography
 
@@ -96,9 +114,9 @@ Reserve image dimensions, provide responsive sources and meaningful alt text, lo
 
 | Component | Shared styling and behavior |
 | --- | --- |
-| Navigation | Transparent on paper; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has a vermilion underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. |
+| Navigation | Transparent on paper; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has an accent underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. |
 | Artifact and caption | Flat image, `rounded-artifact`, caption 8px below in `font-mono text-caption`; homepage artifacts are single anchors with a primary section caption and one unique destination |
-| Archive filter | Bare text, 44px hit area, slash separators decorative; selected item has vermilion underline and `aria-pressed`; focus remains on activation |
+| Archive filter | Bare text, 44px hit area, slash separators decorative; selected item has an accent underline and `aria-pressed`; focus remains on activation |
 | Search | Visible label, ink text, secondary-ink boundary, `rounded-control`; clear/reset and honest empty results |
 | Archive index | Alternate readable view of local collection data; homepage has no alternate index or filters, and `/#index` anchors to the collage |
 | Expansion controls | Clear Close/Back text, 44px target; Photography uses a named native dialog with contained focus, uncropped images and stationary background; homepage artifacts navigate directly; archives use inline `aria-expanded` disclosures; Escape restores focus |
@@ -133,11 +151,16 @@ This is the single token definition example for later implementation, following 
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #F5F3ED;
-  --color-ink: #111111;
-  --color-ink-muted: #4B4842;
-  --color-vermilion: #C43D28;
-  --color-hairline: #D7D2C8;
+  --color-paper-50: oklch(0.985 0.002 95);
+  /* paper-100 … paper-900: oklch(L 0.003 95), L 0.955, 0.92, then 0.103 lower per step to 0.2; see docs/style/ui.md */
+  --color-page: var(--color-paper-50);
+  --color-surface: var(--color-paper-100);
+  --color-line: var(--color-paper-200);
+  --color-line-control: var(--color-paper-500);
+  --color-text-muted: var(--color-paper-700);
+  --color-text: var(--color-paper-900);
+  --color-accent: oklch(0.465 0.13 255);
+  --color-error: oklch(0.466 0.188 25);
 
   --font-display: "Archivo Black", "Arial Black", sans-serif;
   --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -222,7 +245,7 @@ This is the single token definition example for later implementation, following 
 }
 ```
 
-Examples: `bg-paper text-ink`, `font-display text-display`, `font-body text-reading-title`, `font-mono text-caption`, `rounded-artifact`, `rounded-control`. Apply layout properties via Tailwind custom-property utilities, such as `max-w-(--layout-collection-max)` and `px-(--layout-gutter)`. The wrapper class declares variables; it does not build the page or wire interactions. Preserve existing font aliases on unmigrated layouts if a shared theme declaration would otherwise change their rendering.
+Examples: `bg-page text-ink`, `font-display text-display`, `font-body text-reading-title`, `font-mono text-caption`, `rounded-artifact`, `rounded-control`. Apply layout properties via Tailwind custom-property utilities, such as `max-w-(--layout-collection-max)` and `px-(--layout-gutter)`. The wrapper class declares variables; it does not build the page or wire interactions. Preserve existing font aliases on unmigrated layouts if a shared theme declaration would otherwise change their rendering.
 
 ## Do and avoid
 

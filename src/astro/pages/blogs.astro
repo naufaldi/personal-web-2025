@@ -39,7 +39,7 @@ const board = slots.map(({ id, ...slot }) => {
           <p class="writing-meta font-mono text-caption">{meta.map((unit, index) => <>{index > 0 && ' / '}<span>{unit}</span></>)}</p>
           <h2>{entry.title}</h2>
           {entry.description && <p class="writing-excerpt text-body">{entry.description}</p>}
-          <span class="editorial-link font-mono text-nav">Read essay <span class="text-vermilion" aria-hidden="true">↗</span></span>
+          <span class="editorial-link font-mono text-nav">Read essay <span class="text-accent" aria-hidden="true">↗</span></span>
         </div>
       </a>
     })}

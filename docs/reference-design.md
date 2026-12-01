@@ -43,7 +43,7 @@ Use [Astro detail route](../src/astro/pages/[...path].astro) as the route baseli
 
 ### Visible site navigation
 
-The shared header now reserves a second, left-aligned row for Projects, Blog, Events & Community, Books, Manhwa and About, beneath identity and Contact. These ordinary links remain available across homepage, archives, reading pages and 404, including without scripts. Mobile wraps the links in normal flow. Blog points to `/blogs` and Events & Community to `/speaker`; editorial page titles remain unchanged. The current section uses the design system's vermilion underline. Collection filters and Open index keep their existing behavior.
+The shared header now reserves a second, left-aligned row for Projects, Blog, Events & Community, Books, Manhwa and About, beneath identity and Contact. These ordinary links remain available across homepage, archives, reading pages and 404, including without scripts. Mobile wraps the links in normal flow. Blog points to `/blogs` and Events & Community to `/speaker`; editorial page titles remain unchanged. The current section uses the design system's accent underline (ink blue). Collection filters and Open index keep their existing behavior.
 
 This navigation amendment supersedes the minimal About/Contact header in the reference images. Preserve all original reference PNGs, imagery, crops, typography and relative artifact placement; the additional header height moves each composition down without rearranging it.
 

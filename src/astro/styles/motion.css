@@ -10,7 +10,7 @@ html[data-collection-arrival=pointer]::view-transition-new(root) { animation: no
 ::view-transition { pointer-events: none; }
 @keyframes page-out { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.96); } }
 @keyframes page-in { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
-html { background: #f5f3ed; }
+html { background: var(--color-page); }
 html[data-input=pointer] :is(button, .editorial-link) { transition: transform 140ms var(--motion-ease); }
 html[data-input=pointer] :is(button, .editorial-link):active { transform: scale(.98); transition-duration: 100ms; }
 html[data-input=keyboard] :is(button, .editorial-link) { transition: none; transform: none; }

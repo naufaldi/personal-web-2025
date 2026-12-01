@@ -15,7 +15,7 @@
   html[data-collection-site] [data-editorial] > main > [data-empty] { order: 2; }
   html[data-collection-site] [data-editorial] > main > [data-directory] { order: 3; }
   html[data-collection-site] [data-editorial] > main > [data-editorial-status] { order: 4; }
-  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: 0; z-index: 10; background: var(--color-paper); }
+  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: 0; z-index: 10; background: var(--color-page); }
   html[data-collection-site] .editorial-controls { padding-block: 8px; gap: 8px 24px; }
   html[data-collection-site] :is(.archive-filters, .community-filters) { gap: 0 20px; }
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board):not(.is-filtered) {
@@ -181,7 +181,7 @@
   html[data-collection-site] details::details-content { content-visibility: visible; }
   html[data-collection-site] details > :not(summary) { display: block !important; }
   html[data-collection-site] :is(.artifact-face, .media-frame) { transform: none !important; }
-  html[data-collection-site] .collection-layout a { color: var(--color-ink); }
+  html[data-collection-site] .collection-layout a { color: var(--color-text); }
 
   html[data-collection-site] .reading-toc { position: static; max-height: none; overflow: visible; }
 }

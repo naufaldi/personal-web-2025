@@ -2,7 +2,7 @@
 
 Use these images alongside [root design.md](../../design.md) and the [selected design rationale](../reference-design.md). The homepage is the visual anchor; the revised page and detail mockups carry the same composition into other routes.
 
-One cohesive collection composition per archive page: unequal artifact sizes, overlapping large type, warm paper, near-black and sparse vermilion. Detail states retain that identity while allowing readable full content.
+One cohesive collection composition per archive page: unequal artifact sizes, overlapping large type, warm paper, near-black and a sparse ink-blue accent. Detail states retain that identity while allowing readable full content.
 
 These are visual implementation references, not production assets. Replace mockup photos, screenshots, quotes, names, dates and copy with authentic material. The user subsequently approved separate watercolor project covers where no usable screenshot exists; those are labeled conceptual illustrations. Do not use the whole mockup as a website background or treat its pictured controls as implemented behavior. Mobile reflow and interaction still require implementation and verification.
 
