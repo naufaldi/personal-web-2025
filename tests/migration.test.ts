@@ -190,6 +190,16 @@ describe('Astro static migration contract', () => {
     expect(mixed).toMatch(/<article id="reading-content"[^>]* lang="id"/)
   })
 
+  test('the compiler article ships both diagrams and their plain-text fallback in static HTML', async () => {
+    const html = await readFile('dist/blogs/compiler-vs-transpiler/index.html', 'utf8')
+    for (const [diagram, label] of [['compiler-flow', 'Go, C or Rust'], ['transpiler-flow', 'Babel or TypeScript']]) {
+      expect(html).toContain(`src="/images/blog/${diagram}.svg"`)
+      expect(html).toContain(`alt="${label}`)
+      expect(await Bun.file(`dist/images/blog/${diagram}.svg`).exists()).toBe(true)
+    }
+    expect(html.match(/<code class="language-mermaid">flowchart LR/g)).toHaveLength(2)
+  })
+
   test('JSON-LD cannot terminate its script element with content text', () => {
     const html = renderSeoBlock({ ...routes[0], title: '</script><script>alert(1)</script>' })
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
