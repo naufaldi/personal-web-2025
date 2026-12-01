@@ -6,8 +6,10 @@ export const SITE_FULL_NAME = 'Naufaldi Rafif Satriya'
 export const SITE_TAGLINE = siteConfig.tagline
 export const SITE_DESCRIPTION =
   'Personal portfolio of Naufaldi Rafif Satriya — software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.'
-export const DEFAULT_OG_IMAGE =
+const PORTRAIT_IMAGE =
   'https://res.cloudinary.com/cynux/image/upload/v1762848965/portfolio-2025/avatar.jpg'
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/share-card.jpg`
+export const DEFAULT_OG_IMAGE_ALT = 'Group photo of Naufaldi and others gathered around a table'
 export const TWITTER_HANDLE = '@f2aldi'
 export const THEME_COLOR = '#020817'
 
@@ -98,7 +100,7 @@ export const buildPersonJsonLd = (): Record<string, unknown> => ({
   url: SITE_URL,
   jobTitle: SITE_TAGLINE,
   description: siteConfig.bio,
-  image: DEFAULT_OG_IMAGE,
+  image: PORTRAIT_IMAGE,
   sameAs: [
     siteConfig.socialLinks.github,
     siteConfig.socialLinks.twitter,

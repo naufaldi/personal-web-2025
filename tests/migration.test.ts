@@ -36,6 +36,23 @@ describe('Astro static migration contract', () => {
     }
   })
 
+  test('social cards use the compact default without replacing an article image', async () => {
+    const writing = await readFile('dist/blogs/index.html', 'utf8')
+    const article = await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8')
+    for (const html of [home, writing]) {
+      expect(html).toContain('<meta property="og:image" content="https://naufaldi.com/share-card.jpg"')
+      expect(html).toContain('<meta name="twitter:image" content="https://naufaldi.com/share-card.jpg"')
+      expect(html).toContain('<meta property="og:image:alt" content="Group photo of Naufaldi and others gathered around a table"')
+      expect(html).toContain('<meta name="twitter:image:alt" content="Group photo of Naufaldi and others gathered around a table"')
+    }
+    const image = article.match(/<meta property="og:image" content="([^"]+)"/)?.[1]
+    expect(image).toStartWith('https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?')
+    expect(article).toContain(`<meta name="twitter:image" content="${image}"`)
+    expect(article).toContain('<meta property="og:image:alt" content="Harus ya, mahir menuliskan kode?')
+    expect(article).toContain('<meta name="twitter:image:alt" content="Harus ya, mahir menuliskan kode?')
+    expect(Bun.file('dist/share-card.jpg').size).toBeLessThan(Bun.file('dist/image-2.jpg').size / 10)
+  })
+
   test('native inner pages preserve career and engagement records without hydration', async () => {
     const about = await readFile('dist/about/index.html', 'utf8')
     const experience = await readFile('dist/experience/index.html', 'utf8')
