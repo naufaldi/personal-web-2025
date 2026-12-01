@@ -1,6 +1,7 @@
 ---
 title: "Outline Blue dan Aksesibilitas pada Chakra UI"
 slug: outline-blue-dan-aksesibilitas-pada-chakra-ui
+language: id
 description: "Pernah tidak, teman-teman saat pergi berkunjung ke setiap website yang menggunakan Chakra UI terdapat sebuah kesamaan? Seperti ini misalnya"
 category: "Technical writer"
 author:

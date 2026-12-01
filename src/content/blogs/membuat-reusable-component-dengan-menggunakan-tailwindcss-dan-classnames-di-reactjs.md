@@ -1,6 +1,7 @@
 ---
 title: "Membuat Reusable Component dengan Menggunakan TailwindCSS dan Classnames di ReactJS"
 slug: membuat-reusable-component-dengan-menggunakan-tailwindcss-dan-classnames-di-reactjs
+language: id
 description: "Sering kali, ketika kita mengerjakan sebuah website maka kita akan mendapati banyak sekali komponen komponen yang sering sekali untuk digunakan. Misalnya kompon"
 category: "Technical writer"
 author:

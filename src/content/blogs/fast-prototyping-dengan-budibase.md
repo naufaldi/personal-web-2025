@@ -1,6 +1,7 @@
 ---
 title: "Fast Prototyping Dengan Budibase"
 slug: fast-prototyping-dengan-budibase
+language: id
 description: "Budibase merupakan sebuah platform low code yang memiliki Goal untuk membuat sebuah internal tools yang bisa digunakan hanya dengan drag and drop dan sedikit pe"
 category: "Technical writer"
 author:

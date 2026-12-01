@@ -1,6 +1,7 @@
 ---
 title: "NVM untuk Manajemen Node Version"
 slug: nvm-untuk-manajemen-node-version
+language: id
 description: "Saat kita bekerja diperusahaan yang cukup besar, besar dalam artian memiliki banyak Web Apps yang dimaintenance, memiliki banyak legacy kode / Web Apps yang per"
 category: "Technical writer"
 author:

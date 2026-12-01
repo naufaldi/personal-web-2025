@@ -1,6 +1,7 @@
 ---
 title: "List Kumpulan Tailwind UI Kit dan Tailwind UI Block"
 slug: list-kumpulan-tailwind-ui-kit-dan-tailwind-ui-block
+language: id
 description: "Ada kalanya, tanpa dengan kita membutuhkan referensi komponen komponen yang digunakan. Ada kalanya pula, dengan desain pun kita memerlukan referensi untuk membu"
 category: "Technical writer"
 author:

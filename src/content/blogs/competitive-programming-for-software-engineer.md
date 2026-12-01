@@ -1,6 +1,8 @@
 ---
 title: "Competitive Programming for Software Engineer"
 slug: competitive-programming-for-software-engineer
+language: id
+titleLanguage: en
 description: "Sebuah Tweet cukup menarik muncul diberanda Twitter, salah satu akun menfess terkenal terkait pemrograman @codingfess mendapatkan sebuah Tweet isinya kurang leb"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Membuat Reusable Component dengan twin.macro, NextJS dan Emotion Bag 1"
 slug: membuat-reusable-component-dengan-twin-macro-nextjs-dan-emotion-bag-1
+language: id
 description: "Salah satu alasan, kenapa saya menggunakan [twin.macro](https://github.com/ben-rogerson/twin.macro?ref=blog.naufaldi.com) dan [Emotion](https://emotion.sh/docs/int"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Menulis untuk Membuat Sejarah"
 slug: menulis-untuk-membuat-sejarah
+language: id
 description: "Sejak zaman SMA, saya sangat menyukai menulis. Bahkan saat itu saya memiliki 3 blog untuk bisa mengekspresikan emosi, kata-kata, cerita bagaimana progressku seb"
 category: "Technical writer"
 author:

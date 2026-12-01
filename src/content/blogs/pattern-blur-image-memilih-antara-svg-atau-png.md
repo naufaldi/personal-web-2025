@@ -1,6 +1,7 @@
 ---
 title: "Pattern Blur Image, memilih antara SVG atau PNG"
 slug: pattern-blur-image-memilih-antara-svg-atau-png
+language: id
 description: "Sebulan terakhir ini, saya mendapatkan salah satu pekerjaan untuk implementasi sebuah situs dengan desain yang memiliki banyak pattern blur. Pattern blur yang s"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Snippet Membuat Gradient Underline"
 slug: snippet-membuat-gradient-underline
+language: id
 description: "Beberapa hari kemarin, saya mendapatkan tugas untuk membuat sebuah warna gradient dari project. Project tersebut ternyata memerlukan underline namun warnanya ha"
 category: "Technical writer"
 author:

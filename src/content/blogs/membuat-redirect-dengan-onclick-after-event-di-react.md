@@ -1,6 +1,7 @@
 ---
 title: "Membuat Redirect dengan OnClick / After Event di React"
 slug: membuat-redirect-dengan-onclick-after-event-di-react
+language: id
 description: "Pernah tidak, memiliki sebuah element yang telah dibuat sedemikian rupa, ternyata saat revisi memiliki fungsi untuk berpindah halaman? atau memiliki sebuah even"
 category: "Technical writer"
 author:

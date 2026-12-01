@@ -1,6 +1,7 @@
 ---
 title: "Tantangan dan Kesulitan sebagai Frontend Dev"
 slug: tantangan-dan-kesulitan-sebagai-frontend-dev
+language: id
 description: "Setiap pekerjaan memiliki tantangan atau kesulitan yang ditemui. Tidak terkecuali seorang Frontend Developer atau Pengembang Antarmuka. Yah, istilah pengembang"
 category: "Technical writer"
 author:

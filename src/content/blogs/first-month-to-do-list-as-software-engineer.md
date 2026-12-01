@@ -1,6 +1,8 @@
 ---
 title: "First Month To Do List as Software Engineer"
 slug: first-month-to-do-list-as-software-engineer
+language: id
+titleLanguage: en
 description: "Menarik, kalau melihat problem yang dialami teman-teman di Codingfess, yaitu banyak yang merasakan saat transisi masuk perusahaan banyak sekali yang merasa meng"
 category: "My journey"
 author:

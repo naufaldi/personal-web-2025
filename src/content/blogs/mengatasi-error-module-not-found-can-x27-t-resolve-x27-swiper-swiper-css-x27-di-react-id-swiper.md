@@ -1,6 +1,7 @@
 ---
 title: "Mengatasi Error Module not found: Can&#x27;t resolve &#x27;swiper/swiper.css&#x27; di React ID Swiper"
 slug: mengatasi-error-module-not-found-can-x27-t-resolve-x27-swiper-swiper-css-x27-di-react-id-swiper
+language: id
 description: "React ID Swiper adalah salah satu library yang saya gunakan untuk membuat slideshow. Library ini saat saya membacanya sangat mudah dokumentasinya. Tautan librar"
 category: "Technical writer"
 author:

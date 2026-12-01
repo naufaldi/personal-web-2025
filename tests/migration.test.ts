@@ -171,6 +171,25 @@ describe('Astro static migration contract', () => {
     expect(home).not.toContain('href="/shorts"')
   })
 
+  test('article language applies to prose and headings without changing the site navigation language', async () => {
+    const indonesian = await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8')
+    const english = await readFile('dist/blogs/compiler-vs-transpiler/index.html', 'utf8')
+    const mixed = await readFile('dist/blogs/first-month-to-do-list-as-software-engineer/index.html', 'utf8')
+    for (const html of [indonesian, english, mixed]) {
+      expect(html).toContain('<html lang="en"')
+      expect(html).toMatch(/<nav class="reading-end [^>]+ aria-label="Reading navigation">/)
+    }
+    expect(indonesian).toContain('<h1 lang="id">Harus ya, mahir menuliskan kode?</h1>')
+    expect(indonesian).toMatch(/<article id="reading-content"[^>]* lang="id"/)
+    expect(indonesian).toMatch(/<nav aria-label="Table of contents"><a [^>]+ lang="id"/)
+    expect(indonesian).toMatch(/"@type":"BlogPosting"[^<]+"inLanguage":"id"/)
+    expect(english).not.toMatch(/<article id="reading-content"[^>]* lang=/)
+    expect(english).toContain('<h1>From TypeScript to Go: Finally Understanding Compilers vs Transpiler</h1>')
+    expect(english).toMatch(/"@type":"BlogPosting"[^<]+"inLanguage":"en"/)
+    expect(mixed).toContain('<h1 lang="en">First Month To Do List as Software Engineer</h1>')
+    expect(mixed).toMatch(/<article id="reading-content"[^>]* lang="id"/)
+  })
+
   test('JSON-LD cannot terminate its script element with content text', () => {
     const html = renderSeoBlock({ ...routes[0], title: '</script><script>alert(1)</script>' })
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

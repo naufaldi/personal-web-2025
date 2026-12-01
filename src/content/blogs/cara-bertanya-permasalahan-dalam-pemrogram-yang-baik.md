@@ -1,6 +1,7 @@
 ---
 title: "Cara Bertanya Permasalahan dalam Pemrogram yang Baik"
 slug: cara-bertanya-permasalahan-dalam-pemrogram-yang-baik
+language: id
 description: "Sering kali, kite menemukan orang menyanyakan sebuah masalah atas galat di kode program atau output program yang sedang dibangun seperti ini"
 category: "Technical writer"
 author:

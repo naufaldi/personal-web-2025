@@ -1,6 +1,7 @@
 ---
 title: "Seputar Custom Scrollbar CSS pada Firefox dan Chrome"
 slug: seputar-custom-scrollbar-css-pada-firefox-dan-chrome
+language: id
 description: "Desainer merekomendasikan untuk melakukan custom scrollbar pada salah satu desain di page. Custom scrollbar merubah tidak hanya warna scroll pada browser melain"
 category: "Technical writer"
 author:

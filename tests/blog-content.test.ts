@@ -188,7 +188,7 @@ describe('Blog markdown imported-content regressions', () => {
     const placeholder = /email[\s\u00a0]protected|\/cdn-cgi\/l\/email-protection/
     // Unrecoverable: a third party's obfuscated address inside a quoted demo `mailto:`.
     // No source evidence of the original value exists, so it stays as imported.
-    const knownUnrecoverable = ['menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js.md:210']
+    const knownUnrecoverable = ['menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js.md:211']
     const offenders = await findBlogOffenders(line => placeholder.test(line), false)
     expect(offenders.filter(entry => !knownUnrecoverable.includes(entry))).toEqual([])
   })

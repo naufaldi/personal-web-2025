@@ -1,6 +1,7 @@
 ---
 title: "Pelajaran yang Saya Dapatkan Saat Memberikan Mentorship Frontend"
 slug: pelajaran-yang-saya-dapatkan-saat-memberikan-mentorship-frontend
+language: id
 description: "![Image](https://blog.naufaldi.com/content/images/2020/10/Screen-Shot-2020-10-15-at-19.12.13.png)"
 category: "My journey"
 author:

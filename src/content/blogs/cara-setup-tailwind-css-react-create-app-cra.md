@@ -1,6 +1,7 @@
 ---
 title: "Cara Setup Tailwind CSS + React Create App (CRA)"
 slug: cara-setup-tailwind-css-react-create-app-cra
+language: id
 description: "Pada kesempatan kali ini, saya mencoba untuk membuat tutorial bagaimana setup / melakukan pengaturan agar bisa Tailwind CSS bisa berjalan dengan Create React Ap"
 category: "Technical writer"
 author:

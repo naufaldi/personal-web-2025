@@ -1,6 +1,7 @@
 ---
 title: "Harus ya, mahir menuliskan kode?"
 slug: harus-ya-mahir-menuliskan-kode
+language: id
 description: "Saya tidak memiliki data real mengenai lulusan IT yang bekerja sebagai developer dan yang tidak bekerja sebagai developer."
 category: "Technical writer"
 author:

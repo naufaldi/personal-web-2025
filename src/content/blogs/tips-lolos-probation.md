@@ -1,6 +1,7 @@
 ---
 title: "Tips Lolos Probation: Panduan Buat Kamu yang Baru Mulai Kerja"
 slug: tips-lolos-probation
+language: id
 description: "Banyak orang gagal probation bukan karena ga bisa kerja, tapi karena ga tau apa yang dinilai. Artikel ini bahas cara lolos probation dengan strategi yang jelas."
 category: "Idea"
 author:

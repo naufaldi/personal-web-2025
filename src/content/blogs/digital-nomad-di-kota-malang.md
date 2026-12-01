@@ -1,6 +1,7 @@
 ---
 title: "Digital Nomad di Kota Malang"
 slug: digital-nomad-di-kota-malang
+language: id
 description: "Malang sebagai tempat untuk para pekerja digital menghadirkan keragaman lokasi, makanan, keunggulan untuk bisa merasakan bekerja di suasa kota pelajar. Jauh dar"
 category: "My journey"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Berbagai Cara Membuat Kondisional Class Component / CSS di Emotion dan Tailwind Macro"
 slug: berbagai-cara-membuat-kondisional-class-component-css-di-emotion-dan-tailwind-macro
+language: id
 description: "twin.macro atau yang bisa kita sebut sebagai Twin's telah saya gunakan cukup lama. Seiringnya waktu pun, saya menemukan beberapa hal yang cukup menjadi _challe"
 category: "Technical writer"
 author:

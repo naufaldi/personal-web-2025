@@ -1,6 +1,7 @@
 ---
 title: "Tips Meningkatkan Produktifitas dengan Visual Studio Code"
 slug: tips-meningkatkan-produktifitas-dengan-visual-studio-code
+language: id
 description: "Siapa sih yang tidak menggunakan VS Code? Bahkan menurut survey terbaru dari stackoverflow tahun 2021 VS Code menjadi text editor yang paling banyak digunakan."
 category: "Opinions"
 author:

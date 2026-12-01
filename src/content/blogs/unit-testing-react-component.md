@@ -1,6 +1,7 @@
 ---
 title: "Unit Testing React Component"
 slug: unit-testing-react-component
+language: id
 description: "Mengutip salah satu research, bahwasannya dengan melakukan unit testing, kita akan bisa [mengurangi bug setidaknya 40% -80%.](https://www.researchgate.net/publi"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Menggunakan AOS Animation Library di NextJS"
 slug: menggunakan-aos-animation-library-di-nextjs
+language: id
 description: "Sebelumnya, saya menggunakan Framer Motion untuk membuat animation di Web Apps NextJS. Namun, belakangan ini menyadari adakalanya Framer Motion terlalu Overkill"
 category: "Technical writer"
 author:

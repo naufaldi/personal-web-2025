@@ -1,6 +1,7 @@
 ---
 title: "Cara Import SVG di NextJS"
 slug: cara-import-svg-di-nextjs
+language: id
 description: "Sebenarnya, untuk import SVG,JPG, Webp dan extension image lain, secara default sudah didukung di NextJS. Misalnya saja"
 category: "Technical writer"
 author:

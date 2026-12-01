@@ -1,6 +1,7 @@
 ---
 title: "Meningkatkan Readability pada Kode"
 slug: meningkatkan-readability-pada-kode
+language: id
 description: "Ketika berkolaborasi dengan pemrogram yang lain, kita harus bisa memahami kode yang orang lain tulis, memahami bagaimana cara kerja kode tersebut. Sehingga ada"
 category: "Technical writer"
 author:

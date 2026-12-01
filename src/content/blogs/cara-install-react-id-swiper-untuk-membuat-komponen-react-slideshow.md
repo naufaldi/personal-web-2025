@@ -1,6 +1,7 @@
 ---
 title: "Cara Install React ID Swiper untuk Membuat Komponen React Slideshow"
 slug: cara-install-react-id-swiper-untuk-membuat-komponen-react-slideshow
+language: id
 description: "Sebelumnya, saya menggunakan library React Slick untuk membuat komponen slideshow pada beberapa proyek sebelumnya. Namun, saya merasa sedikit ada masalah ketika"
 category: "Technical writer"
 author:
