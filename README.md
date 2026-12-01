@@ -22,12 +22,13 @@ Personal portfolio website of **Naufaldi Rafif Satriya** — Product Engineer & 
 
 ### Prerequisites
 
-- [Bun](https://bun.sh)
+- [Node.js 24 LTS](https://nodejs.org/) at the version in `.node-version` for Astro and Wrangler
+- [Bun](https://bun.sh) at the version in `package.json` (`packageManager`)
 
 ### Installation
 
 ```bash
-bun install
+bun install --frozen-lockfile
 ```
 
 ### Development
