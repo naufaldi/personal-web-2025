@@ -200,6 +200,21 @@ describe('Astro static migration contract', () => {
     expect(html.match(/<code class="language-mermaid">flowchart LR/g)).toHaveLength(2)
   })
 
+  test('article screenshots reserve space, defer downloads and link to full-size originals', async () => {
+    const html = await readFile('dist/blogs/compiler-vs-transpiler/index.html', 'utf8')
+    const screenshots = html.match(/<img\b[^>]*\/blog-content\/Screenshot[^>]*>/g) ?? []
+    expect(screenshots).toHaveLength(5)
+    for (const screenshot of screenshots) {
+      expect(screenshot).toMatch(/\bwidth="\d+"/)
+      expect(screenshot).toMatch(/\bheight="\d+"/)
+      expect(screenshot).toContain('loading="lazy"')
+      expect(screenshot).toMatch(/sizes="[^"]+"/)
+      expect(screenshot).toMatch(/srcset="[^"]+ 360w,[^"]+ 720w,[^"]+ \d+w"/)
+    }
+    expect(html.match(/href="https:\/\/res\.cloudinary\.com\/cynux\/image\/upload\/v\d+\/[^"<>]+\.png"/g)).toHaveLength(5)
+    expect(html).toMatch(/<img\b[^>]*alt="Watercolor illustration of a reader beside books and a window"[^>]*loading="eager"/)
+  })
+
   test('JSON-LD cannot terminate its script element with content text', () => {
     const html = renderSeoBlock({ ...routes[0], title: '</script><script>alert(1)</script>' })
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
