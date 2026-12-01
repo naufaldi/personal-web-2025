@@ -1,6 +1,6 @@
 # Current migration status
 
-All 110 retained public routes are native Astro: seven collection/profile routes, 17 project details and 86 articles. Shorts and its ten detail URLs are retired and return 404; the retired source Markdown and the React surface that rendered it are removed. No route mounts a React application, loads legacy CSS or hydrates a client island, and `@astrojs/react` is no longer installed. The sections below retain the history of each migration phase.
+All 110 retained public routes are native Astro: seven collection/profile routes, 17 project details and 86 articles. Shorts and its ten detail URLs are retired and return 404. The ten original Markdown files remain in `src/content/shorts` as an unpublished archive; the React surface that rendered them is gone. No route mounts a React application, loads legacy CSS or hydrates a client island, and `@astrojs/react` is no longer installed. The sections below retain the history of each migration phase.
 
 # Collected by Faldi: 2026 migration
 
