@@ -138,18 +138,51 @@ describe('editorial motion in a real browser', () => {
   })
   test('all eight photographs enlarge without moving the gallery and restore focus', () => {
     browser('open', `${origin}/photography`)
-    expect(evaluate<boolean>(`(async()=>{
-      await document.fonts.ready;const pause=${wait};
-      const links=[...document.querySelectorAll('[data-photo-open]')];
-      if(links.length!==8)return false;
-      for(const link of links){
-        link.focus({preventScroll:true});const x=link.getBoundingClientRect().x;const y=scrollY;
-        link.click();const d=document.querySelector('dialog[open]');
-        if(!d?.matches(':modal')||!d.contains(document.activeElement)||scrollY!==y||link.getBoundingClientRect().x!==x)return false;
-        d.querySelector('button').click();await pause(30);
-        if(d.open||document.activeElement!==link||document.documentElement.classList.contains('photo-open'))return false;
-      }return true;
-    })()`)).toBe(true)
+    evaluate(`(async () => {
+      await document.fonts.ready;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await Promise.allSettled(document.querySelector('.photography-grid').getAnimations({subtree:true}).map(animation => animation.finished));
+      return true;
+    })()`)
+    expect(evaluate<number>(`document.querySelectorAll('[data-photo-open]').length`)).toBe(8)
+    for(let photo=1; photo<=8; photo++) {
+      const selector = `.photograph:nth-of-type(${photo}) [data-photo-open]`
+      const position = `(() => {
+        const { x, y, width, height } = document.querySelector('${selector}').getBoundingClientRect();
+        return { x, y, width, height, pageScroll: scrollY, mainScroll: document.querySelector('main').scrollTop };
+      })()`
+      browser('scrollintoview', selector)
+      const before = evaluate(position)
+      browser('click', selector)
+      expect({photo, ...evaluate<{modal:boolean; focused:boolean}>(`({modal:document.querySelector('.photo-dialog').matches(':modal'), focused:document.activeElement.matches('.photo-close')})`)}).toEqual({photo, modal:true, focused:true})
+      expect({photo, position: evaluate(position)}).toEqual({photo, position: before})
+      browser('click', '.photo-close')
+      browser('wait', '--fn', `!document.querySelector('.photo-dialog').open && document.activeElement.matches('${selector}')`)
+      expect({photo, position: evaluate(position)}).toEqual({photo, position: before})
+    }
+  })
+  test('switching from a landscape to a loading portrait keeps Close under the pointer', () => {
+    browser('open', `${origin}/photography`)
+    const portrait = '[data-photo="codex-1332"] [data-photo-open]'
+    browser('click', '[data-photo="dscf1150"] [data-photo-open]')
+    browser('wait', '.photo-full.is-ready')
+    browser('press', 'Escape')
+    evaluate(`(() => {
+      const link = document.querySelector('${portrait}');
+      link.search = '?close-position-check';
+      link.addEventListener('click', () => {
+        window.closeTopOnOpen = document.querySelector('.photo-close').getBoundingClientRect().top;
+      }, {once:true});
+      return true;
+    })()`)
+    browser('click', portrait)
+    browser('wait', '.photo-full.is-ready')
+    const { opening, loaded } = evaluate<{ opening: number; loaded: number }>(`({
+      opening: window.closeTopOnOpen,
+      loaded: document.querySelector('.photo-close').getBoundingClientRect().top,
+    })`)
+    expect(Math.abs(opening - loaded)).toBeLessThan(1)
+    browser('click', '.photo-close')
   })
   test('homepage has exactly seven distinct direct destinations and a legacy index anchor', () => {
     browser('open', `${origin}/#index`)
@@ -212,10 +245,20 @@ describe('editorial motion in a real browser', () => {
 
   test('photography remains immediate with reduced motion', () => {
     browser('open', `${origin}/photography`)
+    browser('set','viewport','390','844')
     browser('set','media','light','reduced-motion')
     browser('click','[data-photo-open]')
+    expect(evaluate(`getComputedStyle(document.documentElement).overflowY`)).toBe('hidden')
+    evaluate(`document.querySelector('.photo-dialog').addEventListener('cancel', event => {
+      window.photoEscapeState = {
+        open: event.currentTarget.open,
+        overflow: getComputedStyle(document.documentElement).overflowY,
+        focused: document.activeElement.matches('.photograph:first-of-type [data-photo-open]'),
+        animations: document.getAnimations().length,
+      };
+    }, {once:true})`)
     browser('press','Escape')
-    expect(evaluate<boolean>(`!document.querySelector('dialog[open]') && !document.documentElement.classList.contains('photo-open') && document.activeElement.matches('[data-photo-open]') && document.getAnimations().length===0`)).toBe(true)
+    expect(evaluate(`window.photoEscapeState`)).toEqual({open:false, overflow:'visible', focused:true, animations:0})
   })
 
   test('navigation enhancement excludes keyboard, modified, hash and download links', () => {

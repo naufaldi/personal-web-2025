@@ -29,7 +29,7 @@
   .photograph:nth-of-type(4) figcaption, .photograph:nth-of-type(6) figcaption { justify-content: flex-end; text-align: right; }
 
 }
-html.photo-open { overflow: hidden; }
+html:has(.photo-dialog:modal) { overflow: hidden; }
 .photo-dialog { border: 0; margin: auto; padding: 20px; width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); background: var(--color-paper); color: var(--color-ink); }
 .photo-dialog::backdrop { background: rgb(17 17 17 / 65%); }
 .photo-close { display: block; min-height: 44px; min-width: 44px; margin-left: auto; text-decoration: underline; text-underline-offset: 5px; }

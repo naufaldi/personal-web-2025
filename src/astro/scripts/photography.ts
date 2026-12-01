@@ -39,8 +39,7 @@ document.querySelectorAll<HTMLAnchorElement>('[data-photo-open]').forEach(link =
     const previewSource = thumbnail.currentSrc || thumbnail.src
     if (previewSource) preview.src = previewSource
     image.alt = thumbnail.alt
-    image.width = thumbnail.naturalWidth || thumbnail.width
-    image.height = thumbnail.naturalHeight || thumbnail.height
+    image.style.aspectRatio = `${thumbnail.getAttribute('width')} / ${thumbnail.getAttribute('height')}`
     setPhotoState('loading')
     image.src = link.href
     if (image.complete) {
@@ -49,16 +48,8 @@ document.querySelectorAll<HTMLAnchorElement>('[data-photo-open]').forEach(link =
     }
     caption.textContent = link.closest('figure')!.querySelector('figcaption p')!.textContent
     dialog.showModal()
-    document.documentElement.classList.add('photo-open')
   })
 })
-const restore = () => {
-  if (dialog.open) return
-  document.documentElement.classList.remove('photo-open')
-  const trigger = opener
-  opener = undefined
-  trigger?.focus({ preventScroll: true })
-}
 const close = () => { dialog.close() }
 dialog.querySelector('button')!.addEventListener('click', close)
 dialog.addEventListener('cancel', event => { event.preventDefault(); close() })
@@ -71,5 +62,7 @@ dialog.addEventListener('close', () => {
   if (dialog.open) return
   requestListeners?.abort()
   requestListeners = undefined
-  restore()
+  const trigger = opener
+  opener = undefined
+  trigger?.focus({ preventScroll: true })
 })
