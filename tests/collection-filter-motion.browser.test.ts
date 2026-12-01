@@ -68,7 +68,13 @@ describe('collection view and filter motion (#79, #80)', () => {
         animations: number
       }
     }>(`(async () => {
-      const pause = ${wait}; const click = ${click}; ${pointer}
+      const click = ${click};
+      const settle = async () => {
+        await Promise.allSettled(document.getAnimations().map(animation => animation.finished));
+        await new Promise(requestAnimationFrame);
+      };
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      ${pointer}
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Shift', bubbles: true }));
       const headerBefore = document.querySelector('.collection-header').getBoundingClientRect().top;
       const controlsBefore = document.querySelector('.editorial-controls').getBoundingClientRect().top;
@@ -98,7 +104,7 @@ describe('collection view and filter motion (#79, #80)', () => {
         incomingDelays: incomingAnims.map(a => Number(timingOf(a).delay)).sort((a, b) => a - b),
         maxEndMs: Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration))),
       };
-      await pause(340);
+      await settle();
       const settled = {
         ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
         inertCount: document.querySelectorAll('[inert]').length,
@@ -117,7 +123,7 @@ describe('collection view and filter motion (#79, #80)', () => {
         boardDuration: boardAnims[0] ? Number(timingOf(boardAnims[0]).duration) : 0,
         maxEndMs: Math.max(0, ...document.getAnimations().map(a => Number(timingOf(a).delay) + Number(timingOf(a).duration))),
       };
-      await pause(340);
+      await settle();
       const backSettled = {
         ghostCount: document.querySelectorAll('[data-motion-ghost-layer]').length,
         inertCount: document.querySelectorAll('[inert]').length,
@@ -934,12 +940,9 @@ describe('collection view and filter motion (#79, #80)', () => {
       };
 
       // 4. Reverse Back to collection before board ghost exit finishes
-      await pause(30);
       const ghostLayer = document.querySelector('[data-motion-ghost-layer]');
       const layerAnim = ghostLayer?.getAnimations()[0];
-      if (layerAnim && (layerAnim.currentTime === null || layerAnim.currentTime < 15 || layerAnim.currentTime > 70)) {
-        layerAnim.currentTime = 35;
-      }
+      layerAnim.currentTime = 35;
       const boardGhostBeforeRect = boardGhost.getBoundingClientRect();
       const boardGhostBeforeOpacity = effOpacity(boardGhost);
       const expGhostBeforeRect = expGhostClone.getBoundingClientRect();

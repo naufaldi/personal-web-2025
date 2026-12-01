@@ -31,6 +31,7 @@
     "deploy:dry-run": "bun run build:release && wrangler deploy --dry-run",
     "deploy": "bun run build:release && wrangler deploy",
     "deploy:smoke": "bun run scripts/smoke-release.ts",
+    "test:release": "bun run scripts/check-release.ts",
     "test:migration": "bun test tests/migration.test.ts",
     "test:motion": "bun test tests/motion.browser.test.ts"
   },

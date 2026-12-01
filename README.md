@@ -44,6 +44,16 @@ Open [http://localhost:4321](http://localhost:4321)
 bun run build
 ```
 
+### Local release check
+
+Use [agent-browser](https://agent-browser.dev/) 0.38.1 with Chromium 158.0.8127.88, the versions used for the release check. Put the `agent-browser` executable on `PATH` and install its Chromium with `agent-browser install` if it is missing.
+
+```bash
+bun run test:release
+```
+
+The check builds the site, runs the static tests, and starts loopback previews on free ports. It waits for both previews, runs every browser suite in a fresh session, then closes the browsers and previews. No separate preview process or CI service is needed. To run one browser suite against an existing preview, see the commands and origin overrides in [the migration notes](docs/migration-2026.md).
+
 ## Tech Stack
 
 | Layer | Technology |
