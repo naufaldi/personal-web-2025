@@ -61,7 +61,7 @@ Conversations.`}</h2>
         {hostedBoard.map(entry => {
           const photo = hostedBoardPhotos[entry.id]
           const relation = entry.isOrganizedEvent ? 'Organizing team' : 'Hosted'
-          return <figure class="company-hosted" data-feature-category="Hosted events" data-feature-filtered-only data-hosted-board={entry.id} hidden>
+          return <figure class:list={['company-hosted', { 'company-hosted-artwork': photo?.artwork }]} data-feature-category="Hosted events" data-feature-filtered-only data-hosted-board={entry.id} hidden>
             <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}, ${entry.date}, ${relation.toLowerCase()}`}>
               {photo ? <Photo image={photo.image} alt={photo.alt} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 90vw" /> : <div class="company-paper company-role-card">
                 <p class="font-mono text-caption"><span class="entry-kind-hosted">{relation}</span> / {entry.category}</p>
