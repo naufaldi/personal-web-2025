@@ -8,6 +8,7 @@ import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
 import '../styles/archives.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 interface Props { path: string; title: string; entries: ArchiveEntry[]; categories: string[]; searchable?: boolean }
 const { path, title, entries, categories, searchable = false } = Astro.props
 const { routes } = await buildSeoRoutes()
@@ -27,6 +28,7 @@ const route = routes.find(route => route.path === path)!
       <EmptyState />
       <ArchiveIndex entries={entries} title={title} />
       <p class="sr-only" role="status" aria-live="polite" data-editorial-status></p>
+      <CollectionFooter />
     </main>
   </div>
   <script>import '../scripts/editorial'</script>

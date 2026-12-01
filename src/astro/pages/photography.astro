@@ -6,6 +6,7 @@ import { photographs } from '@/data/photography'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '@/astro/styles/collected.css'
 import '@/astro/styles/photography.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/photography')!
 const photos = await Promise.all(photographs.map(async photo => ({ ...photo, large: await getImage({ src: photo.image, format: 'webp', quality: 88 }) })))
@@ -33,6 +34,7 @@ const photos = await Promise.all(photographs.map(async photo => ({ ...photo, lar
         <div class="media-frame"><img class="photo-preview" alt="" aria-hidden="true" /><img class="photo-full" alt="" width="2400" height="1600" /><span class="media-unavailable" role="status" hidden>Image unavailable</span></div>
         <p id="photo-caption" class="font-mono text-caption"></p>
       </dialog>
+      <CollectionFooter />
     </main>
   </div>
   <script>import '@/astro/scripts/photography'</script>

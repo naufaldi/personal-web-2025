@@ -14,14 +14,14 @@ Important notes:
 
 - [Full site context](https://naufaldi.com/llms-full.txt): Detailed summary for AI retrieval and citation.
 - [Faldi - Software Engineer Portfolio](https://naufaldi.com/): Personal portfolio of Naufaldi Rafif Satriya, a software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.
-- [About - Naufaldi Rafif Satriya](https://naufaldi.com/about): Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.
-- [Blog - Naufaldi Rafif Satriya](https://naufaldi.com/blogs): Technical writing, engineering notes, career reflections, and frontend development articles by Naufaldi Rafif Satriya.
-- [Books - Naufaldi Rafif Satriya](https://naufaldi.com/book): Books Naufaldi Rafif Satriya is reading, recommends, or wants to revisit for software engineering and product thinking.
-- [Experience - Naufaldi Rafif Satriya](https://naufaldi.com/experience): Software engineering roles, achievements, and technologies from 2018 to today.
-- [Manhwa - Naufaldi Rafif Satriya](https://naufaldi.com/manhwa): A personal collection of manhwa and reading interests from Naufaldi Rafif Satriya.
-- [Photography - Naufaldi Rafif Satriya](https://naufaldi.com/photography): Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.
-- [Projects - Naufaldi Rafif Satriya](https://naufaldi.com/projects): A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.
-- [Speaker and Mentor - Naufaldi Rafif Satriya](https://naufaldi.com/speaker): Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.
+- [About · Faldi](https://naufaldi.com/about): Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.
+- [Blog · Faldi](https://naufaldi.com/blogs): Technical writing, engineering notes, career reflections, and frontend development articles by Naufaldi Rafif Satriya.
+- [Books · Faldi](https://naufaldi.com/book): Books Naufaldi Rafif Satriya is reading, recommends, or wants to revisit for software engineering and product thinking.
+- [Experience · Faldi](https://naufaldi.com/experience): Software engineering roles, achievements, and technologies from 2018 to today.
+- [Manhwa · Faldi](https://naufaldi.com/manhwa): A personal collection of manhwa and reading interests from Naufaldi Rafif Satriya.
+- [Photography · Faldi](https://naufaldi.com/photography): Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.
+- [Projects · Faldi](https://naufaldi.com/projects): A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.
+- [Speaker and Mentor · Faldi](https://naufaldi.com/speaker): Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.
 
 ## Key facts
 

@@ -100,7 +100,7 @@ The collection may grow vertically. Never force a fixed viewport height, shrink 
 
 At widths of 1024px and above, collection pages share a 100dvh shell (100vh fallback): a stationary, natural-height header and one scrollable main region. Unfiltered collage views reserve room for search, captions and controls and fit at heights of 720px or more. Shorter screens retain main-region scrolling; content and text are never hidden to force a fit. Below 1024px the document scrolls naturally. Print restores natural flow and expands disclosure content. Boards derive image heights from the remaining grid space rather than fixed minimum heights. History restores the main scroll offset; hashes take precedence. No wheel interception or scroll snapping.
 
-Paper is the sole UI surface. No decorative elevation, shadows, glass, background gradients, rounded card shells or added footer/contact blocks to fill space. Photography, screenshots and covers keep their natural colors and flat edges; do not add a global grayscale treatment or use a mockup screenshot as the entire webpage.
+Paper is the sole UI surface. No decorative elevation, shadows, glass, background gradients, rounded card shells or added contact blocks to fill space. Photography, screenshots and covers keep their natural colors and flat edges; do not add a global grayscale treatment or use a mockup screenshot as the entire webpage.
 
 Reserve image dimensions, provide responsive sources and meaningful alt text, load the primary image eagerly, and lazy-load below-the-fold images. Use verified production assets rather than generated quotations, screenshots or implied likenesses. Pure-black 10% inset image outlines separate bright edges from paper; keyboard focus uses the ink outline.
 
@@ -122,13 +122,14 @@ Images link to optimized larger files without scripting. A named native dialog e
 
 | Component | Shared styling and behavior |
 | --- | --- |
-| Navigation | Transparent on paper; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has an accent underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. Seven items exceed the shared limit of four because the site is a set of collections and each needs a direct link. |
+| Navigation | Transparent on paper with the required 1px line under the header; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has an accent underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. Seven items exceed the shared limit of four because the site is a set of collections and each needs a direct link. |
 | Artifact and caption | Flat image, `rounded-artifact`, caption 8px below in `font-mono text-caption`; homepage artifacts are single anchors with a primary section caption and one unique destination |
 | Archive filter | Bare text, 44px hit area, slash separators decorative; selected item has an accent underline and `aria-pressed`; focus remains on activation |
 | Search | Visible label, ink text, secondary-ink boundary, `rounded-control`; clear/reset and honest empty results |
 | Archive index | Alternate readable view of local collection data; homepage has no alternate index or filters, and `/#index` anchors to the collage |
 | Expansion controls | Clear Close/Back text, 44px target; Photography uses a named native dialog with contained focus, uncropped images and stationary background; homepage artifacts navigate directly; archives use inline `aria-expanded` disclosures; Escape restores focus |
 | Reading surface | Unboxed paper, `font-body text-body`, max 65ch; real headings, readable code and underline-distinguished inline links |
+| Footer | One row under a 1px line at the end of each collection scroll container: `naufaldi.com · built by Faldi` left, GitHub right, Source Code Pro text-muted. Desktop collection pages use 12px vertical padding instead of the shared 48px because the viewport-locked collage cannot spare the full row; mobile keeps spacious wrapping padding. |
 
 All controls require visible focus. Use ink outline with paper separation; decorative image corner marks do not replace focus. Never nest interactive elements or depend on hover, dragging or animation for access. Keep error/empty messages understandable without red alone.
 

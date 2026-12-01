@@ -5,6 +5,7 @@ import { workExperiences } from '@/data/experience'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '@/astro/styles/collected.css'
 import '@/astro/styles/inner-collections.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/experience')!
 ---
@@ -20,6 +21,7 @@ const route = routes.find(route => route.path === '/experience')!
         <p class="font-mono text-caption">{item.startDate} — {item.endDate}<br />{item.employmentType}</p>
         <div><h2 class="text-heading">{item.companyName}</h2><p class="text-body">{item.role}</p><ul class="text-body">{item.achievements.map(achievement => <li>{achievement.split('**').join('')}</li>)}</ul><p class="font-mono text-caption">{item.techStack.join(' / ')}</p>{item.website && <a class="editorial-link font-mono text-nav" href={item.website}>Company website ↗</a>}</div>
       </article>)}</div>
+      <CollectionFooter />
     </main>
   </div>
 </Document>

@@ -52,7 +52,7 @@ interface RouteBuildResult {
 }
 
 const staticRoutes: SeoRoute[] = [
-  { path: '/experience', title: 'Experience - Naufaldi Rafif Satriya', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, priority: 0.8, changefreq: 'monthly', kind: 'page' },
+  { path: '/experience', title: 'Experience · Faldi', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, priority: 0.8, changefreq: 'monthly', kind: 'page' },
   {
     path: '/',
     title: SITE_TITLE,
@@ -64,7 +64,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/about',
-    title: 'About - Naufaldi Rafif Satriya',
+    title: 'About · Faldi',
     description:
       'Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.',
     canonicalUrl: `${SITE_URL}/about`,
@@ -74,7 +74,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/projects',
-    title: 'Projects - Naufaldi Rafif Satriya',
+    title: 'Projects · Faldi',
     description:
       'A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/projects`,
@@ -84,7 +84,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/blogs',
-    title: 'Blog - Naufaldi Rafif Satriya',
+    title: 'Blog · Faldi',
     description:
       'Technical writing, engineering notes, career reflections, and frontend development articles by Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/blogs`,
@@ -94,7 +94,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/speaker',
-    title: 'Speaker and Mentor - Naufaldi Rafif Satriya',
+    title: 'Speaker and Mentor · Faldi',
     description:
       'Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.',
     canonicalUrl: `${SITE_URL}/speaker`,
@@ -105,7 +105,7 @@ const staticRoutes: SeoRoute[] = [
 
   {
     path: '/book',
-    title: 'Books - Naufaldi Rafif Satriya',
+    title: 'Books · Faldi',
     description:
       'Books Naufaldi Rafif Satriya is reading, recommends, or wants to revisit for software engineering and product thinking.',
     canonicalUrl: `${SITE_URL}/book`,
@@ -115,7 +115,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/photography',
-    title: 'Photography - Naufaldi Rafif Satriya',
+    title: 'Photography · Faldi',
     description: 'Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.',
     canonicalUrl: `${SITE_URL}/photography`,
     priority: 0.5,
@@ -124,7 +124,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/manhwa',
-    title: 'Manhwa - Naufaldi Rafif Satriya',
+    title: 'Manhwa · Faldi',
     description:
       'A personal collection of manhwa and reading interests from Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/manhwa`,
@@ -254,11 +254,9 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
   items.map((item) => {
     const basePath = item.kind === 'blog' ? '/blogs' : '/projects'
     const priority = item.kind === 'blog' ? 0.75 : 0.8
-    const titleSuffix = item.kind === 'blog' ? 'Blog' : 'Project'
-
     return {
       path: `${basePath}/${item.slug}`,
-      title: `${item.title} - ${titleSuffix} - Naufaldi Rafif Satriya`,
+      title: `${item.title} · Faldi`,
       contentTitle: item.title,
       description: item.description,
       canonicalUrl: `${SITE_URL}${basePath}/${item.slug}`,
@@ -299,7 +297,7 @@ const buildBreadcrumbJsonLd = (route: SeoRoute): JsonLdPayload => {
       '@type': 'ListItem',
       position: index + 2,
       name: isLast
-        ? route.title.replace(' - Naufaldi Rafif Satriya', '').replace(' - Blog', '').replace(' - Project', '')
+        ? route.title.replace(/ · Faldi$/, '')
         : segment.charAt(0).toUpperCase() + segment.slice(1),
       item: `${SITE_URL}${currentPath}`,
     })
@@ -354,7 +352,7 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
     payloads.push({
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
-      headline: route.title.replace(' - Blog - Naufaldi Rafif Satriya', ''),
+      headline: route.title.replace(/ · Faldi$/, ''),
       description: route.description,
       url: route.canonicalUrl,
       image,
@@ -368,7 +366,7 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
     payloads.push({
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
-      name: route.title.replace(' - Project - Naufaldi Rafif Satriya', ''),
+      name: route.title.replace(/ · Faldi$/, ''),
       description: route.description,
       url: route.canonicalUrl,
       image,

@@ -119,7 +119,7 @@ button, input, a { touch-action: manipulation; }
 :focus-visible { outline: var(--focus-width) solid var(--color-text); outline-offset: var(--focus-offset); box-shadow: 0 0 0 var(--focus-offset) var(--color-page); }
 ::selection { background: var(--color-accent); color: var(--color-page); }
 .collection-layout { width: min(100%, var(--layout-collection-max)); margin-inline: auto; padding: 24px var(--layout-gutter) 20px; }
-.collection-header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+.collection-header { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; padding-bottom: 12px; border-bottom: 1px solid var(--color-line); }
 .collection-identity-row { display: flex; align-items: start; justify-content: space-between; gap: 24px; }
 .identity { display: flex; flex-direction: column; min-height: 44px; font-size: 16px; font-weight: 500; }
 .identity span + span { font-weight: 400; color: var(--color-text-muted); }
@@ -163,6 +163,13 @@ button, input, a { touch-action: manipulation; }
 .personal-note { padding: 28px 24px; min-height: 330px; background: var(--color-surface); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 .personal-note p { font: 400 clamp(16px, 1.35vw, 20px)/1.55 var(--font-body); letter-spacing: -.015em; }
 .personal-note span { font: 14px/1.5 var(--font-mono); color: var(--color-text-muted); }
+
+.collection-footer { padding-top: 48px; padding-bottom: 48px; border-top: 1px solid var(--color-line); display: flex; justify-content: space-between; gap: 24px; color: var(--color-text-muted); grid-column: 1 / -1; order: 6; flex: none; }
+.collection-footer nav { display: flex; gap: 24px; }
+.collection-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+@media (max-width: 47.999rem) { .collection-footer { flex-wrap: wrap; padding-top: 40px; padding-bottom: 40px; } }
+@media (min-width: 64rem) { .collection-footer { padding-top: 12px; padding-bottom: 12px; align-items: center; } }
+
 .skip-link { position: fixed; top: 8px; left: 8px; z-index: 20; background: var(--color-page); padding: 16px; transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 .not-found { padding-block: 15vh; }
