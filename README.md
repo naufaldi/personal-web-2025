@@ -103,6 +103,10 @@ bun run deploy:dry-run  # build and validate the bundle
 bun run deploy          # build and publish with wrangler
 ```
 
+For a Cloudflare release, run `bun run deploy:dry-run` from a clean Git checkout. Once a production deploy is approved, `bun run deploy` builds and uploads the site with the checkout's full Git SHA in `/build-revision.json`. If deploying a prebuilt artifact instead, produce it with `bun run build:release`.
+
+After the release, run `bun run deploy:smoke https://naufaldi.com <full-git-sha>` with the SHA from the release, not a fresh lookup of `main`. This read-only check compares the marker and verifies `/blogs`, its HTML alias, crawler files and an unknown URL. The marker identifies the asset release; a cache hit on an HTML route does not identify the Worker version that served it. If the smoke check fails, compare the active version in Cloudflare with the intended release before diagnosing cache behavior.
+
 ## License
 
 [MIT](./LICENSE) — Naufaldi Rafif Satriya
