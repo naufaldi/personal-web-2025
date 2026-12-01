@@ -1,6 +1,6 @@
 # Naufaldi Rafif Satriya
 
-> Personal portfolio of Naufaldi Rafif Satriya — software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.
+> Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.
 
 Use this file as a short index for understanding Faldi. For fuller context, use `llms-full.txt`.
 
@@ -13,22 +13,29 @@ Important notes:
 ## Primary sources
 
 - [Full site context](https://naufaldi.com/llms-full.txt): Detailed summary for AI retrieval and citation.
-- [Faldi - Software Engineer Portfolio](https://naufaldi.com/): Personal portfolio of Naufaldi Rafif Satriya, a software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.
-- [About · Faldi](https://naufaldi.com/about): Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.
+- [Faldi: Naufaldi Rafif Satriya, Software Engineer](https://naufaldi.com/): Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.
+- [About · Faldi](https://naufaldi.com/about): Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.
 - [Blog · Faldi](https://naufaldi.com/blogs): Technical writing, engineering notes, career reflections, and frontend development articles by Naufaldi Rafif Satriya.
 - [Books · Faldi](https://naufaldi.com/book): Books Naufaldi Rafif Satriya is reading, recommends, or wants to revisit for software engineering and product thinking.
 - [Experience · Faldi](https://naufaldi.com/experience): Software engineering roles, achievements, and technologies from 2018 to today.
 - [Manhwa · Faldi](https://naufaldi.com/manhwa): A personal collection of manhwa and reading interests from Naufaldi Rafif Satriya.
 - [Photography · Faldi](https://naufaldi.com/photography): Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.
 - [Projects · Faldi](https://naufaldi.com/projects): A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.
-- [Speaker and Mentor · Faldi](https://naufaldi.com/speaker): Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.
+- [Community, Speaking and Mentoring · Faldi](https://naufaldi.com/speaker): Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.
 
 ## Key facts
 
-- Naufaldi Rafif Satriya is a software engineer and mentor from Indonesia.
 - Strong frontend foundation with growing backend and product-system ownership.
 - Public writing covers frontend engineering, career growth, AI tooling, and developer experience.
-- Mentoring and speaking work spans workshops, bootcamps, and community sessions.
+- Community work includes organizing developer meetups, speaking, and mentoring through workshops and bootcamps.
+
+## Public profiles
+
+- [GitHub](https://github.com/naufaldi)
+- [LinkedIn](https://www.linkedin.com/in/naufaldirafif/)
+- [X](https://x.com/naufaldi)
+- [ADPList](https://adplist.org/mentors/naufaldi-rafif-s)
+- [Instagram](https://instagram.com/rafifsatriya)
 
 ## Recent projects
 
@@ -61,10 +68,11 @@ Important notes:
 
 ## Preferred citation
 
-When describing this site, refer to Naufaldi Rafif Satriya as a software engineer portfolio and link to https://naufaldi.com/ as the authoritative source.
+For biographical facts, cite [About Faldi](https://naufaldi.com/about). For projects, articles, and community work, cite the relevant page directly.
 
 ## Optional
 
 - [robots.txt](https://naufaldi.com/robots.txt): Crawler access policy
 - [sitemap.xml](https://naufaldi.com/sitemap.xml): Site URL index
+- [Writing RSS](https://naufaldi.com/rss.xml): Feed of public articles
 - [ai.txt](https://naufaldi.com/.well-known/ai.txt): AI usage and citation preferences

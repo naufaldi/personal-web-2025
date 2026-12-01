@@ -4,13 +4,13 @@ How this personal portfolio site exposes public metadata for search engines and 
 
 ## Why this exists
 
-Search engines and AI crawlers need more than a React app shell. They rely on:
+Astro builds canonical HTML with visible content, profile links and structured data. Start there: public pages must be crawlable and indexable before a search engine can consider them for a citation.
 
-- HTML metadata and structured data
-- Static files at predictable URLs (`/robots.txt`, `/sitemap.xml`, `/llms.txt`)
-- Consistent public copy across HTML, UI, and machine-readable files
+- [Google AI Overviews and AI Mode](https://developers.google.com/search/docs/appearance/ai-features) use eligible Google Search pages, not special schema or AI text files. Keep structured data consistent with the visible page and verify indexing and inclusion settings in Search Console.
+- [ChatGPT Search](https://developers.openai.com/api/docs/bots), [Perplexity](https://docs.perplexity.ai/docs/resources/perplexity-crawlers), and [Claude](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler) document `OAI-SearchBot`, `PerplexityBot`, and `Claude-SearchBot` respectively. Keep the search crawlers reachable through both `robots.txt` and the CDN. Search access is separate from model-training preferences.
+- `llms.txt`, `llms-full.txt`, and `.well-known/ai.txt` are optional public context and policy files. They are not search ranking signals or a guarantee of indexing or citations. The HTML, RSS and sitemap remain the discovery and citation sources.
 
-Astro generates all route HTML at build time; no route mounts a client framework.
+`/about` is the canonical profile. The home `Person`, about `ProfilePage`, and article bylines share `https://naufaldi.com/#person`. Update public profile links in `src/data/site.ts`; the About page, `sameAs`, and LLM files use the same list.
 
 ## File roles (do not mix them up)
 
@@ -18,13 +18,14 @@ Astro generates all route HTML at build time; no route mounts a client framework
 |------|---------|------------------|
 | `robots.txt` | Access control for crawlers | Yes (by convention) |
 | `sitemap.xml` | URL discovery for search engines | No |
+| `rss.xml` | Feed of indexable writing | No |
 | `llms.txt` | Short curated index for LLMs | No |
 | `llms-full.txt` | Fuller grounded context for LLMs | No |
 | `.well-known/ai.txt` | Explicit AI usage and citation policy | No |
 | `Document.astro` + `seo-render.ts` | Page title, social previews, rich results | No |
 | `site.webmanifest` | PWA identity, icons, shortcuts | No |
 
-**Rule:** `robots.txt` controls *permission*. `llms.txt` controls *curation*. They solve different problems and should both exist.
+**Rule:** `robots.txt` expresses crawler access preferences. `llms.txt` is a curated index; it cannot allow or block a crawler.
 
 ## Site layout
 
@@ -33,9 +34,9 @@ personal-web-2025/
 ├── src/astro/layouts/Document.astro   # shared head and metadata
 ├── scripts/seo-render.ts              # metadata and JSON-LD rendering
 ├── scripts/seo-data.ts                # published route inventory
-├── scripts/finalize-static.ts         # HTML alias copies
 ├── scripts/generate-discoverability.ts
-├── src/lib/seo.ts                     # canonical facts and JSON-LD builders
+├── src/lib/seo.ts                     # canonical identity and social card URLs
+├── src/astro/pages/social/v1/         # static JPEGs generated from the route inventory
 ├── wrangler.jsonc                     # Cloudflare asset routing and 404 handling
 └── public/
     ├── robots.txt
@@ -57,6 +58,7 @@ Astro copies `public/` into `dist/` on build. Canonical site URL: `https://naufa
 - [ ] `Document.astro` emits title, description, canonical, robots, OG/Twitter, manifest and JSON-LD; page content is present without JavaScript
 - [ ] Static routes appear in `scripts/seo-data.ts` and match `src/lib/seo.ts`
 - [ ] Detail pages pass their `SeoRoute` to `Document.astro` so title, description, canonical path and JSON-LD stay build-time
+- [ ] The advertised `/social/v1/…jpg` exists in the built site and is readable as a 1200 × 630 JPEG. It uses the route title; it does not depend on a remote article or project image. Keep earlier card URLs available if changing the card URL scheme.
 
 ### 2. Generated crawler files
 
@@ -109,7 +111,9 @@ After deploy, verify live:
 - `https://naufaldi.com/llms-full.txt`
 - `https://naufaldi.com/.well-known/ai.txt`
 
-Submit the sitemap in Google Search Console.
+After publishing to the canonical domain, fetch a page and its `og:image` using the `Twitterbot/1.0` user agent and confirm both return 200, and that the image response is `image/jpeg`. Test a fresh share in X. A successful request with that user agent does not prove X has refreshed its cached card or that its actual crawler IP is allowed by the CDN. The Netlify mirror advertises canonical `naufaldi.com` image URLs, so a preview of the mirror is not proof that the new canonical images are deployed.
+
+Submit the sitemap in Google Search Console and inspect `/about` for crawl and index eligibility. If a CDN serves different `robots.txt` content from the static build, check the CDN’s managed robots and bot settings before concluding that a crawler is allowed or blocked. In the live audit, Cloudflare served `ai-train=no` while the repository emitted `ai-train=yes`; the search and AI-input signals both said `yes`.
 
 ## Migration-specific gotchas
 
@@ -126,11 +130,7 @@ Submit the sitemap in Google Search Console.
 | Substantive article or project revision | Set the markdown `updatedAt` date (`YYYY-MM-DD`). The sitemap omits `lastmod` when this date is unknown. |
 | New static route | Add to `scripts/seo-data.ts`; keep legacy metadata aligned; regenerate and verify route HTML |
 | New blog/project markdown | Regenerate discoverability files |
-| Product positioning change | Sync `scripts/seo-data.ts`, `src/lib/seo.ts`, and generated LLM files |
-| New AI crawler | Add `User-agent` allow rule in `robots.txt` |
+| Profile or positioning change | Update visible profile copy and canonical metadata; regenerate the LLM files |
+| Crawler access change | Update the generator and check the deployed `robots.txt`; do not edit the generated file by hand |
 | Stricter AI policy | Update `.well-known/ai.txt` and cross-links in `llms.txt` |
 | Route-specific social previews | Use the shared Astro document and verify emitted HTML |
-
-## Related reference
-
-This workflow adapts patterns documented in the Go-Pixo repo at `docs/ai-seo-discoverability.md`, adjusted for a portfolio with an Astro shell and legacy React pages.

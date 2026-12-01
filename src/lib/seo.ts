@@ -1,17 +1,31 @@
 import { siteConfig } from '@/data/site'
+import { aboutBio } from '@/data/about'
 
 export const SITE_URL = 'https://naufaldi.com'
 export const SITE_NAME = 'Faldi'
 export const SITE_FULL_NAME = 'Naufaldi Rafif Satriya'
 export const SITE_TAGLINE = siteConfig.tagline
 export const SITE_DESCRIPTION =
-  'Personal portfolio of Naufaldi Rafif Satriya — software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.'
-const PORTRAIT_IMAGE =
-  'https://res.cloudinary.com/cynux/image/upload/v1762848965/portfolio-2025/avatar.jpg'
+  'Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.'
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/share-card.jpg`
 export const DEFAULT_OG_IMAGE_ALT = 'Group photo of Naufaldi and others gathered around a table'
-export const TWITTER_HANDLE = '@f2aldi'
+export const TWITTER_HANDLE = '@naufaldi'
 export const THEME_COLOR = '#020817'
+export const SOCIAL_CARD_WIDTH = 1200
+export const SOCIAL_CARD_HEIGHT = 630
+
+export const socialCardFile = (path: string) => `${path === '/' ? 'home' : path.slice(1)}.jpg`
+export const socialCardUrl = (path: string) => `${SITE_URL}/social/v1/${socialCardFile(path)}`
+export const socialCardTitle = (route: SeoRoute) =>
+  route.kind === 'home' ? SITE_FULL_NAME : route.contentTitle ?? route.title.replace(/ · Faldi$/, '')
+
+export const publicProfiles = Object.entries({
+  GitHub: siteConfig.socialLinks.github,
+  LinkedIn: siteConfig.socialLinks.linkedin,
+  X: siteConfig.socialLinks.twitter,
+  ADPList: siteConfig.socialLinks.adplist,
+  Instagram: siteConfig.socialLinks.instagram,
+}).flatMap(([label, url]) => url ? [{ label, url }] : [])
 
 export interface PageMeta {
   title: string
@@ -69,7 +83,7 @@ export type JsonLdValue =
   | number
   | boolean
   | null
-  | JsonLdPayload
+  | { [key: string]: JsonLdValue | undefined }
   | JsonLdValue[]
 
 export interface JsonLdPayload {
@@ -96,30 +110,24 @@ export const formatPageTitle = (title: string): string => {
   return `${title} – ${SITE_NAME}`
 }
 
-export const buildPersonJsonLd = (): Record<string, unknown> => ({
+export const buildPersonJsonLd = (): JsonLdPayload => ({
   '@type': 'Person',
   '@id': `${SITE_URL}/#person`,
   name: SITE_FULL_NAME,
   alternateName: SITE_NAME,
-  url: SITE_URL,
-  jobTitle: SITE_TAGLINE,
-  description: siteConfig.bio,
-  image: PORTRAIT_IMAGE,
-  sameAs: [
-    siteConfig.socialLinks.github,
-    siteConfig.socialLinks.twitter,
-    siteConfig.socialLinks.linkedin,
-    siteConfig.socialLinks.instagram,
-    siteConfig.socialLinks.adplist,
-  ].filter((url): url is string => Boolean(url)),
+  url: `${SITE_URL}/about`,
+  jobTitle: 'Software Engineer',
+  description: SITE_DESCRIPTION,
+  image: aboutBio.profileImageUrl,
+  sameAs: publicProfiles.map(({ url }) => url),
 })
 
-export const buildWebSiteJsonLd = (): Record<string, unknown> => ({
+export const buildWebSiteJsonLd = (): JsonLdPayload => ({
   '@type': 'WebSite',
   '@id': `${SITE_URL}/#website`,
   name: SITE_NAME,
   alternateName: SITE_FULL_NAME,
-  url: SITE_URL,
+  url: `${SITE_URL}/`,
   description: SITE_DESCRIPTION,
   inLanguage: 'en-US',
   publisher: { '@id': `${SITE_URL}/#person` },

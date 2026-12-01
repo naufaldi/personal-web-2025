@@ -20,7 +20,7 @@ export const siteConfig: SiteConfig = {
   bio: 'Software engineer focused on product systems, with deep frontend experience and growing backend ownership.',
   socialLinks: {
     github: 'https://github.com/naufaldi',
-    twitter: 'https://twitter.com/f2aldi',
+    twitter: 'https://x.com/naufaldi',
     linkedin: 'https://www.linkedin.com/in/naufaldirafif/',
     email: 'mailto:naufaldi.rafif@gmail.com',
     instagram: 'https://instagram.com/rafifsatriya',

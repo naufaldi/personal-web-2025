@@ -1,13 +1,9 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import fm from 'front-matter'
-import { absoluteImageUrl, type ArticleLanguage, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
+import { absoluteImageUrl, buildPersonJsonLd, buildWebSiteJsonLd, SITE_DESCRIPTION, SITE_FULL_NAME, SITE_URL, socialCardUrl, type ArticleLanguage, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
-const SITE_URL = 'https://naufaldi.com'
-const SITE_NAME = 'Naufaldi Rafif Satriya'
-const SITE_TITLE = 'Faldi - Software Engineer Portfolio'
-const SITE_DESCRIPTION =
-  'Personal portfolio of Naufaldi Rafif Satriya, a software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.'
+const SITE_TITLE = 'Faldi: Naufaldi Rafif Satriya, Software Engineer'
 
 type ContentKind = 'blog' | 'project'
 
@@ -65,8 +61,7 @@ const staticRoutes: SeoRoute[] = [
   {
     path: '/about',
     title: 'About · Faldi',
-    description:
-      'Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.',
+    description: SITE_DESCRIPTION,
     canonicalUrl: `${SITE_URL}/about`,
     priority: 0.9,
     changefreq: 'monthly',
@@ -94,7 +89,7 @@ const staticRoutes: SeoRoute[] = [
   },
   {
     path: '/speaker',
-    title: 'Speaker and Mentor · Faldi',
+    title: 'Community, Speaking and Mentoring · Faldi',
     description:
       'Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.',
     canonicalUrl: `${SITE_URL}/speaker`,
@@ -264,7 +259,7 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
       noindex: item.noindex,
       priority,
       changefreq: 'monthly',
-      image: absoluteImageUrl(item.image),
+      image: item.image ? absoluteImageUrl(item.image) : undefined,
       kind: item.kind,
       content: item.content,
       language: item.language,
@@ -273,7 +268,7 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
       techStack: item.techStack,
       category: item.category,
       date: item.date,
-      author: item.author ?? SITE_NAME,
+      author: !item.author || /^Naufaldi Rafif S\.?$/.test(item.author) ? SITE_FULL_NAME : item.author,
     }
   })
 
@@ -312,37 +307,17 @@ const buildBreadcrumbJsonLd = (route: SeoRoute): JsonLdPayload => {
 
 const basePublisher = {
   '@type': 'Person',
-  name: SITE_NAME,
-  url: `${SITE_URL}/`,
+  '@id': `${SITE_URL}/#person`,
+  name: SITE_FULL_NAME,
+  url: `${SITE_URL}/about`,
 } satisfies JsonLdPayload
 
 export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
-  const image = absoluteImageUrl(route.image)
-
+  const image = route.image ?? socialCardUrl(route.path)
   if (route.kind === 'home') {
     return [
-      {
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: SITE_NAME,
-        url: `${SITE_URL}/`,
-        image,
-        jobTitle: 'Software Engineer',
-        sameAs: [
-          'https://github.com/naufaldi',
-          'https://www.linkedin.com/in/naufaldirafif/',
-          'https://twitter.com/f2aldi',
-        ],
-        description: route.description,
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'WebSite',
-        name: 'Faldi',
-        url: `${SITE_URL}/`,
-        description: route.description,
-        publisher: basePublisher,
-      },
+      { '@context': 'https://schema.org', ...buildPersonJsonLd() },
+      { '@context': 'https://schema.org', ...buildWebSiteJsonLd() },
     ]
   }
 
@@ -359,7 +334,10 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
       inLanguage: route.language ?? 'en',
       datePublished: route.date ?? route.lastmod,
       dateModified: route.lastmod,
-      author: basePublisher,
+      mainEntityOfPage: route.canonicalUrl,
+      author: route.author && route.author !== SITE_FULL_NAME
+        ? { '@type': 'Person', name: route.author }
+        : basePublisher,
       publisher: basePublisher,
     })
   } else if (route.kind === 'project') {
@@ -376,11 +354,14 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
   } else {
     payloads.push({
       '@context': 'https://schema.org',
-      '@type': route.kind === 'collection' ? 'CollectionPage' : 'WebPage',
+      '@type': route.path === '/about' ? 'ProfilePage' : route.kind === 'collection' ? 'CollectionPage' : 'WebPage',
+      '@id': `${route.canonicalUrl}#webpage`,
       name: route.title,
       description: route.description,
       url: route.canonicalUrl,
-      image,
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      mainEntity: route.path === '/about' ? buildPersonJsonLd() : undefined,
+      image: route.path === '/404' ? undefined : image,
       publisher: basePublisher,
     })
   }
@@ -394,7 +375,7 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
 
 export const siteMetadata = {
   siteUrl: SITE_URL,
-  siteName: SITE_NAME,
+  siteName: SITE_FULL_NAME,
   siteTitle: SITE_TITLE,
   siteDescription: SITE_DESCRIPTION,
 }

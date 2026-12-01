@@ -1,5 +1,5 @@
 import { createJsonLdForRoute, siteMetadata } from './seo-data'
-import { absoluteImageUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
+import { absoluteImageUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, SITE_FULL_NAME, SOCIAL_CARD_HEIGHT, SOCIAL_CARD_WIDTH, socialCardTitle, socialCardUrl, TWITTER_HANDLE, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
 
 export const escapeHtml = (value: string) =>
@@ -170,9 +170,9 @@ export const renderStaticContent = (route: SeoRoute) => {
 }
 
 export const renderSeoBlock = (route: SeoRoute) => {
-  const image = absoluteImageUrl(route.image)
-  const imageAlt = image === DEFAULT_OG_IMAGE ? DEFAULT_OG_IMAGE_ALT : route.title
-  const type = route.kind === 'blog' ? 'article' : 'website'
+  const image = route.path === '/404' ? DEFAULT_OG_IMAGE : socialCardUrl(route.path)
+  const imageAlt = route.path === '/404' ? DEFAULT_OG_IMAGE_ALT : `Collected by Faldi — ${socialCardTitle(route)}`
+  const type = route.kind === 'blog' ? 'article' : route.path === '/about' ? 'profile' : 'website'
   const jsonLd = renderJsonLd(createJsonLdForRoute(route))
 
   return `<title>${escapeHtml(route.title)}</title>
@@ -185,14 +185,17 @@ export const renderSeoBlock = (route: SeoRoute) => {
     <meta property="og:description" content="${escapeHtml(route.description)}" />
     <meta property="og:url" content="${escapeHtml(route.canonicalUrl)}" />
     <meta property="og:image" content="${escapeHtml(image)}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="${SOCIAL_CARD_WIDTH}" />
+    <meta property="og:image:height" content="${SOCIAL_CARD_HEIGHT}" />
     <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@f2aldi" />
-    <meta name="twitter:creator" content="@f2aldi" />
+    <meta name="twitter:site" content="${TWITTER_HANDLE}" />
+    ${!route.author || route.author === SITE_FULL_NAME ? `<meta name="twitter:creator" content="${TWITTER_HANDLE}" />` : ''}
     <meta name="twitter:title" content="${escapeHtml(route.title)}" />
     <meta name="twitter:description" content="${escapeHtml(route.description)}" />
     <meta name="twitter:image" content="${escapeHtml(image)}" />
     <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
-    ${route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />'}
+    ${route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow, max-image-preview:large" />'}
     ${jsonLd}`
 }

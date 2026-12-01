@@ -2,6 +2,7 @@ import { mentorSpeakerEngagements } from '../src/data/mentorSpeaker'
 import { describe, expect, test } from 'bun:test'
 import { Glob } from 'bun'
 import { readFile } from 'node:fs/promises'
+import { loadImage } from '@napi-rs/canvas'
 import { buildSeoRoutes } from '../scripts/seo-data'
 import { renderSeoBlock } from '../scripts/seo-render'
 
@@ -36,21 +37,50 @@ describe('Astro static migration contract', () => {
     }
   })
 
-  test('social cards use the compact default without replacing an article image', async () => {
-    const writing = await readFile('dist/blogs/index.html', 'utf8')
-    const article = await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8')
-    for (const html of [home, writing]) {
-      expect(html).toContain('<meta property="og:image" content="https://naufaldi.com/share-card.jpg"')
-      expect(html).toContain('<meta name="twitter:image" content="https://naufaldi.com/share-card.jpg"')
-      expect(html).toContain('<meta property="og:image:alt" content="Group photo of Naufaldi and others gathered around a table"')
-      expect(html).toContain('<meta name="twitter:image:alt" content="Group photo of Naufaldi and others gathered around a table"')
+  test('every published page advertises its own compact, decodable social card', async () => {
+    const images = new Set<string>()
+    for (const route of routes) {
+      const html = await readFile(`dist${route.path === '/' ? '' : route.path}/index.html`, 'utf8')
+      const url = html.match(/<meta property="og:image" content="(https:\/\/naufaldi\.com\/social\/[^"<>]+\.jpg)"/)?.[1]
+      if (!url) throw new Error(`Missing first-party social card: ${route.path}`)
+      expect(images.has(url)).toBe(false)
+      images.add(url)
+      expect(html).toContain(`<meta name="twitter:image" content="${url}"`)
+      expect(html).toContain('<meta name="twitter:card" content="summary_large_image"')
+      expect(html).toContain('<meta name="twitter:site" content="@naufaldi"')
+      expect(html).toContain('<meta property="og:image:width" content="1200"')
+      expect(html).toContain('<meta property="og:image:height" content="630"')
+      expect(html).toMatch(/<meta property="og:image:alt" content="Collected by Faldi — [^"]+"/)
+      const bytes = await readFile(`dist${new URL(url).pathname}`)
+      expect(bytes.subarray(0, 3)).toEqual(Buffer.from([0xff, 0xd8, 0xff]))
+      expect(bytes.length).toBeLessThan(182_000)
+      const image = await loadImage(bytes)
+      expect([image.width, image.height]).toEqual([1200, 630])
     }
-    const image = article.match(/<meta property="og:image" content="([^"]+)"/)?.[1]
-    expect(image).toStartWith('https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?')
-    expect(article).toContain(`<meta name="twitter:image" content="${image}"`)
-    expect(article).toContain('<meta property="og:image:alt" content="Harus ya, mahir menuliskan kode?')
-    expect(article).toContain('<meta name="twitter:image:alt" content="Harus ya, mahir menuliskan kode?')
-    expect(Bun.file('dist/share-card.jpg').size).toBeLessThan(Bun.file('dist/image-2.jpg').size / 10)
+    expect(home).toContain('content="https://naufaldi.com/social/v1/home.jpg"')
+    expect(await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8'))
+      .toContain('content="https://naufaldi.com/social/v1/blogs/harus-ya-mahir-menuliskan-kode.jpg"')
+  })
+
+  test('the profile, article byline, and crawler context identify the same person', async () => {
+    const schema = (html: string, type: string) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)]
+      .map((block) => JSON.parse(block[1])).find((item) => item['@type'] === type)
+    const about = await readFile('dist/about/index.html', 'utf8')
+    const article = await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8')
+    const person = schema(home, 'Person')
+    expect(person).toMatchObject({ '@id': 'https://naufaldi.com/#person', name: 'Naufaldi Rafif Satriya', url: 'https://naufaldi.com/about' })
+    expect(schema(about, 'ProfilePage').mainEntity['@id']).toBe(person['@id'])
+    expect(schema(article, 'BlogPosting').author['@id']).toBe(person['@id'])
+    expect(schema(article, 'BlogPosting').image).toStartWith('https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?')
+    expect(person.sameAs).toContain('https://x.com/naufaldi')
+    for (const profile of person.sameAs) expect(about).toContain(`href="${profile}"`)
+    for (const name of ['llms.txt', 'llms-full.txt']) {
+      const text = await readFile(`dist/${name}`, 'utf8')
+      expect(text).toContain('community organizer')
+      expect(text).toContain('[X](https://x.com/naufaldi)')
+    }
+    const robots = await readFile('dist/robots.txt', 'utf8')
+    expect(robots).toMatch(/User-agent: OAI-SearchBot\nUser-agent: Claude-SearchBot\nUser-agent: PerplexityBot\nUser-agent: Twitterbot\nAllow: \//)
   })
 
   test('native inner pages preserve career and engagement records without hydration', async () => {

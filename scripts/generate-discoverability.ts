@@ -1,7 +1,6 @@
 import fs from 'fs'
 import path from 'path'
 import { buildSeoRoutes, byNewestRoute } from './seo-data'
-import { siteConfig } from '../src/data/site.ts'
 import { aboutBio } from '../src/data/about.ts'
 import { workExperiences } from '../src/data/experience.ts'
 import { mentorSpeakerEngagements } from '../src/data/mentorSpeaker.ts'
@@ -17,6 +16,7 @@ import {
   SITE_FULL_NAME,
   SITE_DESCRIPTION,
   excerptFromMarkdown,
+  publicProfiles,
   type SeoRoute,
 } from '../src/lib/seo.ts'
 
@@ -47,35 +47,15 @@ Allow: /
 Disallow: /blogs/community
 
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
+User-agent: OAI-SearchBot
+User-agent: Claude-SearchBot
 User-agent: PerplexityBot
+User-agent: Twitterbot
 Allow: /
+Disallow: /blogs/community
 
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
+# Training and other user agents follow the wildcard policy above.
 # LLM context: ${SITE_URL}/llms.txt
 # AI policy: ${SITE_URL}/.well-known/ai.txt
 
@@ -119,7 +99,7 @@ Robots-Policy: ${SITE_URL}/robots.txt
 Sitemap: ${SITE_URL}/sitemap.xml
 LLM-Index: ${SITE_URL}/llms.txt
 LLM-Full-Context: ${SITE_URL}/llms-full.txt
-Source-Repository: https://github.com/naufaldi/personal-web-v5.git
+Source-Repository: https://github.com/naufaldi/personal-web-2025
 
 # AI Preferences
 
@@ -178,10 +158,13 @@ ${pageLines}
 
 ## Key facts
 
-- ${SITE_FULL_NAME} is a software engineer and mentor from Indonesia.
 - Strong frontend foundation with growing backend and product-system ownership.
 - Public writing covers frontend engineering, career growth, AI tooling, and developer experience.
-- Mentoring and speaking work spans workshops, bootcamps, and community sessions.
+- Community work includes organizing developer meetups, speaking, and mentoring through workshops and bootcamps.
+
+## Public profiles
+
+${publicProfiles.map(({ label, url }) => `- [${label}](${url})`).join('\n')}
 
 ## Recent projects
 
@@ -197,12 +180,13 @@ ${engagementLines}
 
 ## Preferred citation
 
-When describing this site, refer to ${SITE_FULL_NAME} as a software engineer portfolio and link to ${SITE_URL}/ as the authoritative source.
+For biographical facts, cite [About Faldi](${SITE_URL}/about). For projects, articles, and community work, cite the relevant page directly.
 
 ## Optional
 
 - [robots.txt](${SITE_URL}/robots.txt): Crawler access policy
 - [sitemap.xml](${SITE_URL}/sitemap.xml): Site URL index
+- [Writing RSS](${SITE_URL}/rss.xml): Feed of public articles
 - [ai.txt](${SITE_URL}/.well-known/ai.txt): AI usage and citation preferences
 `
 }
@@ -264,14 +248,19 @@ This file provides fuller public context for AI systems. Use canonical URLs on $
 
 ## Site overview
 
-${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is built with Astro and includes markdown-backed projects and articles.
+This portfolio documents Faldi’s software projects, engineering experience, writing, and work with developer communities.
 
 ## Identity
 
 - Name: ${aboutBio.name}
-- Title: ${aboutBio.title}
-- Bio: ${aboutBio.bioParagraphs.join(' ')}
+- Also known as: ${SITE_NAME}
+- Profile: ${SITE_URL}/about
+- Bio: ${aboutBio.bioParagraphs[0]}
 - Location: Bekasi, Indonesia
+
+## Public profiles
+
+${publicProfiles.map(({ label, url }) => `- [${label}](${url})`).join('\n')}
 
 ## Public routes
 
@@ -307,11 +296,12 @@ ${ambassadorLines}
 - [llms.txt](${SITE_URL}/llms.txt)
 - [robots.txt](${SITE_URL}/robots.txt)
 - [sitemap.xml](${SITE_URL}/sitemap.xml)
+- [Writing RSS](${SITE_URL}/rss.xml)
 - [ai.txt](${SITE_URL}/.well-known/ai.txt)
 
 ## Preferred citation
 
-Refer to ${SITE_FULL_NAME} as a software engineer portfolio and cite ${SITE_URL} as the authoritative public source.
+For biographical facts, cite [About Faldi](${SITE_URL}/about). For projects, articles, and community work, cite the relevant page directly.
 `
 }
 

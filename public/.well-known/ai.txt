@@ -35,7 +35,7 @@ Robots-Policy: https://naufaldi.com/robots.txt
 Sitemap: https://naufaldi.com/sitemap.xml
 LLM-Index: https://naufaldi.com/llms.txt
 LLM-Full-Context: https://naufaldi.com/llms-full.txt
-Source-Repository: https://github.com/naufaldi/personal-web-v5.git
+Source-Repository: https://github.com/naufaldi/personal-web-2025
 
 # AI Preferences
 
@@ -45,7 +45,7 @@ Preferred-Context: grounded-in-public-site-content
 
 # About This Site
 
-Description: Personal portfolio of Naufaldi Rafif Satriya — software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.
+Description: Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.
 
 # Metadata
 
