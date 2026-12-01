@@ -33,6 +33,12 @@ describe('reading table of contents', () => {
     for (const { slug } of headings) expect(html).toContain(`id="${slug}"`)
   })
 
+  test('preserves published section anchors when punctuation follows a space', async () => {
+    const { html, headings } = await renderReading('### Disclaimer :\n\n### Disclaimer :\n\n### Other section')
+    expect(headings.map(({ slug }) => slug)).toEqual(['disclaimer', 'disclaimer--1', 'other-section'])
+    expect(html).toContain('<h3 id="disclaimer">Disclaimer :</h3>')
+  })
+
   test('published Markdown sources contain no empty ATX headings', async () => {
     const offenders: string[] = []
     for (const dir of CONTENT_DIRS) {
