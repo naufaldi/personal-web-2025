@@ -53,7 +53,9 @@ Use [agent-browser](https://agent-browser.dev/) 0.38.1 with Chromium 158.0.8127.
 bun run test:release
 ```
 
-The check builds the site, runs the static tests, and starts loopback previews on free ports. It waits for both previews, runs every browser suite in a fresh session, then closes the browsers and previews. No separate preview process or CI service is needed. To run one browser suite against an existing preview, see the commands and origin overrides in [the migration notes](docs/migration-2026.md).
+The check builds the site, runs the static tests, and starts loopback previews on free ports. It waits for both previews, runs every browser suite in a fresh session, then closes the browsers and previews. No separate preview process or CI service is needed.
+
+To run one browser suite against an existing preview, override its origin: `MOTION_TEST_ORIGIN` for `tests/motion.browser.test.ts` (default preview `http://127.0.0.1:4341`) and `NOJS_TEST_ORIGIN` for `tests/interaction-matrix.browser.test.ts`. The script-blocked fixture started by `bun run scripts/serve-nojs.ts` listens on port 4343 unless `NOJS_TEST_PORT` overrides it.
 
 ## Tech Stack
 
@@ -116,7 +118,7 @@ bun run test:migration
 bun x --no-install wrangler dev --local
 ```
 
-In another shell, run `bun run deploy:smoke http://localhost:8787 "$(git rev-parse HEAD)"` against that local Wrangler server. For browser test setup, see [the migration notes](docs/migration-2026.md).
+In another shell, run `bun run deploy:smoke http://localhost:8787 "$(git rev-parse HEAD)"` against that local Wrangler server. For browser test setup, see [Local release check](#local-release-check).
 
 Cloudflare serves published pages at slashless URLs, except for `/`. Wrangler redirects trailing slashes and both `.html` and `/index.html` variants with 307, preserving the query string. Test these redirects with Wrangler rather than `astro preview`. Before changing `workers.dev` or preview URLs, verify what uses them in the Cloudflare dashboard and check for overlapping redirect rules on `naufaldi.com`.
 

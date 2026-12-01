@@ -10,7 +10,7 @@ Search engines and AI crawlers need more than a React app shell. They rely on:
 - Static files at predictable URLs (`/robots.txt`, `/sitemap.xml`, `/llms.txt`)
 - Consistent public copy across HTML, UI, and machine-readable files
 
-Astro generates the homepage and compatibility route HTML at build time. Unmigrated routes then mount React over static fallback content. See [migration-2026.md](migration-2026.md).
+Astro generates all route HTML at build time; no route mounts a client framework.
 
 ## File roles (do not mix them up)
 
