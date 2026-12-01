@@ -8,6 +8,7 @@ import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
 import '../styles/community.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/speaker')!
 const communityImageSizes = (placement: string) => placement === 'mentoring'
@@ -116,6 +117,7 @@ Conversations.`}</h2>
         </details>)}
       </section>
       <p class="sr-only" role="status" aria-live="polite" data-editorial-status></p>
+      <CollectionFooter />
     </main>
   </div>
   <script>import '../scripts/editorial'</script>

@@ -11,6 +11,7 @@ import friends from '@/assets/collected/friends.jpg'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/about')!
 ---
@@ -40,6 +41,7 @@ const route = routes.find(route => route.path === '/about')!
         <p class="font-mono text-caption">Working with / {techStack.map(item => item.name).join(' · ')}</p>
       </section>
       <p class="sr-only" role="status" data-editorial-status></p>
+      <CollectionFooter />
     </main>
   </div>
   <script>

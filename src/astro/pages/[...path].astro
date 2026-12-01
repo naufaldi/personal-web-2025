@@ -13,7 +13,7 @@ const slug = route.path.split('/').slice(-1)[0]!
 const project = route.kind === 'project' ? portfolioItems.find(item => item.slug === slug) : undefined
 const cover = project ? projectCover(slug) : undefined
 const writing = writingEntries.find(item => item.id === slug)
-const title = project?.title ?? writing?.title ?? route.title.replace(/ - Blog - Naufaldi Rafif Satriya$/, '')
+const title = project?.title ?? writing?.title ?? route.title.replace(/ · Faldi$/, '')
 const meta = project ? project.techStack.join(' / ') : `${writing?.categories.join(' / ') ?? 'Writing'} / ${writing?.meta ?? route.date}`
 const links = project ? [{ title: 'View project', href: project.liveUrl }, { title: 'Source code', href: project.githubUrl }].filter((link): link is {title: string; href: string} => Boolean(link.href && /^https?:\/\//.test(link.href))) : []
 ---

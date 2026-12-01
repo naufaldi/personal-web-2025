@@ -11,8 +11,8 @@ People checking who Faldi is: recruiters, event organisers, other engineers. Pri
 - Mark: none. The header shows "Naufaldi Rafif Satriya" in Manrope 500 with "Software engineer & curious observer" in Source Code Pro 14px `--text-muted` under it, linking home.
 - Navigation: Projects, Blog, Community, Books, Manhwa, Photography and About on a second row, from `src/data/siteSections.ts`, plus Contact on the first row. This is more than the shared limit of 4 items, a recorded exception (`design.md`, 2026-12-01).
 - Landing order: replaced by the collection composition. The homepage is one collage of seven artifacts (`design.md`, "Homepage section amendment"), not hero, sections and closing.
-- Footer: not built yet. When added it follows the Frame section of `docs/style/ui.md` with "naufaldi.com · © <year>".
-- Page titles: `<Page> · Faldi`. The current code uses "Page – Faldi"; switching is an open gap in `design.md`.
+- Footer: follows the Frame section of `docs/style/ui.md` with "naufaldi.com · built by Faldi" on the left and GitHub on the right; Docs, Changelog and Privacy are omitted because those routes do not exist. Desktop uses reduced vertical padding as a dated exception because collection pages are viewport-locked.
+- Page titles: `<Page> · Faldi` for collection pages and content details. The home title remains the existing portfolio title until a separate homepage metadata decision.
 
 ## Accent on this site
 

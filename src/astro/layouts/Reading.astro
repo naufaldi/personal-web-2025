@@ -9,6 +9,7 @@ import readingArtwork from '@/assets/project-covers/reading-list.png'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
 import '../styles/reading.css'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 interface Props {
   route: SeoRoute; title: string; meta: string; summary?: string; cover?: ImageMetadata; coverKind?: 'screenshot' | 'illustration';
   links?: { title: string; href: string }[];
@@ -45,6 +46,7 @@ const readingRoute = cover ? { ...route, image: cover.src } : route
       </script>
       <article id="reading-content" class="reading-prose" tabindex="-1" lang={route.language} set:html={html} />
       <nav class="reading-end font-mono text-nav" aria-label="Reading navigation"><a class="editorial-link" href={back}>← All {project ? 'projects' : 'writing'}</a><a class="editorial-link" href="#">Back to top ↑</a></nav>
+      <CollectionFooter />
     </main>
   </div>
   <script>import '../scripts/reading'</script>
