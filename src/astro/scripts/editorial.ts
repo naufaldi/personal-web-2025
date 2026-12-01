@@ -98,7 +98,11 @@ if (root) {
       requested: animate,
       mutate: () => {
         board.classList.toggle('is-filtered', category !== 'All' || Boolean(query))
-        features.forEach(feature => { feature.hidden = !matches(feature, feature.dataset.featureCategory) })
+        // Filter-only features (e.g. ambassador role cards) stay out of the default featured board.
+        features.forEach(feature => {
+          feature.hidden = !matches(feature, feature.dataset.featureCategory) ||
+            (feature.hasAttribute('data-feature-filtered-only') && category === 'All')
+        })
         records.forEach(record => {
           record.hidden = !matches(record, record.dataset.category)
           if (record.hidden) setDisclosure(record, false)
@@ -218,7 +222,15 @@ if (root) {
     target.scrollIntoView({ block: 'nearest', behavior: 'instant' })
   }
   function openFragment() {
-    const id = decodeFragment(location.hash)
+    let id = decodeFragment(location.hash)
+    // Retired record ids keep working: rewrite the alias to its canonical fragment before revealing.
+    const aliased = id && !records.some(record => record.id === id)
+      ? records.find(record => record.dataset.fragmentAliases?.split(' ').includes(id))
+      : undefined
+    if (aliased) {
+      id = aliased.id
+      try { history.replaceState(history.state, '', `${location.pathname}${location.search}#${encodeURIComponent(id)}`) } catch { /* Embedded previews can reject history writes. */ }
+    }
     if (id === 'index') view(true)
     else if (id) reveal(id)
   }
