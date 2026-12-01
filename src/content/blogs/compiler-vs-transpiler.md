@@ -129,15 +129,27 @@ flowchart LR
 Let’s take an example of Go.
 
 In this case, I have a Go file, then I try to build it.  
-![Go File](https://res.cloudinary.com/cynux/image/upload/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png)
+<img alt="Go File" width="1834" height="1378" loading="lazy" decoding="async" sizes="auto, (min-width: 48rem) 640px, calc(100vw - 48px)"
+  src="https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png"
+  srcset="https://res.cloudinary.com/cynux/image/upload/c_limit,w_360,f_auto,q_auto:good/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png 360w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png 720w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_1440,f_auto,q_auto:good/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png 1440w"><br> [View full-size Go source](https://res.cloudinary.com/cynux/image/upload/v1764733262/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.18.50.png)
 
 I already have a bash script to run, so it shows more details about what happens.  
-![Result bash](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png)
+<img alt="Result bash" width="1800" height="1280" loading="lazy" decoding="async" sizes="auto, (min-width: 48rem) 640px, calc(100vw - 48px)"
+  src="https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png"
+  srcset="https://res.cloudinary.com/cynux/image/upload/c_limit,w_360,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png 360w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png 720w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_1440,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png 1440w"><br> [View full-size build output](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.20.36.png)
 
 Here we can see there is a new file named `program`.
 
-We can run `program` with `./program`, but we can’t really open it and “read” it, because it’s already CPU instructions, not high-level code.
-![Program Binary](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png)
+We can run `program` with `./program`, but we can’t really open it and “read” it, because it’s already CPU instructions, not high-level code.<br>
+<img alt="Program Binary" width="814" height="1506" loading="lazy" decoding="async" sizes="auto, (min-width: 48rem) 640px, calc(100vw - 48px)"
+  src="https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png"
+  srcset="https://res.cloudinary.com/cynux/image/upload/c_limit,w_360,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png 360w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png 720w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_814,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png 814w"><br> [View full-size program binary](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_09.50.51.png)
 
 ## Example with JavaScript
 
@@ -151,11 +163,19 @@ Then, when it runs in Node.js or the browser, the V8 engine will:
 - Execute it with an interpreter,
 - And **JIT-compile** frequently used parts into machine code.
 
-![JavaScript File](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png)
+<img alt="JavaScript File" width="1768" height="1658" loading="lazy" decoding="async" sizes="auto, (min-width: 48rem) 640px, calc(100vw - 48px)"
+  src="https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png"
+  srcset="https://res.cloudinary.com/cynux/image/upload/c_limit,w_360,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png 360w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png 720w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_1440,f_auto,q_auto:good/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png 1440w"><br> [View full-size JavaScript source](https://res.cloudinary.com/cynux/image/upload/v1764733263/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.00.49.png)
 
 That’s why in JavaScript we don’t “build a binary” like Go. Instead, we transpile it into another form of JavaScript, then let an engine (Node.js or the browser) handle the execution.
 
-![JavaScript ES5](https://res.cloudinary.com/cynux/image/upload/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png)
+<img alt="JavaScript ES5" width="1814" height="1756" loading="lazy" decoding="async" sizes="auto, (min-width: 48rem) 640px, calc(100vw - 48px)"
+  src="https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png"
+  srcset="https://res.cloudinary.com/cynux/image/upload/c_limit,w_360,f_auto,q_auto:good/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png 360w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_720,f_auto,q_auto:good/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png 720w,
+          https://res.cloudinary.com/cynux/image/upload/c_limit,w_1440,f_auto,q_auto:good/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png 1440w"><br> [View full-size ES5 output](https://res.cloudinary.com/cynux/image/upload/v1764733494/portfolio-2025/blog-content/Screenshot_2025-12-03_at_10.44.38.png)
 
 At this point, we can still see and read the code because it’s still high-level language (JavaScript), not machine language.
 
