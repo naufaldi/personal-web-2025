@@ -9,7 +9,6 @@ const SITE_TITLE = 'Faldi - Software Engineer Portfolio'
 const SITE_DESCRIPTION =
   'Personal portfolio of Naufaldi Rafif Satriya, a software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.'
 const DEFAULT_IMAGE = '/image-2.jpg'
-const GENERATED_TODAY = new Date().toISOString().slice(0, 10)
 
 type ContentKind = 'blog' | 'project' | 'short'
 
@@ -22,8 +21,11 @@ interface MarkdownFrontmatter {
     name?: string
   }
   date?: string | Date
+  updatedAt?: string | Date
+  noindex?: boolean
   image?: string
   tags?: string[]
+  techStack?: string[]
 }
 
 interface ContentItem {
@@ -31,9 +33,12 @@ interface ContentItem {
   title: string
   slug: string
   description: string
-  date: string
+  date?: string
+  lastmod?: string
+  noindex?: boolean
   image?: string
   tags?: string[]
+  techStack?: string[]
   category?: string
   content: string
   author?: string
@@ -41,19 +46,16 @@ interface ContentItem {
 
 interface RouteBuildResult {
   routes: SeoRoute[]
-  blogs: ContentItem[]
-  projects: ContentItem[]
   shorts: ContentItem[]
 }
 
 const staticRoutes: SeoRoute[] = [
-  { path: '/experience', title: 'Experience - Naufaldi Rafif Satriya', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, lastmod: GENERATED_TODAY, priority: 0.8, changefreq: 'monthly', image: DEFAULT_IMAGE, kind: 'page' },
+  { path: '/experience', title: 'Experience - Naufaldi Rafif Satriya', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, priority: 0.8, changefreq: 'monthly', image: DEFAULT_IMAGE, kind: 'page' },
   {
     path: '/',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     canonicalUrl: `${SITE_URL}/`,
-    lastmod: GENERATED_TODAY,
     priority: 1,
     changefreq: 'weekly',
     image: DEFAULT_IMAGE,
@@ -65,7 +67,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'Learn about Naufaldi Rafif Satriya, his software engineering journey, technical focus, mentoring work, and current professional direction.',
     canonicalUrl: `${SITE_URL}/about`,
-    lastmod: GENERATED_TODAY,
     priority: 0.9,
     changefreq: 'monthly',
     image: DEFAULT_IMAGE,
@@ -77,7 +78,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/projects`,
-    lastmod: GENERATED_TODAY,
     priority: 0.9,
     changefreq: 'weekly',
     image: DEFAULT_IMAGE,
@@ -89,7 +89,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'Technical writing, engineering notes, career reflections, and frontend development articles by Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/blogs`,
-    lastmod: GENERATED_TODAY,
     priority: 0.9,
     changefreq: 'daily',
     image: DEFAULT_IMAGE,
@@ -101,7 +100,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.',
     canonicalUrl: `${SITE_URL}/speaker`,
-    lastmod: GENERATED_TODAY,
     priority: 0.85,
     changefreq: 'monthly',
     image: DEFAULT_IMAGE,
@@ -114,7 +112,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'Books Naufaldi Rafif Satriya is reading, recommends, or wants to revisit for software engineering and product thinking.',
     canonicalUrl: `${SITE_URL}/book`,
-    lastmod: GENERATED_TODAY,
     priority: 0.5,
     changefreq: 'monthly',
     image: DEFAULT_IMAGE,
@@ -125,7 +122,6 @@ const staticRoutes: SeoRoute[] = [
     title: 'Photography - Naufaldi Rafif Satriya',
     description: 'Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.',
     canonicalUrl: `${SITE_URL}/photography`,
-    lastmod: GENERATED_TODAY,
     priority: 0.5,
     changefreq: 'monthly',
     image: DEFAULT_IMAGE,
@@ -137,7 +133,6 @@ const staticRoutes: SeoRoute[] = [
     description:
       'A personal collection of manhwa and reading interests from Naufaldi Rafif Satriya.',
     canonicalUrl: `${SITE_URL}/manhwa`,
-    lastmod: GENERATED_TODAY,
     priority: 0.4,
     changefreq: 'monthly',
     image: DEFAULT_IMAGE,
@@ -186,21 +181,15 @@ const truncate = (value: string, length = 155) => {
 }
 
 const formatDate = (value?: string | Date) => {
-  if (!value) {
-    return GENERATED_TODAY
-  }
-
+  if (!value) return undefined
   const date = value instanceof Date ? value : new Date(value)
-
-  if (Number.isNaN(date.getTime())) {
-    return GENERATED_TODAY
-  }
-
-  return date.toISOString().slice(0, 10)
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString().slice(0, 10)
 }
 
-const byNewest = (a: ContentItem, b: ContentItem) =>
-  new Date(b.date).getTime() - new Date(a.date).getTime()
+const compare = (a: string, b: string) => a < b ? -1 : a > b ? 1 : 0
+
+export const byNewestRoute = (a: SeoRoute, b: SeoRoute) =>
+  compare(b.date ?? '', a.date ?? '') || compare(a.path, b.path)
 
 const isLowQualityContent = (item: {
   title?: string
@@ -248,16 +237,15 @@ const readMarkdownDirectory = async (kind: ContentKind) => {
     const parsed = fm<MarkdownFrontmatter>(raw)
     const frontmatter = parsed.attributes
 
-    if (isLowQualityContent(frontmatter)) {
+    if (isLowQualityContent(frontmatter) ||
+        (kind === 'blog' && frontmatter.slug?.trim().toLowerCase() === 'community')) {
       continue
     }
 
     const title = decodeEntities(frontmatter.title?.trim() ?? '')
     const slug = frontmatter.slug?.trim() ?? ''
     const content = parsed.body.trim()
-    const description = frontmatter.description
-      ? truncate(frontmatter.description)
-      : truncate(content)
+    const description = truncate(frontmatter.description ?? '') || truncate(content)
 
     items.push({
       kind,
@@ -265,15 +253,18 @@ const readMarkdownDirectory = async (kind: ContentKind) => {
       slug,
       description,
       date: formatDate(frontmatter.date),
+      lastmod: formatDate(frontmatter.updatedAt),
+      noindex: frontmatter.noindex === true,
       image: frontmatter.image ? decodeEntities(frontmatter.image) : undefined,
       tags: frontmatter.tags,
+      techStack: frontmatter.techStack,
       category: frontmatter.category,
       content,
       author: frontmatter.author?.name,
     })
   }
 
-  return items.sort(byNewest)
+  return items.sort((a, b) => compare(b.date ?? '', a.date ?? '') || compare(a.slug, b.slug))
 }
 
 const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
@@ -296,15 +287,19 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
     return {
       path: `${basePath}/${item.slug}`,
       title: `${item.title} - ${titleSuffix} - Naufaldi Rafif Satriya`,
+      contentTitle: item.title,
       description: item.description,
       canonicalUrl: `${SITE_URL}${basePath}/${item.slug}`,
-      lastmod: item.date,
+      lastmod: item.lastmod,
+      noindex: item.noindex,
       priority,
       changefreq: 'monthly',
       image: toAbsoluteUrl(item.image),
       kind: item.kind,
       content: item.content,
       tags: item.tags,
+      techStack: item.techStack,
+      category: item.category,
       date: item.date,
       author: item.author ?? SITE_NAME,
     }
@@ -440,16 +435,10 @@ export const buildSeoRoutes = async (): Promise<RouteBuildResult> => {
   ])
 
   const contentRoutes = createContentRoutes([...projects, ...blogs])
-  const routes = [...staticRoutes, ...contentRoutes].sort((a, b) => {
-    if (a.path === '/') return -1
-    if (b.path === '/') return 1
-    return a.path.localeCompare(b.path)
-  })
+  const routes = [...staticRoutes, ...contentRoutes].sort((a, b) => compare(a.path, b.path))
 
   return {
     routes,
-    blogs,
-    projects,
     shorts,
   }
 }

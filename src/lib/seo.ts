@@ -41,9 +41,10 @@ export type ChangeFrequency =
 export interface SeoRoute {
   path: string
   title: string
+  contentTitle?: string
   description: string
   canonicalUrl: string
-  lastmod: string
+  lastmod?: string
   priority: number
   changefreq: ChangeFrequency
   image?: string
@@ -51,6 +52,8 @@ export interface SeoRoute {
   noindex?: boolean
   content?: string
   tags?: string[]
+  techStack?: string[]
+  category?: string
   date?: string
   author?: string
 }
@@ -67,94 +70,6 @@ export interface JsonLdPayload {
   '@context'?: 'https://schema.org'
   '@type': string
   [key: string]: JsonLdValue | undefined
-}
-
-export interface StaticRouteMeta {
-  path: string
-  title: string
-  description: string
-  changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly'
-  priority: number
-}
-
-export const STATIC_ROUTES: StaticRouteMeta[] = [
-  {
-    path: '/',
-    title: `${SITE_NAME} – Software Engineer Portfolio`,
-    description: SITE_DESCRIPTION,
-    changefreq: 'weekly',
-    priority: 1.0,
-  },
-  {
-    path: '/about',
-    title: `About – ${SITE_NAME}`,
-    description:
-      'Extended profile of Naufaldi Rafif Satriya: software engineering background, mentorship, community work, and current focus on product systems.',
-    changefreq: 'monthly',
-    priority: 0.9,
-  },
-  {
-    path: '/experience',
-    title: `Experience – ${SITE_NAME}`,
-    description:
-      'Software engineering roles, achievements, and technologies from 2018 to today.',
-    changefreq: 'monthly',
-    priority: 0.9,
-  },
-  {
-    path: '/projects',
-    title: `Projects – ${SITE_NAME}`,
-    description:
-      'Curated software projects spanning frontend systems, backend work, content sites, and experiments.',
-    changefreq: 'weekly',
-    priority: 0.9,
-  },
-  {
-    path: '/blogs',
-    title: `Blog – ${SITE_NAME}`,
-    description:
-      'Technical writing, personal essays, and engineering notes on frontend, product delivery, and developer experience.',
-    changefreq: 'daily',
-    priority: 0.9,
-  },
-  {
-    path: '/speaker',
-    title: `Speaker & Mentor – ${SITE_NAME}`,
-    description:
-      'Speaking engagements, mentoring sessions, and community work by Naufaldi Rafif Satriya.',
-    changefreq: 'monthly',
-    priority: 0.85,
-  },
-
-  {
-    path: '/book',
-    title: `Books – ${SITE_NAME}`,
-    description: 'Reading list, currently reading titles, and book recommendations.',
-    changefreq: 'monthly',
-    priority: 0.5,
-  },
-  {
-    path: '/photography',
-    title: `Photography – ${SITE_NAME}`,
-    description: 'Photographs by Naufaldi Rafif Satriya, featuring everyday moments and Codex Meetup Jakarta.',
-    changefreq: 'monthly',
-    priority: 0.5,
-  },
-  {
-    path: '/manhwa',
-    title: `Manhwa – ${SITE_NAME}`,
-    description: 'Personal manhwa reading list and recommendations.',
-    changefreq: 'monthly',
-    priority: 0.4,
-  },
-]
-
-const EXCLUDED_BLOG_SLUGS = new Set(['community', 'coming-soon'])
-
-export const isIndexableBlogSlug = (slug: string, category?: string): boolean => {
-  if (category === 'draft') return false
-  if (EXCLUDED_BLOG_SLUGS.has(slug)) return false
-  return true
 }
 
 export const canonicalUrl = (path: string): string => {
@@ -174,9 +89,6 @@ export const formatPageTitle = (title: string): string => {
   if (title.includes('–') || title.includes('|')) return title
   return `${title} – ${SITE_NAME}`
 }
-
-export const getStaticRouteMeta = (path: string): StaticRouteMeta | undefined =>
-  STATIC_ROUTES.find((route) => route.path === path)
 
 export const buildPersonJsonLd = (): Record<string, unknown> => ({
   '@type': 'Person',

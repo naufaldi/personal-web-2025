@@ -124,6 +124,7 @@ Submit the sitemap in Google Search Console.
 
 | Change | Update |
 |--------|--------|
+| Substantive article or project revision | Set the markdown `updatedAt` date (`YYYY-MM-DD`). The sitemap omits `lastmod` when this date is unknown. |
 | New static route | Add to `scripts/seo-data.ts`; keep legacy metadata aligned; regenerate and verify route HTML |
 | New blog/project/short markdown | Regenerate discoverability files |
 | Product positioning change | Sync `scripts/seo-data.ts`, `src/lib/seo.ts`, and generated LLM files |
