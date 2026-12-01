@@ -1,3 +1,13 @@
+/* Reserve the toolbar's wrapped height without exposing controls before the archive script is ready. */
+@layer base {
+  @media (scripting: enabled) {
+    .archive-layout > main:has(> .writing-board) > .editorial-controls > :is(.archive-search, .archive-filters)[hidden] {
+      display: flex !important;
+      visibility: hidden;
+    }
+  }
+}
+
 /* Writing board card anatomy and compact flow. The >=1024px canvas placement lives in viewport.css. */
 .writing-board .writing-artifact { display: flex; flex-direction: column; gap: 16px; }
 .writing-board .writing-artifact:hover { text-decoration: none; }
