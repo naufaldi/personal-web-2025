@@ -1,5 +1,5 @@
 import { createJsonLdForRoute, siteMetadata } from './seo-data'
-import type { JsonLdPayload, SeoRoute } from '../src/lib/seo'
+import { absoluteImageUrl, DEFAULT_OG_IMAGE, DEFAULT_OG_IMAGE_ALT, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
 
 const escapeHtml = (value: string) =>
@@ -10,20 +10,6 @@ const escapeHtml = (value: string) =>
     .replace(/"/g, '&quot;')
 
 const escapeAttribute = (value: string) => escapeHtml(value).replace(/'/g, '&#39;')
-
-const toAbsoluteUrl = (url?: string) => {
-  const fallback = `${siteMetadata.siteUrl}${siteMetadata.defaultImage}`
-
-  if (!url) {
-    return fallback
-  }
-
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url
-  }
-
-  return `${siteMetadata.siteUrl}${url.startsWith('/') ? url : `/${url}`}`
-}
 
 const renderJsonLd = (payloads: JsonLdPayload[]) =>
   payloads
@@ -163,7 +149,7 @@ export const renderStaticContent = (route: SeoRoute) => {
     ? `<ul aria-label="Tags">${route.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`
     : ''
   const image = route.image
-    ? `<img src="${escapeAttribute(toAbsoluteUrl(route.image))}" alt="${escapeAttribute(route.title)}" loading="eager" decoding="async" />`
+    ? `<img src="${escapeAttribute(absoluteImageUrl(route.image))}" alt="${escapeAttribute(route.title)}" loading="eager" decoding="async" />`
     : ''
 
   return `<main data-prerendered-content="true" style="max-width: 760px; margin: 0 auto; padding: 48px 24px; font-family: system-ui, sans-serif; line-height: 1.7;">
@@ -184,7 +170,8 @@ export const renderStaticContent = (route: SeoRoute) => {
 }
 
 export const renderSeoBlock = (route: SeoRoute) => {
-  const image = toAbsoluteUrl(route.image)
+  const image = absoluteImageUrl(route.image)
+  const imageAlt = image === DEFAULT_OG_IMAGE ? DEFAULT_OG_IMAGE_ALT : route.title
   const type = route.kind === 'blog' ? 'article' : 'website'
   const jsonLd = renderJsonLd(createJsonLdForRoute(route))
 
@@ -198,15 +185,14 @@ export const renderSeoBlock = (route: SeoRoute) => {
     <meta property="og:description" content="${escapeHtml(route.description)}" />
     <meta property="og:url" content="${escapeHtml(route.canonicalUrl)}" />
     <meta property="og:image" content="${escapeHtml(image)}" />
-    <meta property="og:image:alt" content="${escapeHtml(route.title)}" />
+    <meta property="og:image:alt" content="${escapeHtml(imageAlt)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@f2aldi" />
     <meta name="twitter:creator" content="@f2aldi" />
     <meta name="twitter:title" content="${escapeHtml(route.title)}" />
     <meta name="twitter:description" content="${escapeHtml(route.description)}" />
     <meta name="twitter:image" content="${escapeHtml(image)}" />
-    <meta name="twitter:image:alt" content="${escapeHtml(route.title)}" />
+    <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}" />
     ${route.noindex ? '<meta name="robots" content="noindex, nofollow" />' : '<meta name="robots" content="index, follow" />'}
     ${jsonLd}`
 }
-

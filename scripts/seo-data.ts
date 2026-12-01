@@ -1,14 +1,13 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import fm from 'front-matter'
-import type { JsonLdPayload, SeoRoute } from '../src/lib/seo'
+import { absoluteImageUrl, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
 const SITE_URL = 'https://naufaldi.com'
 const SITE_NAME = 'Naufaldi Rafif Satriya'
 const SITE_TITLE = 'Faldi - Software Engineer Portfolio'
 const SITE_DESCRIPTION =
   'Personal portfolio of Naufaldi Rafif Satriya, a software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.'
-const DEFAULT_IMAGE = '/image-2.jpg'
 
 type ContentKind = 'blog' | 'project'
 
@@ -49,7 +48,7 @@ interface RouteBuildResult {
 }
 
 const staticRoutes: SeoRoute[] = [
-  { path: '/experience', title: 'Experience - Naufaldi Rafif Satriya', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, priority: 0.8, changefreq: 'monthly', image: DEFAULT_IMAGE, kind: 'page' },
+  { path: '/experience', title: 'Experience - Naufaldi Rafif Satriya', description: 'Software engineering roles, achievements, and technologies from 2018 to today.', canonicalUrl: `${SITE_URL}/experience`, priority: 0.8, changefreq: 'monthly', kind: 'page' },
   {
     path: '/',
     title: SITE_TITLE,
@@ -57,7 +56,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/`,
     priority: 1,
     changefreq: 'weekly',
-    image: DEFAULT_IMAGE,
     kind: 'home',
   },
   {
@@ -68,7 +66,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/about`,
     priority: 0.9,
     changefreq: 'monthly',
-    image: DEFAULT_IMAGE,
     kind: 'page',
   },
   {
@@ -79,7 +76,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/projects`,
     priority: 0.9,
     changefreq: 'weekly',
-    image: DEFAULT_IMAGE,
     kind: 'collection',
   },
   {
@@ -90,7 +86,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/blogs`,
     priority: 0.9,
     changefreq: 'daily',
-    image: DEFAULT_IMAGE,
     kind: 'collection',
   },
   {
@@ -101,7 +96,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/speaker`,
     priority: 0.85,
     changefreq: 'monthly',
-    image: DEFAULT_IMAGE,
     kind: 'page',
   },
 
@@ -113,7 +107,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/book`,
     priority: 0.5,
     changefreq: 'monthly',
-    image: DEFAULT_IMAGE,
     kind: 'page',
   },
   {
@@ -123,7 +116,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/photography`,
     priority: 0.5,
     changefreq: 'monthly',
-    image: DEFAULT_IMAGE,
     kind: 'page',
   },
   {
@@ -134,7 +126,6 @@ const staticRoutes: SeoRoute[] = [
     canonicalUrl: `${SITE_URL}/manhwa`,
     priority: 0.4,
     changefreq: 'monthly',
-    image: DEFAULT_IMAGE,
     kind: 'page',
   },
 ]
@@ -211,18 +202,6 @@ const isLowQualityContent = (item: {
   )
 }
 
-const toAbsoluteUrl = (url?: string) => {
-  if (!url) {
-    return `${SITE_URL}${DEFAULT_IMAGE}`
-  }
-
-  if (url.startsWith('http://') || url.startsWith('https://')) {
-    return url
-  }
-
-  return `${SITE_URL}${url.startsWith('/') ? url : `/${url}`}`
-}
-
 const readMarkdownDirectory = async (kind: ContentKind) => {
   const directory = contentDirectories[kind]
   const entries = await readdir(directory)
@@ -281,7 +260,7 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
       noindex: item.noindex,
       priority,
       changefreq: 'monthly',
-      image: toAbsoluteUrl(item.image),
+      image: absoluteImageUrl(item.image),
       kind: item.kind,
       content: item.content,
       tags: item.tags,
@@ -332,7 +311,7 @@ const basePublisher = {
 } satisfies JsonLdPayload
 
 export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
-  const image = toAbsoluteUrl(route.image)
+  const image = absoluteImageUrl(route.image)
 
   if (route.kind === 'home') {
     return [
@@ -411,7 +390,6 @@ export const siteMetadata = {
   siteName: SITE_NAME,
   siteTitle: SITE_TITLE,
   siteDescription: SITE_DESCRIPTION,
-  defaultImage: DEFAULT_IMAGE,
 }
 
 export const buildSeoRoutes = async (): Promise<RouteBuildResult> => {
