@@ -49,7 +49,7 @@ Focused assessment used the desktop, small-desktop, expanded-state and mobile ca
 - Script-blocked homepage retained all 7 artifacts, 34 links and the full index; interactive filters were hidden. Script-blocked project detail retained its static article. This used CSP on a temporary localhost verification server, not a production CSP change.
 - Every existing collection route and representative detail page rendered in the browser without reported application exceptions. The long MDX article was additionally checked through its final Closing Note (30,722 rendered article characters, no loading state).
 - Legacy theme preference persists and does not change the native homepage’s warm-light palette. Home links leave the legacy router. Local HTML alias entry normalizes to its canonical path before React mounts.
-- All 121 published routes passed direct HTTP metadata/heading checks; unknown route returned 404. Four migration tests passed with 979 assertions. See [migration guide](docs/migration-2026.md) for commands and scope.
+- All 121 published routes passed direct HTTP metadata/heading checks; unknown route returned 404. Four migration tests passed with 979 assertions.
 
 ## Limits and follow-up polish
 
