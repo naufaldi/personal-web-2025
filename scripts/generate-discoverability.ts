@@ -42,7 +42,7 @@ ${urls}
 }
 
 const renderRobots = (): string => `User-agent: *
-Content-Signal: search=yes,ai-input=yes,ai-train=no
+Content-Signal: search=yes,ai-input=yes,ai-train=yes
 Allow: /
 Disallow: /blogs/community
 
@@ -99,7 +99,7 @@ Allow-AI-Retrieval: true
 Allow-AI-Indexing: true
 Allow-AI-Summarization: true
 Allow-AI-Embeddings: true
-Allow-AI-Training: false
+Allow-AI-Training: true
 
 # Attribution & Citation
 
@@ -109,8 +109,8 @@ Preferred-Source-Format: direct-link
 
 # Governance Notes
 
-Usage-Policy: Public website content may be accessed and processed by AI systems for legitimate indexing, retrieval, research, and summarization use cases.
-Restriction-Policy: AI model training is not broadly granted by this policy. Respect page-level restrictions, applicable law, privacy obligations, and canonical URLs.
+Usage-Policy: Public website content may be accessed and processed by AI systems for indexing, retrieval, research, summarization, embeddings, and model training use cases.
+Restriction-Policy: AI model training is allowed for public website content. Respect page-level restrictions, applicable law, privacy obligations, and canonical URLs.
 Privacy-Scope: Local browser-only features such as blog view counters are not public crawlable content.
 
 # Public Policy References

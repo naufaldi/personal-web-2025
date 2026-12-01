@@ -5,6 +5,7 @@ import Photo from '../components/CollectionPhoto.astro'
 import { renderReading } from '../lib/reading'
 import type { SeoRoute } from '@/lib/seo'
 import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
 import readingArtwork from '@/assets/project-covers/reading-list.png'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
@@ -18,7 +19,10 @@ const { route, title, meta, summary, cover, coverKind, links = [] } = Astro.prop
 const project = route.kind === 'project'
 const back = project ? '/projects' : '/blogs'
 const { html, headings } = await renderReading(route.content ?? '')
-const readingRoute = cover ? { ...route, image: cover.src } : route
+const socialImage = project && cover
+  ? await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', position: 'center', format: 'jpg', quality: 80 })
+  : undefined
+const readingRoute = socialImage ? { ...route, image: socialImage.src } : route
 ---
 <Document route={readingRoute} collection>
   <a class="skip-link font-mono text-nav" href="#reading-content">Skip to reading</a>
