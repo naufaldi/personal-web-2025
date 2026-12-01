@@ -1,6 +1,7 @@
 ---
 title: "RFC (Request for Comment) , Apa dan Mengapa?"
 slug: rfc-request-for-comment-apa-dan-mengapa
+language: id
 description: "RFC atau kepanjangannya adalah [Request For Comment](https://en.wikipedia.org/wiki/Request_for_Comments?ref=blog.naufaldi.com) adalah sebuah “Design Dokumen” yang"
 category: "Idea"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Alasan Import SVG sebagai React Component"
 slug: alasan-import-svg-sebagai-react-component
+language: id
 description: "Pernah tidak mencoba untuk merubah warna SVG ? Entah kebutuhannya saat pengguna melakukan hover pada element SVG tersebut atau untuk menyesuaikan SVG dengan tem"
 category: "Technical writer"
 author:

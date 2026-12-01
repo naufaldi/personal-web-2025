@@ -1,6 +1,7 @@
 ---
 title: "Tips Memaksimalkan Magang"
 slug: tips-memaksimalkan-magang
+language: id
 description: "> sebagai fe lvl beginner, dapet magang gaterlalu ketat dedlen tugas2nya karena ngerti disuru buat belajar. pas ngerjain task dibantu chatgpt ngerasa kurang kea"
 category: "Opinions"
 author:

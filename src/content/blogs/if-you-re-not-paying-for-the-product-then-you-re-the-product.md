@@ -1,6 +1,8 @@
 ---
 title: "If you’re not paying for the product, then you’re the product"
 slug: if-you-re-not-paying-for-the-product-then-you-re-the-product
+language: id
+titleLanguage: en
 description: "_”There are only two industries that call their customers ‘users’: illegal drugs and software.”_"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "Library React untuk Membuat Table"
 slug: library-react-untuk-membuat-table
+language: id
 description: "Beberapa waktu lalu, saya mendapatkan tugas untuk bisa memvisualisasi data dari Backend dengan berbagai ragam jenis data. Nah, salah satu cara dengan menampilka"
 category: "Technical writer"
 author:

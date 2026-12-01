@@ -1,6 +1,7 @@
 ---
 title: "Quick Note Showwcase ID : Suka Duka Menjadi Tech Content Creator"
 slug: quick-note-showwcase-id-suka-duka-menjadi-tech-content-creator
+language: id
 description: "* [Sandhika Galih](https://twitter.com/sandhikagalih?ref=blog.naufaldi.com)"
 category: "Technical writer"
 author:

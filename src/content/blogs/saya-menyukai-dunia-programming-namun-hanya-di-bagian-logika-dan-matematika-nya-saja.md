@@ -1,6 +1,7 @@
 ---
 title: "Saya menyukai dunia programming namun hanya di bagian logika dan matematika nya saja"
 slug: saya-menyukai-dunia-programming-namun-hanya-di-bagian-logika-dan-matematika-nya-saja
+language: id
 description: "Kemarin lusa, saya mendapatkan permintaan jawaban menarik di Quora Indonesia."
 category: "Technical writer"
 author:

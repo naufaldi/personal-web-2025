@@ -1,6 +1,7 @@
 ---
 title: "Cara Import SVG sebagai React Component di NextJS"
 slug: cara-import-svg-sebagai-react-component-di-nextjs
+language: id
 description: "NextJS secara default tidak mendukung untuk bisa melakukan import pada SVG sebagai sebuah React Component. Sehingga, kita akan kesulitan bila melakukan perubaha"
 category: "Technical writer"
 author:

@@ -1,6 +1,8 @@
 ---
 title: "State Management in ReactJS"
 slug: state-management-in-reactjs
+language: id
+titleLanguage: en
 description: "> code; buat para react developer nih, kalian lebih sering gunain redux daripada react context kah?"
 category: "Technical writer"
 author:

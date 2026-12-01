@@ -1,6 +1,7 @@
 ---
 title: "Repository Github untuk meningkatkan Skill Pemrograman"
 slug: repository-github-untuk-meningkatkan-skill-pemrograman
+language: id
 description: "Meningkatkan skill pemrograman tidak hanya selalu berkutat pada proses pengerjaan proyek secara langsung. Melainkan juga dengan melakukan kegiatan lainnya seper"
 category: "Technical writer"
 author:

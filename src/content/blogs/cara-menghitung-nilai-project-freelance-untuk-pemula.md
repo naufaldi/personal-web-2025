@@ -1,6 +1,7 @@
 ---
 title: "Cara Menghitung Nilai Project Freelance untuk Pemula"
 slug: cara-menghitung-nilai-project-freelance-untuk-pemula
+language: id
 description: "Kemarin sudah ada rencana untuk share gimana cara menentukan harga Freelance untuk Software Engineer. Berikut ini cara menghitung freelance frontend engineer be"
 category: "My journey"
 author:

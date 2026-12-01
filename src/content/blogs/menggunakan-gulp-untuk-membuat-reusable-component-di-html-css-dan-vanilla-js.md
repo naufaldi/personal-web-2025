@@ -1,6 +1,7 @@
 ---
 title: "Menggunakan Gulp untuk membuat Reusable Component di HTML,CSS dan Vanilla JS"
 slug: menggunakan-gulp-untuk-membuat-reusable-component-di-html-css-dan-vanilla-js
+language: id
 description: "Gulp merupakan salah satu tools untuk proses _task management_ seperti automasi, _testing_, _build_, _deploy_ dll. Gulp dibuat dengan NodeJS yang bisa digunakan"
 category: "Technical writer"
 author:

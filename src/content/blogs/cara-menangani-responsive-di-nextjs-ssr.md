@@ -1,6 +1,7 @@
 ---
 title: "Cara Menangani Responsive di NextJS ( SSR )"
 slug: cara-menangani-responsive-di-nextjs-ssr
+language: id
 description: "Saat menggunakan library `react-responsive` dan menggabungkannya dengan NextJS serta Twin's / `twin.macro` saya mendapatkan permasalahan. Saat menggunakan `rea"
 category: "Technical writer"
 author:

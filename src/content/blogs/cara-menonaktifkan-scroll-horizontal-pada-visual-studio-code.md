@@ -1,6 +1,7 @@
 ---
 title: "Cara Menonaktifkan Scroll Horizontal pada Visual Studio Code"
 slug: cara-menonaktifkan-scroll-horizontal-pada-visual-studio-code
+language: id
 description: "Secara default, VS Code memiliki fitur untuk membuat kode editor kita bisa discroll secara horizontal. Hal ini akan kerasa ketika kita menggunakan HTML atau men"
 category: "Technical writer"
 author:

@@ -1,6 +1,7 @@
 ---
 title: "twin.macro Sebagai Alternatif menggunakan TailwindCSS dan CSS-in-JS"
 slug: twin-macro-sebagai-alternatif-menggunakan-tailwindcss-dan-css-in-js
+language: id
 description: "twin.macro adalah salah satu library yang dibuat oleh [Ben Rogerson](https://github.com/ben-rogerson?ref=blog.naufaldi.com), menggunakan Tailwind dan mencampurkann"
 category: "Technical writer"
 author:

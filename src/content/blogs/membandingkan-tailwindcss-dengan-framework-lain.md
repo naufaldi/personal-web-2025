@@ -1,6 +1,7 @@
 ---
 title: "Membandingkan TailwindCSS dengan Framework Lain"
 slug: membandingkan-tailwindcss-dengan-framework-lain
+language: id
 description: "TailwindCSS merupakan sebuah Framework CSS yang dibuat oleh [Adam Wathan](https://twitter.com/adamwathan?ref=blog.naufaldi.com). Tidak main-main, pertumbuhan [Tail"
 category: "Technical writer"
 author:

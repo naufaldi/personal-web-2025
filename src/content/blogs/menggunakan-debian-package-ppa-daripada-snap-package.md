@@ -1,6 +1,7 @@
 ---
 title: "Menggunakan Debian Package / PPA daripada Snap Package"
 slug: menggunakan-debian-package-ppa-daripada-snap-package
+language: id
 description: "Beberapa waktu lalu saat saya menggunakan ubuntu, saya mencoba untuk melakukan install semua aplikasi Ubuntu dengan menggunakan snap."
 category: "Technical writer"
 author:

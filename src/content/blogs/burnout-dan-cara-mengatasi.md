@@ -1,6 +1,7 @@
 ---
 title: "Burnout dan Cara Mengatasi"
 slug: burnout-dan-cara-mengatasi
+language: id
 description: "> Burnout merupakan istilah yang digunakan untuk menggambarkan kondisi stres berat yang dipicu oleh pekerjaan. Burnout tidak boleh dibiarkan berlarut-larut dan"
 category: "Technical writer"
 author:

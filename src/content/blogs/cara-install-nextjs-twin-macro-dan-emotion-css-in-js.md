@@ -1,6 +1,7 @@
 ---
 title: "Cara Install NextJS twin.macro dan Emotion CSS-in-JS"
 slug: cara-install-nextjs-twin-macro-dan-emotion-css-in-js
+language: id
 description: "Ada beberapa kemudahan ketika kita menggunakan twin.macro dan Emotion pada proyek NextJS kita, seperti yang telah saya tuliskan pada [_twin.macro Sebagai Altern"
 category: "Technical writer"
 author:

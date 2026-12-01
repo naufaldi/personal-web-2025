@@ -1,6 +1,7 @@
 ---
 title: "Pentingnya Bahasa Inggris untuk Pemrogram"
 slug: pentingnya-bahasa-inggris-untuk-pemrogram
+language: id
 description: "Pernah merasa tidak, saat membaca tutorial di stackoverflow meresa kebingungan dengan penjelasan / tulisan tersebut?"
 category: "Technical writer"
 author:

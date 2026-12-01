@@ -40,6 +40,8 @@ export type ChangeFrequency =
   | 'yearly'
   | 'never'
 
+export type ArticleLanguage = 'en' | 'id'
+
 export interface SeoRoute {
   path: string
   title: string
@@ -53,6 +55,8 @@ export interface SeoRoute {
   kind: SeoRouteKind
   noindex?: boolean
   content?: string
+  language?: ArticleLanguage
+  titleLanguage?: ArticleLanguage
   tags?: string[]
   techStack?: string[]
   category?: string

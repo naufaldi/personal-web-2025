@@ -1,6 +1,7 @@
 ---
 title: "Step by Step Belajar Frontend untuk Pemula"
 slug: step-by-step-belajar-frontend-untuk-pemula
+language: id
 description: "Sering kali di Twitter atau saat ngopi bareng temen, banyak banget yang menanyakan terkait Roadmap apa saja yang harus dipelajari oleh seorang Frontend, Bahkan"
 category: "Technical writer"
 author:

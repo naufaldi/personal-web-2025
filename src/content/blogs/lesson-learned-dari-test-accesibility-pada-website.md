@@ -1,6 +1,7 @@
 ---
 title: "Lesson Learned dari Test Accesibility pada Website"
 slug: lesson-learned-dari-test-accesibility-pada-website
+language: id
 description: "Accesibility konsep yang merujuk pada pengembangan dan desain web untuk memastikan kemudahan akses digital atau online bagi semua orang, baik yang mampu maupun"
 category: "Technical writer"
 author:

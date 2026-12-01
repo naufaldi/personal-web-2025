@@ -1,6 +1,8 @@
 ---
 title: "Firefox Relay, For Anonymous Email"
 slug: firefox-relay-for-anonymous-email
+language: id
+titleLanguage: en
 description: "> Firefox Relay⁩ email masks protect your true email address from public view, automatically forwarding messages to your true inbox. Now you can receive only th"
 category: "Technical writer"
 author:

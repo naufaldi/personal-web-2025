@@ -1,6 +1,7 @@
 ---
 title: "Mencegah Scrolling Saat Modal Terbuka"
 slug: mencegah-scrolling-saat-modal-terbuka
+language: id
 description: "Permasalahan yang saya alami adalah ketika membuat sebuah fitur pada landingpage, lalu kita membuat sebuah komponen baru untuk menampilkan `Modal` pada Landingp"
 category: "Technical writer"
 author:

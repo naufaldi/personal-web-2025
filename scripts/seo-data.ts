@@ -1,7 +1,7 @@
 import { readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import fm from 'front-matter'
-import { absoluteImageUrl, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
+import { absoluteImageUrl, type ArticleLanguage, type JsonLdPayload, type SeoRoute } from '../src/lib/seo'
 
 const SITE_URL = 'https://naufaldi.com'
 const SITE_NAME = 'Naufaldi Rafif Satriya'
@@ -16,6 +16,8 @@ interface MarkdownFrontmatter {
   slug?: string
   description?: string
   category?: string
+  language?: ArticleLanguage
+  titleLanguage?: ArticleLanguage
   author?: {
     name?: string
   }
@@ -40,6 +42,8 @@ interface ContentItem {
   techStack?: string[]
   category?: string
   content: string
+  language?: ArticleLanguage
+  titleLanguage?: ArticleLanguage
   author?: string
 }
 
@@ -237,6 +241,8 @@ const readMarkdownDirectory = async (kind: ContentKind) => {
       techStack: frontmatter.techStack,
       category: frontmatter.category,
       content,
+      language: frontmatter.language,
+      titleLanguage: frontmatter.titleLanguage,
       author: frontmatter.author?.name,
     })
   }
@@ -263,6 +269,8 @@ const createContentRoutes = (items: ContentItem[]): SeoRoute[] =>
       image: absoluteImageUrl(item.image),
       kind: item.kind,
       content: item.content,
+      language: item.language,
+      titleLanguage: item.titleLanguage,
       tags: item.tags,
       techStack: item.techStack,
       category: item.category,
@@ -350,6 +358,7 @@ export const createJsonLdForRoute = (route: SeoRoute): JsonLdPayload[] => {
       description: route.description,
       url: route.canonicalUrl,
       image,
+      inLanguage: route.language ?? 'en',
       datePublished: route.date ?? route.lastmod,
       dateModified: route.lastmod,
       author: basePublisher,
