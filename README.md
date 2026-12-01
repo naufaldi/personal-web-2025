@@ -117,6 +117,12 @@ After the release, run `bun run deploy:smoke https://naufaldi.com <full-git-sha>
 
 For an approved rollback, identify the last known good version and its Git SHA in Cloudflare Deployments. Roll back to that version in the dashboard or with `bun x --no-install wrangler rollback <version-id>`. A rollback changes live traffic immediately. Repeat the smoke check with the restored release SHA. For a version older than the revision marker, verify the active Worker version and check the route, alias, crawler files, and 404 manually.
 
+### Response headers
+
+Wrangler applies the static rules in `public/_headers` after Astro copies them to `dist`. The CSP is report-only: check browser console reports for current inline scripts, article media, and any analytics injected by Cloudflare before enforcing it or enabling a report collector. The release build adds one-day HSTS for `naufaldi.com` only. It does not request preload or cover subdomains.
+
+Only fingerprinted `/_astro/*` files are immutable for one year. HTML, crawler files and unversioned media and fonts keep Cloudflare's revalidation defaults. The release marker uses `no-store`. In Wrangler preview and after an approved release, inspect a page, a missing URL, an actual `/_astro/` asset, the sitemap, and an unversioned font. Check for dashboard rules that override the file before relying on the live headers.
+
 ## License
 
 [MIT](./LICENSE) — Naufaldi Rafif Satriya
