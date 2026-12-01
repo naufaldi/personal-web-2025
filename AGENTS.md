@@ -22,7 +22,7 @@ Key files for reference:
 
 - `bun run dev`: Start the Astro dev server
 - `bun run generate:discoverability`: Regenerate `sitemap.xml`, `llms.txt`, and `llms-full.txt`
-- `bun run build`: Generate discoverability files, Astro/TypeScript checks, static Astro build and HTML aliases
+- `bun run build`: Generate discoverability files, run Astro/TypeScript checks, and build static Astro pages
 - `bun run preview`: Preview production build locally
 - `bun install`: Install dependencies (creates bun.lock)
 - `bun add <package>`: Add new dependency
@@ -180,8 +180,7 @@ import { projectEntries } from '@/data/projectCollection'
 ### Deployment & Build
 
 - Static Astro output; `dist/` includes route HTML and a 404 page
-- Build command runs discoverability generation, Astro/TypeScript checks, Astro static generation and HTML alias copying
-- Host: Cloudflare Workers static assets configured by `wrangler.jsonc` (`not_found_handling: 404-page`, `html_handling: drop-trailing-slash`); no SPA fallback and no Netlify/Docker config
+- Host: Cloudflare Workers static assets configured by `wrangler.jsonc` (`not_found_handling: 404-page`, `html_handling: drop-trailing-slash`). Use Wrangler to test HTML redirects and hard 404s.
 - Deploy: `bun run deploy` (build + `wrangler deploy`); `bun run deploy:dry-run` validates the bundle first
 - Env vars: Inject at build or runtime as needed; do not commit secrets
 

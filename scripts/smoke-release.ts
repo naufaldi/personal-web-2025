@@ -27,10 +27,13 @@ if (!(await blogs.text()).includes('rel="canonical" href="https://naufaldi.com/b
   throw new Error('/blogs: missing its production canonical URL')
 }
 
-const alias = await check('/blogs.html', 307)
-const location = alias.headers.get('location')
-if (!location || new URL(location, alias.url).href !== new URL('/blogs', baseUrl).href) {
-  throw new Error(`/blogs.html: expected a same-origin redirect to /blogs, got ${location}`)
+const query = '?ref=a%2Fb&ref=2'
+for (const path of ['/blogs/', '/blogs.html', '/blogs/index.html']) {
+  const redirect = await check(`${path}${query}`, 307)
+  const location = redirect.headers.get('location')
+  if (!location || new URL(location, redirect.url).href !== new URL(`/blogs${query}`, baseUrl).href) {
+    throw new Error(`${path}: expected a same-origin redirect to /blogs${query}, got ${location}`)
+  }
 }
 
 for (const [path, snippet] of [
@@ -44,4 +47,4 @@ for (const [path, snippet] of [
 }
 
 await check('/__release-smoke-missing__', 404)
-console.log(`Verified ${revision}, /blogs, the HTML alias, crawler files and a hard 404.`)
+console.log(`Verified ${revision}, /blogs, canonical redirects, crawler files and a hard 404.`)

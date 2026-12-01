@@ -105,7 +105,9 @@ bun run deploy          # build and publish with wrangler
 
 For a Cloudflare release, run `bun run deploy:dry-run` from a clean Git checkout. Once a production deploy is approved, `bun run deploy` builds and uploads the site with the checkout's full Git SHA in `/build-revision.json`. If deploying a prebuilt artifact instead, produce it with `bun run build:release`.
 
-After the release, run `bun run deploy:smoke https://naufaldi.com <full-git-sha>` with the SHA from the release, not a fresh lookup of `main`. This read-only check compares the marker and verifies `/blogs`, its HTML alias, crawler files and an unknown URL. The marker identifies the asset release; a cache hit on an HTML route does not identify the Worker version that served it. If the smoke check fails, compare the active version in Cloudflare with the intended release before diagnosing cache behavior.
+After the release, run `bun run deploy:smoke https://naufaldi.com <full-git-sha>` with the SHA from the release, not a fresh lookup of `main`. This read-only check compares the marker and verifies `/blogs`, its canonical redirects, crawler files and an unknown URL. The marker identifies the asset release; a cache hit on an HTML route does not identify the Worker version that served it. If the smoke check fails, compare the active version in Cloudflare with the intended release before diagnosing cache behavior.
+
+Cloudflare serves published pages at slashless URLs, except for `/`. Wrangler redirects trailing slashes and both `.html` and `/index.html` variants with 307, preserving the query string. Test these redirects with Wrangler rather than `astro preview`. Before changing `workers.dev` or preview URLs, verify what uses them in the Cloudflare dashboard and check for overlapping redirect rules on `naufaldi.com`.
 
 ## License
 
