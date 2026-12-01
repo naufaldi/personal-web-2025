@@ -13,21 +13,36 @@ const published = new Set(routes.map(route => route.path))
 const entries = writingEntries.filter(entry => entry.href && published.has(entry.href))
 const baseCategories = ['All', 'Journey', 'Ideas', 'Technical', 'Opinions']
 const categories = [...baseCategories, ...new Set(entries.flatMap(entry => entry.categories).filter(category => !baseCategories.includes(category)))]
-const photos = [null, { image: workspace, alt: 'Faldi’s workspace' }, { image: personal, alt: 'Two game controllers in front of a screen' }, { image: workspace, alt: 'Monitors on Faldi’s desk' }, { image: community, alt: 'Friends gathered at a cafe' }]
+// Board slots, in reading order. Each photo appears once; text-only slots carry no image.
+const slots = [
+  { id: 'menulis-untuk-membuat-sejarah', slot: 'lead' },
+  { id: 'reading-book', slot: 'feature', photo: { image: personal, alt: 'Two game controllers in front of a screen', sizes: '(min-width: 1024px) 32vw, (min-width: 768px) 95vw, 90vw' } },
+  { id: 'harus-ya-mahir-menuliskan-kode', slot: 'aside', photo: { image: workspace, alt: 'Monitors on Faldi’s desk', sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 48vw, 90vw' } },
+  { id: 'pelajaran-yang-saya-dapatkan-saat-memberikan-mentorship-frontend', slot: 'mentorship', photo: { image: community, alt: 'Friends gathered at a cafe', sizes: '(min-width: 1024px) 16vw, (min-width: 768px) 48vw, 90vw' } },
+  { id: 'state-management-in-reactjs', slot: 'note' },
+] as const
+const board = slots.map(({ id, ...slot }) => {
+  const entry = featuredWriting.find(entry => entry.id === id)
+  if (!entry) throw new Error(`Missing featured essay: ${id}`)
+  return { ...slot, entry, meta: [entry.categories.join(' / '), ...entry.meta.split(' / ')] }
+})
 ---
 <Archive path="/blogs" title="Writing" entries={entries} categories={categories} searchable>
   <div class="archive-board writing-board" data-board>
     <h1 class="archive-title font-display">WRITING</h1>
     <p class="archive-margin font-mono text-caption">Thoughts<br />Notes<br />Essays<br />In progress</p>
-    {featuredWriting.map((entry, index) => <a href={entry.href} class={`archive-artifact writing-artifact writing-artifact-${index + 1}`} data-feature-category={entry.categories.join('|')} data-search={`${entry.title} ${entry.description ?? ''} ${entry.meta}`} aria-label={`Read ${entry.title}`}>
-      {photos[index] && <div class="writing-photo"><Photo image={photos[index]!.image} alt={photos[index]!.alt} eager={index < 3} sizes="(min-width: 1024px) 9vw, (min-width: 768px) 37vw, 90vw" /></div>}
-      <div class="writing-copy">
-        <p class="font-mono text-caption">{entry.categories.join(' / ')} / {entry.meta}</p>
-        <h2>{entry.title}</h2>
-        {entry.description && <p class="writing-excerpt text-body">{entry.description}</p>}
-        <span class="editorial-link font-mono text-nav">Read essay <span class="text-vermilion" aria-hidden="true">↗</span></span>
-      </div>
-    </a>)}
-    <figure class="archive-decoration writing-life"><Photo image={portrait} alt="Faldi outdoors" sizes="(min-width: 1024px) 7vw, (min-width: 768px) 29vw, 85vw" /><figcaption class="font-mono text-caption">People /<br />Beyond the code</figcaption></figure>
+    {board.map(({ entry, slot, meta, ...rest }) => {
+      const photo = 'photo' in rest ? rest.photo : undefined
+      return <a href={entry.href} class={`archive-artifact writing-artifact writing-artifact--${slot}`} data-feature-category={entry.categories.join('|')} data-search={`${entry.title} ${entry.description ?? ''} ${entry.meta}`} aria-label={`Read ${entry.title}`}>
+        {photo && <div class="writing-photo"><Photo image={photo.image} alt={photo.alt} eager={slot !== 'mentorship'} sizes={photo.sizes} /></div>}
+        <div class="writing-copy">
+          <p class="writing-meta font-mono text-caption">{meta.map((unit, index) => <>{index > 0 && ' / '}<span>{unit}</span></>)}</p>
+          <h2>{entry.title}</h2>
+          {entry.description && <p class="writing-excerpt text-body">{entry.description}</p>}
+          <span class="editorial-link font-mono text-nav">Read essay <span class="text-vermilion" aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+    })}
+    <figure class="archive-decoration writing-life"><Photo image={portrait} alt="Faldi outdoors" sizes="(min-width: 768px) 30vw, 60vw" /><figcaption class="font-mono text-caption">People /<br />Beyond the code</figcaption></figure>
   </div>
 </Archive>
