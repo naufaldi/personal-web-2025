@@ -83,13 +83,11 @@ The supplied private CV is background context. Differences between its dates/met
 
 The [gallery](reference/README.md) includes seven revised archive/dossier pages and five detail states, plus the approved homepage. Images under `reference/archive/` are historical only. No separate mobile or not-found mockup is provided; responsive reflow follows root design.md rather than shrinking a desktop image.
 
-## Homepage implementation and remaining migration
+## Homepage implementation
 
-The homepage now uses native Astro HTML, Tailwind v4 collection styling, self-hosted fonts, optimized existing photographs and a small browser script. It implements category filters, focused dialog previews, keyboard/Escape handling and an in-flow index. See [migration-2026.md](migration-2026.md) for the exact architecture and verification record.
+The homepage uses native Astro HTML, Tailwind v4 collection styling, self-hosted fonts, optimized existing photographs and a small browser script. Artifacts link directly to their section destinations; there are no homepage filters or preview dialogs.
 
-Work remains in `/Users/naufaldi.satriya/WebApps/personal-web-2025` on `codex/collected-by-faldi-design`. Changes are committed in atomic migration steps as requested. Reference PNGs remain unchanged.
-
-Astro owns URL generation and metadata. All published routes now render native Astro HTML; retained legacy React source does not mount on those routes. Current route/content and SEO contracts remain the compatibility baseline. Future page families follow their selected mockups individually; natural scrolling keeps full detail documents readable.
+Astro owns URL generation and metadata. All published routes render native Astro HTML; retained legacy React source does not mount on those routes. Current route/content and SEO contracts remain the compatibility baseline. Future page families follow their selected mockups individually; natural scrolling keeps full detail documents readable.
 
 The approved real-photo substitution preserves major artifact placement, but photo subjects, project imagery and sourced copy intentionally differ from the generated reference. Archivo Black is a chosen implementation font; the homepage fits its native wider letters to the available space. No generated personal quotations, event claims or results were imported.
 

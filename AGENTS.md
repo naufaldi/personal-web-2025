@@ -62,7 +62,7 @@ See [docs/ai-seo-discoverability.md](docs/ai-seo-discoverability.md) for the ful
 
 ## Frontend Development Guidelines
 
-Target stack: Astro 5, Tailwind CSS v4, TypeScript strict, Bun. Every published page is native Astro under `src/astro/pages`; there is no React client island, router or legacy stylesheet. See docs/migration-2026.md before changing routing or build output.
+Target stack: Astro 5, Tailwind CSS v4, TypeScript strict, Bun. Every published page is native Astro under `src/astro/pages`; there is no React client island, router or legacy stylesheet.
 
 ### Core Principles
 
@@ -220,7 +220,7 @@ See `design.md` for complete color palette, typography scale, and component spec
 
 ## Architecture Reference
 
-Current routing follows `docs/migration-2026.md`; `docs/rfc.md` is historical background:
+`docs/rfc.md` is historical background:
 
 - **Home** `/` - One continuous Collected by Faldi composition
 - **About** `/about` - Extended biography and skills
@@ -266,4 +266,4 @@ You are an advanced coding assistant working on this personal website project. F
 
 - Gather only necessary context
 - Group related actions; minimize tool calls
-- Make reasonable assumptions and document migration decisions in [docs/migration-2026.md](docs/migration-2026.md)
+- Make reasonable assumptions
