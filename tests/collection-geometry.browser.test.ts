@@ -613,3 +613,29 @@ test('no-JS native #index link stays reachable and scrolls index heading above s
     browser('network', 'unroute', '**/*.js')
   }
 }, 60000)
+
+test('mobile Writing reserves space for the toolbar before its script runs', () => {
+  browser('set', 'viewport', '390', '844')
+  const toolbarAndBoard = () => evaluate<{ boardTop: number; indexTop: number; searchVisibility: string }>(`document.fonts.ready.then(() => ({
+    boardTop: document.querySelector('.writing-board').getBoundingClientRect().top,
+    indexTop: document.querySelector('[data-view-toggle]').getBoundingClientRect().top,
+    searchVisibility: getComputedStyle(document.querySelector('[data-search-control]')).visibility,
+  }))`)
+
+  browser('network', 'route', '**/*.js', '--abort')
+  let pending: ReturnType<typeof toolbarAndBoard>
+  try {
+    open('/blogs')
+    pending = toolbarAndBoard()
+  } finally {
+    browser('network', 'unroute', '**/*.js')
+  }
+
+  open('/blogs')
+  browser('wait', '[data-search-control]:not([hidden])')
+  const ready = toolbarAndBoard()
+  expect(pending.searchVisibility).toBe('hidden')
+  expect(ready.searchVisibility).toBe('visible')
+  expect(pending.boardTop).toBeCloseTo(ready.boardTop)
+  expect(pending.indexTop).toBeCloseTo(ready.indexTop)
+})
