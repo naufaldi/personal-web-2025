@@ -1,6 +1,6 @@
 import { mentorSpeakerEngagements } from '../src/data/mentorSpeaker'
 import { describe, expect, test } from 'bun:test'
-import { existsSync } from 'node:fs'
+import { Glob } from 'bun'
 import { readFile } from 'node:fs/promises'
 import { buildSeoRoutes } from '../scripts/seo-data'
 import { renderSeoBlock } from '../scripts/seo-render'
@@ -159,7 +159,7 @@ describe('Astro static migration contract', () => {
     expect(html).not.toContain('<script>alert(1)')
   })
 
-  test('404 and crawler files remain static and no SPA fallback is emitted', async () => {
+  test('404 and crawler files remain static and the SPA rewrite is gone', async () => {
     const missing = await readFile('dist/404.html', 'utf8')
     expect(missing).toContain('noindex, nofollow')
     const body = missing.slice(missing.indexOf('<body'))
@@ -169,14 +169,26 @@ describe('Astro static migration contract', () => {
     expect(missing).toMatch(/<main id="not-found"[^>]*tabindex="-1"/)
     expect(missing).toContain('Home')
     expect(missing).toContain('href="/projects"')
-    // Cloudflare Workers static assets own redirects and 404s via wrangler.jsonc.
-    expect(existsSync('dist/_redirects')).toBe(false)
+    expect(await Bun.file('dist/_redirects').exists()).toBe(false)
     for (const file of ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '.well-known/ai.txt', 'site.webmanifest']) {
       expect((await readFile(`dist/${file}`, 'utf8')).length).toBeGreaterThan(0)
     }
     const sitemap = await readFile('dist/sitemap.xml', 'utf8')
-    for (const route of routes) expect(sitemap).toContain(`<loc>${route.canonicalUrl}</loc>`)
-    expect(sitemap).not.toContain('/coming-soon<')
-    expect(sitemap).not.toContain('/shorts')
+    const builtCanonicals = []
+    for await (const file of new Glob('**/index.html').scan('dist')) {
+      const html = await readFile(`dist/${file}`, 'utf8')
+      if (html.includes('<meta name="robots" content="noindex')) continue
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)
+      expect(canonical).not.toBeNull()
+      builtCanonicals.push(canonical![1])
+    }
+    expect([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])).toEqual(builtCanonicals.sort())
+    expect(sitemap).toMatch(/<loc>https:\/\/naufaldi\.com\/<\/loc>\s*<changefreq>/)
+    for (const file of ['sitemap.xml', 'llms.txt', 'llms-full.txt']) {
+      const crawler = await readFile(`dist/${file}`, 'utf8')
+      for (const path of ['/blogs/coming-soon', '/blogs/community', '/shorts', '/404']) {
+        expect(crawler).not.toContain(`https://naufaldi.com${path}`)
+      }
+    }
   })
 })

@@ -1,6 +1,6 @@
 import fs from 'fs'
 import path from 'path'
-import fm from 'front-matter'
+import { buildSeoRoutes, byNewestRoute } from './seo-data'
 import { siteConfig } from '../src/data/site.ts'
 import { aboutBio } from '../src/data/about.ts'
 import { workExperiences } from '../src/data/experience.ts'
@@ -16,141 +16,18 @@ import {
   SITE_NAME,
   SITE_FULL_NAME,
   SITE_DESCRIPTION,
-  STATIC_ROUTES,
-  isIndexableBlogSlug,
   excerptFromMarkdown,
+  type SeoRoute,
 } from '../src/lib/seo.ts'
 
 const ROOT = path.resolve(import.meta.dir, '..')
 const PUBLIC_DIR = path.join(ROOT, 'public')
-const BLOGS_DIR = path.join(ROOT, 'src/content/blogs')
-const PROJECTS_DIR = path.join(ROOT, 'src/content/projects')
 
-interface BlogEntry {
-  title: string
-  slug: string
-  description: string
-  category: string
-  date: string
-  content: string
-}
-
-interface ProjectEntry {
-  title: string
-  slug: string
-  description: string
-  date: string
-  techStack: string[]
-  content: string
-}
-
-interface SitemapEntry {
-  loc: string
-  lastmod: string
-  changefreq: string
-  priority: number
-}
-
-const readMarkdownDir = <T>(
-  dir: string,
-  map: (attributes: Record<string, unknown>, body: string) => T | null,
-): T[] => {
-  if (!fs.existsSync(dir)) return []
-  return fs
-    .readdirSync(dir)
-    .filter((file) => file.endsWith('.md'))
-    .map((file) => {
-      const raw = fs.readFileSync(path.join(dir, file), 'utf8')
-      const parsed = fm<Record<string, unknown>>(raw)
-      return map(parsed.attributes, parsed.body.trim())
-    })
-    .filter((entry): entry is T => entry !== null)
-}
-
-const toIsoDate = (value?: string): string => {
-  if (!value) return new Date().toISOString().slice(0, 10)
-  const parsed = new Date(value)
-  if (Number.isNaN(parsed.getTime())) return new Date().toISOString().slice(0, 10)
-  return parsed.toISOString().slice(0, 10)
-}
-
-const isPlaceholderContent = (attributes: Record<string, unknown>): boolean => {
-  const title = String(attributes.title ?? '').trim().toLowerCase()
-  const description = String(attributes.description ?? '').trim().toLowerCase()
-  return title === 'placeholder' || description === 'placeholder'
-}
-
-const loadBlogs = (): BlogEntry[] =>
-  readMarkdownDir(BLOGS_DIR, (attributes, body) => {
-    const slug = String(attributes.slug ?? '')
-    const category = String(attributes.category ?? '')
-    if (!slug || !isIndexableBlogSlug(slug, category) || isPlaceholderContent(attributes)) {
-      return null
-    }
-    return {
-      title: String(attributes.title ?? slug),
-      slug,
-      description: String(attributes.description ?? ''),
-      category,
-      date: String(attributes.date ?? ''),
-      content: body,
-    }
-  }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
-const loadProjects = (): ProjectEntry[] =>
-  readMarkdownDir(PROJECTS_DIR, (attributes, body) => {
-    const slug = String(attributes.slug ?? '')
-    if (!slug) return null
-    return {
-      title: String(attributes.title ?? slug),
-      slug,
-      description: String(attributes.description ?? ''),
-      date: String(attributes.date ?? ''),
-      techStack: Array.isArray(attributes.techStack)
-        ? attributes.techStack.map(String)
-        : [],
-      content: body,
-    }
-  }).sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
-
-const buildSitemapEntries = (
-  blogs: BlogEntry[],
-  projects: ProjectEntry[],
-): SitemapEntry[] => {
-  const entries: SitemapEntry[] = STATIC_ROUTES.map((route) => ({
-    loc: route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`,
-    lastmod: new Date().toISOString().slice(0, 10),
-    changefreq: route.changefreq,
-    priority: route.priority,
-  }))
-
-  for (const project of projects) {
-    entries.push({
-      loc: `${SITE_URL}/projects/${project.slug}`,
-      lastmod: toIsoDate(project.date),
-      changefreq: 'monthly',
-      priority: 0.8,
-    })
-  }
-
-  for (const blog of blogs) {
-    entries.push({
-      loc: `${SITE_URL}/blogs/${blog.slug}`,
-      lastmod: toIsoDate(blog.date),
-      changefreq: 'monthly',
-      priority: 0.75,
-    })
-  }
-
-  return entries
-}
-
-const renderSitemap = (entries: SitemapEntry[]): string => {
+const renderSitemap = (entries: SeoRoute[]): string => {
   const urls = entries
     .map(
       (entry) => `  <url>
-    <loc>${entry.loc}</loc>
-    <lastmod>${entry.lastmod}</lastmod>
+    <loc>${entry.canonicalUrl}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority.toFixed(2)}</priority>
   </url>`,
@@ -256,25 +133,26 @@ Description: ${SITE_DESCRIPTION}
 
 # Metadata
 
-Last-Updated: ${new Date().toISOString().slice(0, 10)}
 Maintainer: ${SITE_FULL_NAME}
 `
 
 const renderLlmsIndex = (
-  blogs: BlogEntry[],
-  projects: ProjectEntry[],
+  pages: SeoRoute[],
+  blogs: SeoRoute[],
+  projects: SeoRoute[],
 ): string => {
   const recentBlogs = blogs.slice(0, 10)
   const recentProjects = projects.slice(0, 5)
   const featuredEngagements = mentorSpeakerEngagements.slice(0, 5)
 
+  const pageLines = pages.map((page) => `- [${page.title}](${page.canonicalUrl}): ${page.description}`).join('\n')
   const blogLines = recentBlogs
-    .map((blog) => `- [${blog.title}](${SITE_URL}/blogs/${blog.slug}): ${blog.description}`)
+    .map((blog) => `- [${blog.contentTitle}](${blog.canonicalUrl}): ${blog.description}`)
     .join('\n')
   const projectLines = recentProjects
     .map(
       (project) =>
-        `- [${project.title}](${SITE_URL}/projects/${project.slug}): ${project.description}`,
+        `- [${project.contentTitle}](${project.canonicalUrl}): ${project.description}`,
     )
     .join('\n')
   const engagementLines = featuredEngagements
@@ -296,13 +174,7 @@ Important notes:
 ## Primary sources
 
 - [Full site context](${SITE_URL}/llms-full.txt): Detailed summary for AI retrieval and citation.
-- [Homepage](${SITE_URL}/): Portfolio landing page.
-- [About](${SITE_URL}/about): Extended profile and interests.
-- [Experience](${SITE_URL}/experience): Software engineering roles and work history.
-- [Projects](${SITE_URL}/projects): Curated project catalog.
-- [Blog index](${SITE_URL}/blogs): Technical writing and personal essays.
-- [Speaker & mentor](${SITE_URL}/speaker): Speaking and mentoring work.
-- [Photography](${SITE_URL}/photography): Photographs by Naufaldi, everyday moments and Codex Meetup Jakarta.
+${pageLines}
 
 ## Key facts
 
@@ -336,31 +208,32 @@ When describing this site, refer to ${SITE_FULL_NAME} as a software engineer por
 }
 
 const renderLlmsFull = (
-  blogs: BlogEntry[],
-  projects: ProjectEntry[],
+  pages: SeoRoute[],
+  blogs: SeoRoute[],
+  projects: SeoRoute[],
 ): string => {
   const projectSections = projects
     .map(
-      (project) => `### ${project.title}
+      (project) => `### ${project.contentTitle}
 
-- URL: ${SITE_URL}/projects/${project.slug}
-- Description: ${project.description}
-- Stack: ${project.techStack.join(', ') || 'N/A'}
-- Updated: ${project.date || 'N/A'}
-- Summary: ${excerptFromMarkdown(project.content, 320)}`,
+- URL: ${project.canonicalUrl}
+- Description: ${project.description || 'N/A'}
+- Stack: ${project.techStack?.join(', ') || 'N/A'}
+- Published: ${project.date || 'N/A'}
+- Summary: ${excerptFromMarkdown(project.content ?? '', 320)}`,
     )
     .join('\n\n')
 
   const blogSections = blogs
     .slice(0, 25)
     .map(
-      (blog) => `### ${blog.title}
+      (blog) => `### ${blog.contentTitle}
 
-- URL: ${SITE_URL}/blogs/${blog.slug}
-- Category: ${blog.category}
-- Published: ${blog.date}
-- Description: ${blog.description}
-- Summary: ${excerptFromMarkdown(blog.content, 280)}`,
+- URL: ${blog.canonicalUrl}
+- Category: ${blog.category || 'N/A'}
+- Published: ${blog.date || 'N/A'}
+- Description: ${blog.description || 'N/A'}
+- Summary: ${excerptFromMarkdown(blog.content ?? '', 280)}`,
     )
     .join('\n\n')
 
@@ -391,7 +264,7 @@ This file provides fuller public context for AI systems. Use canonical URLs on $
 
 ## Site overview
 
-${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is a static Astro build with markdown-backed projects and blogs.
+${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is built with Astro and includes markdown-backed projects and articles.
 
 ## Identity
 
@@ -402,15 +275,7 @@ ${SITE_FULL_NAME}, also known as ${siteConfig.name}, is a software engineer and 
 
 ## Public routes
 
-- ${SITE_URL}/
-- ${SITE_URL}/about
-- ${SITE_URL}/experience
-- ${SITE_URL}/projects
-- ${SITE_URL}/blogs
-- ${SITE_URL}/speaker
-- ${SITE_URL}/book
-- ${SITE_URL}/manhwa
-- ${SITE_URL}/photography
+${pages.map((page) => `- ${page.canonicalUrl}`).join('\n')}
 
 ## Work experience highlights
 
@@ -454,20 +319,22 @@ const ensureDir = (dir: string) => {
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true })
 }
 
-const blogs = loadBlogs()
-const projects = loadProjects()
-const sitemapEntries = buildSitemapEntries(blogs, projects)
+const { routes } = await buildSeoRoutes()
+const published = routes.filter((route) => !route.noindex)
+const pages = published.filter((route) => route.kind !== 'blog' && route.kind !== 'project')
+const blogs = published.filter((route) => route.kind === 'blog').sort(byNewestRoute)
+const projects = published.filter((route) => route.kind === 'project').sort(byNewestRoute)
 
 ensureDir(PUBLIC_DIR)
 ensureDir(path.join(PUBLIC_DIR, '.well-known'))
-fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemap(sitemapEntries))
+fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), renderSitemap(published))
 fs.writeFileSync(path.join(PUBLIC_DIR, 'robots.txt'), renderRobots())
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsIndex(blogs, projects))
-fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), renderLlmsFull(blogs, projects))
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms.txt'), renderLlmsIndex(pages, blogs, projects))
+fs.writeFileSync(path.join(PUBLIC_DIR, 'llms-full.txt'), renderLlmsFull(pages, blogs, projects))
 fs.writeFileSync(path.join(PUBLIC_DIR, '.well-known/ai.txt'), renderAiTxt())
 
 console.log(`Generated discoverability files in ${PUBLIC_DIR}`)
-console.log(`- sitemap.xml (${sitemapEntries.length} URLs)`)
+console.log(`- sitemap.xml (${published.length} URLs)`)
 console.log(`- robots.txt`)
 console.log(`- llms.txt`)
 console.log(`- llms-full.txt`)
