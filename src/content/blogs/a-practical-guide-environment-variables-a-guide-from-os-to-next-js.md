@@ -184,9 +184,12 @@ function UserProfile() {
 }
 ```
 
-> Frontend Focus: The Two Golden Rules  
->   
-> If you're coming from a frontend background, keep these two rules in mind above all else:**If it's for a React Component, it MUST start with `NEXT_PUBLIC_`.** The variable will be `undefined` in the browser otherwise. No exceptions.**Changing a `NEXT_PUBLIC_` variable requires a NEW BUILD.** Simply restarting the server isn't enough. You must run `npm run build` again because the value is part of the code itself.
+> Frontend Focus: The Two Golden Rules
+>
+> If you're coming from a frontend background, keep these two rules in mind above all else:
+>
+> 1. **If it's for a React Component, it MUST start with `NEXT_PUBLIC_`.** The variable will be `undefined` in the browser otherwise. No exceptions.
+> 2. **Changing a `NEXT_PUBLIC_` variable requires a NEW BUILD.** Simply restarting the server isn't enough. You must run `npm run build` again because the value is part of the code itself.
 
 ## **4\. Visualizing the Environment Flow**
 

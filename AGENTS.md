@@ -216,6 +216,8 @@ All design decisions follow `design.md`:
 
 See `design.md` for complete color palette, typography scale, and component specifications.
 
+`docs/style/` (`ui.md`, `code.md`, `writing.md`, `git.md`) is the house style shared unchanged with Faldi's other projects. Edit it only to change it in every repo; site-only rules go in `design.md`.
+
 ## Architecture Reference
 
 Current routing follows `docs/migration-2026.md`; `docs/rfc.md` is historical background:

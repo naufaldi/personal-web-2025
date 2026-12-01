@@ -25,7 +25,7 @@ html[data-collection-site] .editorial-link { text-decoration: none; }
   html[data-collection-site]:not([data-input=keyboard]) .collection-layout .artifact-link:hover .artifact-face:has(.media-frame),
   html[data-collection-site]:not([data-input=keyboard]) .collection-layout :is(.archive-face, .writing-photo, .editorial-board figure > a, .photograph > a):hover > .media-frame { transform: translateY(-6px) scale(1.02); }
   html[data-collection-site] .artifact-link:hover .artifact-caption,
-  html[data-collection-site] :is(.archive-caption a, .editorial-link, .collection-header nav a, .collection-contact):hover { color: var(--color-vermilion); }
+  html[data-collection-site] :is(.archive-caption a, .editorial-link, .collection-header nav a, .collection-contact):hover { color: var(--color-accent); }
   html[data-collection-site] .collection-header a:hover :is(.collection-link-label, span:first-child)::after,
   html[data-collection-site] .artifact-link:hover .artifact-caption strong::after,
   html[data-collection-site] :is(.archive-caption a, .editorial-link, .writing-copy h2 a, .editorial-controls a:not([data-view-toggle]), figcaption a):hover::after { transform: scaleX(1); }
@@ -44,4 +44,4 @@ html[data-collection-site][data-input=keyboard] :is(.collection-link-label, .art
 }
 
 html[data-collection-site] .collection-header a[aria-current] { text-decoration: none; }
-html[data-collection-site] .collection-header a[aria-current] .collection-link-label::after { transform: scaleX(1); background: var(--color-vermilion); }
+html[data-collection-site] .collection-header a[aria-current] .collection-link-label::after { transform: scaleX(1); background: var(--color-accent); }

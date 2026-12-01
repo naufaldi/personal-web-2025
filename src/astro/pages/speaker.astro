@@ -27,7 +27,7 @@ const communityImageSizes = (placement: string) => placement === 'mentoring'
       </div>
       <div class="editorial-board company-board" data-board>
         <h1 class="editorial-title font-display">IN GOOD<br />COMPANY</h1>
-        <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-vermilion">01</span><br />Ambassadors<br />Hosted events<br />Mentoring</p>
+        <p class="editorial-margin font-mono text-caption">COMMUNITY<br />BUILDS<br />BETTER<br /><br /><span class="text-accent">01</span><br />Ambassadors<br />Hosted events<br />Mentoring</p>
         {/* Handpicked artifacts leave the Hosted events board to the derived newest-first results below. */}
         {featuredCommunity.map(({ entry, placement, image, alt, label }, index) => <figure class={`company-${placement}`} data-feature-category={entry.filterCategories.filter(value => value !== 'Hosted events').join('|')}>
           <a href={`#engagement-${entry.id}`} data-reveal={`engagement-${entry.id}`} aria-label={`Read ${entry.eventName}`}>

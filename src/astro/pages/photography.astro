@@ -17,7 +17,7 @@ const photos = await Promise.all(photographs.map(async photo => ({ ...photo, lar
     <main id="photography" tabindex="-1">
       <div class="photography-grid">
         <h1 class="photography-title font-display">PHOTOGRAPHY</h1>
-        <p class="photography-note font-mono text-caption"><span class="text-vermilion">SEPTEMBER 2026</span><br />Everyday moments &amp; Codex Jakarta <span class="photography-hint">Select a photograph for a closer look.</span></p>
+        <p class="photography-note font-mono text-caption"><span class="text-accent">SEPTEMBER 2026</span><br />Everyday moments &amp; Codex Jakarta <span class="photography-hint">Select a photograph for a closer look.</span></p>
         {photos.map((photo, index) => <figure class="photograph" data-photo={photo.id}>
           <a href={photo.large.src} data-photo-open aria-label={`Enlarge: ${photo.caption}`}>
             <div class="media-frame">
@@ -25,7 +25,7 @@ const photos = await Promise.all(photographs.map(async photo => ({ ...photo, lar
               <span class="media-unavailable" hidden>Image unavailable</span>
             </div>
           </a>
-          <figcaption class="font-mono text-caption"><span class="text-vermilion">{String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span><p>{photo.caption}</p></figcaption>
+          <figcaption class="font-mono text-caption"><span class="text-accent">{String(index + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}</span><p>{photo.caption}</p></figcaption>
         </figure>)}
       </div>
       <dialog class="photo-dialog" aria-labelledby="photo-caption">
