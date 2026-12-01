@@ -12,9 +12,11 @@ const { route, collection = false } = Astro.props
 <html lang="en" data-collection-site={collection || undefined}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="color-scheme" content="light" />
     <Fragment set:html={renderSeoBlock(route)} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="alternate" type="application/rss+xml" href={`${SITE_URL}/rss.xml`} title="Faldi Writing" />
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="Faldi LLM context" />

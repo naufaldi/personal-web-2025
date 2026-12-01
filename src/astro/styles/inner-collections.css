@@ -21,7 +21,7 @@
 .about-quiet .media-frame { aspect-ratio: .63; }
 .editorial-controls, .editorial-controls nav { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
 .editorial-controls { justify-content: space-between; padding: 20px 0; }
-.editorial-controls a, .editorial-controls button { display: inline-flex; align-items: center; min-height: 44px; }
+.editorial-controls a, .editorial-controls button { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .editorial-controls [aria-pressed=true] { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .editorial-controls [data-view-toggle] { display: inline-grid; align-items: center; justify-items: end; flex: none; min-height: 44px; white-space: nowrap; text-decoration: none; }
 .editorial-controls [data-view-toggle]::before { content: "← Back to collection" / ""; grid-area: 1 / 1; visibility: hidden; height: 0; overflow: hidden; pointer-events: none; user-select: none; }

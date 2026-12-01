@@ -2,7 +2,6 @@
 title: "Reading List Project"
 slug: "reading-list"
 description: "Guided a comprehensive NextJS workshop, covering the journey from RFC to release documentation. Empowered participants to build a project from the ground up using a robust tech stack that includes NextJS, TypeScript, Supabase, SteinsJS, and TanStack."
-image: "https://via.placeholder.com/800x600?text=Reading+List"
 liveUrl: "https://github.com/naufaldi/reading-list"
 githubUrl: "https://github.com/naufaldi/reading-list"
 techStack: ["Next.js", "TypeScript", "Supabase", "TanStack", "SteinsJS"]
