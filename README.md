@@ -92,22 +92,30 @@ src/
 
 ## Deployment
 
-The static build is deployed to **Cloudflare Workers static assets** on `naufaldi.com`, configured by `wrangler.jsonc`:
+The only supported deployment target is **Cloudflare Workers static assets** at `naufaldi.com`. `wrangler.jsonc` configures the static assets, redirects, and hard 404s. The Netlify, Docker, and VPS/Caddy configs were retired. Removing `netlify.toml` does not disconnect any existing Netlify Git integration; its publishing controls are in the Netlify dashboard.
 
-- `not_found_handling: "404-page"` serves the Astro 404 page
-- `html_handling: "drop-trailing-slash"` matches Astro's `trailingSlash: 'never'`
-- No SPA fallback and no Netlify/Docker configuration
+### Verify a release locally
 
-```bash
-bun run deploy:dry-run  # build and validate the bundle
-bun run deploy          # build and publish with wrangler
+From a clean checkout, build and verify without deploying:
+
+```sh
+bun install --frozen-lockfile
+bun run deploy:dry-run
+bun run test:migration
+bun x --no-install wrangler dev --local
 ```
 
-For a Cloudflare release, run `bun run deploy:dry-run` from a clean Git checkout. Once a production deploy is approved, `bun run deploy` builds and uploads the site with the checkout's full Git SHA in `/build-revision.json`. If deploying a prebuilt artifact instead, produce it with `bun run build:release`.
+In another shell, run `bun run deploy:smoke http://localhost:8787 "$(git rev-parse HEAD)"` against that local Wrangler server. For browser test setup, see [the migration notes](docs/migration-2026.md).
+
+Cloudflare serves published pages at slashless URLs, except for `/`. Wrangler redirects trailing slashes and both `.html` and `/index.html` variants with 307, preserving the query string. Test these redirects with Wrangler rather than `astro preview`. Before changing `workers.dev` or preview URLs, verify what uses them in the Cloudflare dashboard and check for overlapping redirect rules on `naufaldi.com`.
+
+### Release and rollback
+
+Once a production deploy is approved, `bun run deploy` builds and uploads the site with the checkout's full Git SHA in `/build-revision.json`. If deploying a prebuilt artifact instead, produce it with `bun run build:release`.
 
 After the release, run `bun run deploy:smoke https://naufaldi.com <full-git-sha>` with the SHA from the release, not a fresh lookup of `main`. This read-only check compares the marker and verifies `/blogs`, its canonical redirects, crawler files and an unknown URL. The marker identifies the asset release; a cache hit on an HTML route does not identify the Worker version that served it. If the smoke check fails, compare the active version in Cloudflare with the intended release before diagnosing cache behavior.
 
-Cloudflare serves published pages at slashless URLs, except for `/`. Wrangler redirects trailing slashes and both `.html` and `/index.html` variants with 307, preserving the query string. Test these redirects with Wrangler rather than `astro preview`. Before changing `workers.dev` or preview URLs, verify what uses them in the Cloudflare dashboard and check for overlapping redirect rules on `naufaldi.com`.
+For an approved rollback, identify the last known good version and its Git SHA in Cloudflare Deployments. Roll back to that version in the dashboard or with `bun x --no-install wrangler rollback <version-id>`. A rollback changes live traffic immediately. Repeat the smoke check with the restored release SHA. For a version older than the revision marker, verify the active Worker version and check the route, alias, crawler files, and 404 manually.
 
 ## License
 
