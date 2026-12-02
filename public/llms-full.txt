@@ -1,19 +1,28 @@
 # Naufaldi Rafif Satriya
 
-> Personal portfolio of Naufaldi Rafif Satriya — software engineer, mentor, and technical writer focused on modern web development, TypeScript, React, and developer experience.
+> Naufaldi Rafif Satriya (Faldi) is a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia.
 
 This file provides fuller public context for AI systems. Use canonical URLs on https://naufaldi.com as the source of truth.
 
 ## Site overview
 
-Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer and mentor focused on product systems, frontend craft, performance, and developer experience. The public site is built with Astro and includes markdown-backed projects and articles.
+This portfolio documents Faldi’s software projects, engineering experience, writing, and work with developer communities.
 
 ## Identity
 
 - Name: Naufaldi Rafif Satriya
-- Title: Software Engineer & Mentor
-- Bio: I'm a software engineer and mentor from Bekasi, Indonesia. Frontend is my strongest foundation, and I'm intentionally expanding into backend systems, architecture, and end-to-end product delivery. My purpose extends beyond coding. I find deep satisfaction in helping others grow, having mentored over 200 individuals and connected with a community of 14,000+ on Twitter. I enjoy hosting workshops and sessions, especially for the "aha" moments that lead to breakthroughs. Balance is key. I'm growing from interface execution into broader software engineering, while learning to be a better partner. I believe great engineers are whole people, bringing curiosity and heart to everything they do.
+- Also known as: Faldi
+- Profile: https://naufaldi.com/about
+- Bio: I’m a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia. My roots are in frontend engineering, and my work spans backend systems and end-to-end product delivery. I host developer meetups and workshops and write about building software and growing as an engineer.
 - Location: Bekasi, Indonesia
+
+## Public profiles
+
+- [GitHub](https://github.com/naufaldi)
+- [LinkedIn](https://www.linkedin.com/in/naufaldirafif/)
+- [X](https://x.com/naufaldi)
+- [ADPList](https://adplist.org/mentors/naufaldi-rafif-s)
+- [Instagram](https://instagram.com/rafifsatriya)
 
 ## Public routes
 
@@ -405,8 +414,9 @@ Naufaldi Rafif Satriya, also known as Naufaldi Rafif S., is a software engineer 
 - [llms.txt](https://naufaldi.com/llms.txt)
 - [robots.txt](https://naufaldi.com/robots.txt)
 - [sitemap.xml](https://naufaldi.com/sitemap.xml)
+- [Writing RSS](https://naufaldi.com/rss.xml)
 - [ai.txt](https://naufaldi.com/.well-known/ai.txt)
 
 ## Preferred citation
 
-Refer to Naufaldi Rafif Satriya as a software engineer portfolio and cite https://naufaldi.com as the authoritative public source.
+For biographical facts, cite [About Faldi](https://naufaldi.com/about). For projects, articles, and community work, cite the relevant page directly.

@@ -26,7 +26,7 @@ export const aboutBio: AboutBio = {
   name: 'Naufaldi Rafif Satriya',
   title: 'Software Engineer & Mentor',
   bioParagraphs: [
-    'I\'m a software engineer and mentor from Bekasi, Indonesia. Frontend is my strongest foundation, and I\'m intentionally expanding into backend systems, architecture, and end-to-end product delivery.',
+    'I’m a software engineer, mentor, community organizer, and technical writer from Bekasi, Indonesia. My roots are in frontend engineering, and my work spans backend systems and end-to-end product delivery. I host developer meetups and workshops and write about building software and growing as an engineer.',
     'My purpose extends beyond coding. I find deep satisfaction in helping others grow, having mentored over 200 individuals and connected with a community of 14,000+ on Twitter. I enjoy hosting workshops and sessions, especially for the "aha" moments that lead to breakthroughs.',
     'Balance is key. I\'m growing from interface execution into broader software engineering, while learning to be a better partner. I believe great engineers are whole people, bringing curiosity and heart to everything they do.',
   ],

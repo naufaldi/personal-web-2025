@@ -12,6 +12,7 @@ import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import '../styles/inner-collections.css'
 import CollectionFooter from '@/astro/components/CollectionFooter.astro'
+import { publicProfiles } from '@/lib/seo'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/about')!
 ---
@@ -38,7 +39,10 @@ const route = routes.find(route => route.path === '/about')!
       <section class="editorial-index" id="index" aria-labelledby="about-index-heading" data-directory>
         <h2 id="about-index-heading" class="font-display text-reading-title" tabindex="-1">A little more about me.</h2>
         <p class="text-body reading-copy">{aboutBio.bioParagraphs[2]}</p>
-        <p class="font-mono text-caption">Working with / {techStack.map(item => item.name).join(' · ')}</p>
+        <p class="font-mono text-caption">
+          Working with / {techStack.map(item => item.name).join(' · ')}
+          <span class="mt-4 block">Profiles / {publicProfiles.map(({ label, url }, index) => <>{index > 0 && ' · '}<a class="editorial-link" href={url}>{label} ↗</a></>)}</span>
+        </p>
       </section>
       <p class="sr-only" role="status" data-editorial-status></p>
       <CollectionFooter />
