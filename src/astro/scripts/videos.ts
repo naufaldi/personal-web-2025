@@ -44,6 +44,8 @@ function setUpPiece(piece: HTMLElement) {
   if (!media || !button || !status || !poster || !postId || !title) return
   const postUrl = poster.href
   button.hidden = false
+  poster.tabIndex = -1
+  poster.setAttribute('aria-hidden', 'true')
 
   button.addEventListener('click', () => {
     const frame = document.createElement('iframe')
@@ -58,6 +60,9 @@ function setUpPiece(piece: HTMLElement) {
       if (settled) return
       settled = true
       piece.classList.add('is-ready')
+      requestAnimationFrame(() => {
+        if (frame.getBoundingClientRect().bottom > window.innerHeight) frame.scrollIntoView({ block: 'end' })
+      })
       window.clearTimeout(timer)
       status.hidden = true
       status.textContent = ''
@@ -66,7 +71,7 @@ function setUpPiece(piece: HTMLElement) {
       if (settled) return
       settled = true
       players.delete(player)
-      media.replaceChildren(poster)
+      media.replaceChildren(poster, button)
       piece.classList.remove('is-playing')
       button.hidden = false
       const link = document.createElement('a')
@@ -82,7 +87,7 @@ function setUpPiece(piece: HTMLElement) {
     piece.classList.add('is-playing')
     media.replaceChildren(frame)
     players.add(player)
-    frame.focus()
+    frame.focus({ preventScroll: true })
   })
 }
 

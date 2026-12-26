@@ -34,7 +34,30 @@ describe('AI videos showcase in a real browser', () => {
     expect(state).toEqual({ path: '/videos', current: 'page', frames: 0, requests: 0, first: 'AI in 24 Hours' })
   }, 20000)
 
-  test('Play here loads the official X player for that post and moves focus to it', () => {
+  test('the play control sits on the first poster above the fold and the loaded video stays in view', () => {
+    browser('open', `${origin}/videos`)
+    const control = evaluate<{ visible: boolean; aboveFold: boolean; onPoster: boolean; label: string }>(`(() => {
+      const card = document.querySelector('[data-video="ai-in-24-hours"]');
+      const button = card.querySelector('[data-video-play]');
+      const poster = card.querySelector('[data-video-poster]').getBoundingClientRect();
+      const rect = button.getBoundingClientRect();
+      const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+      return { visible: !button.hidden && rect.width > 0, aboveFold: rect.bottom <= innerHeight, onPoster: x >= poster.left && x <= poster.right && y >= poster.top && y <= poster.bottom, label: button.textContent.trim() };
+    })()`)
+    expect(control).toEqual({ visible: true, aboveFold: true, onPoster: true, label: expect.stringContaining('X post') })
+    const loaded = evaluate<{ ready: boolean; bottomInView: boolean }>(`(async()=>{
+      const pause=${wait};
+      const card=document.querySelector('[data-video="ai-in-24-hours"]');
+      card.querySelector('[data-video-play]').click();
+      for (let i=0;i<32&&!card.classList.contains('is-ready');i++) await pause(250);
+      await pause(300);
+      const frame=card.querySelector('iframe').getBoundingClientRect();
+      return {ready:card.classList.contains('is-ready'),bottomInView:frame.bottom<=innerHeight+1&&frame.bottom>0};
+    })()`)
+    expect(loaded).toEqual({ ready: true, bottomInView: true })
+  }, 30000)
+
+  test('the poster play control loads the official X post player and moves focus to it', () => {
     browser('open', `${origin}/videos`)
     const state = evaluate<{ src: string; focused: boolean; linkVisible: boolean }>(`(async()=>{
       const pause=${wait};

@@ -16,9 +16,12 @@
 .video-duration { position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; background: var(--color-page); color: var(--color-text); font-variant-numeric: tabular-nums; }
 .video-embed { display: block; width: 100%; max-width: 550px; border: 0; background: var(--color-page); }
 .video-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding-top: 8px; }
-.video-play, .video-original { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
-.video-play { padding: 0 16px; border: 1px solid var(--color-line-control); border-radius: var(--radius-control); background: transparent; color: var(--color-text); font: inherit; transition: transform 100ms var(--motion-ease), border-color var(--motion-fast) var(--motion-ease); }
-.video-play:active { transform: scale(.98); }
+.video-original { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.video-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0; border: 0; background: transparent; color: var(--color-text); }
+.video-play:focus-visible { outline-offset: calc(var(--focus-width) * -1 - 2px); }
+.video-play-mark { display: grid; place-items: center; width: 64px; height: 64px; border-radius: var(--radius-control); background: var(--color-text); color: var(--color-page); padding-left: 3px; transition: background-color var(--motion-fast) var(--motion-ease), transform 100ms var(--motion-ease); }
+.video-play-label { padding: 2px 8px; background: var(--color-page); color: var(--color-text); }
+.video-play:active .video-play-mark { transform: scale(.96); }
 .video-original { text-decoration: underline; text-underline-offset: 5px; }
 .video-status { margin: 4px 0 0; color: var(--color-text); }
 .video-status a { text-decoration: underline; text-underline-offset: 3px; }
@@ -44,7 +47,7 @@
 .videos-stack dd { margin: 0; text-align: right; }
 @media (hover: hover) and (pointer: fine) {
   .video-poster:hover img { outline-color: oklch(0 0 0 / 0.25); }
-  .video-play:hover { border-color: var(--color-text); }
+  .video-play:hover .video-play-mark { background: var(--color-accent); }
   .video-original:hover, .video-tutorial:hover, .video-link a:hover { color: var(--color-accent); }
 }
 @media (max-width: 63.999rem) {

@@ -103,7 +103,7 @@ export const moreVideos = [
     poster: besokPagi,
     posterAlt: 'A still from Besok Pagi: a shop worker holds a brown envelope while a man in an orange jacket looks on',
     language: 'Indonesian',
-    summary: 'A one-minute short drama with GPT-6.3 Astra in Codex as the director and Muse Video 2 in Higgsfield generating the video and dialogue. The steps are written in the post itself.',
+    summary: 'A one-minute short drama with GPT-6.3 Astra in Codex as the director and Muse Video 2 in Higgsfield generating the video and dialogue.',
     detailsHeading: 'How it was made, from the post',
     details: [
       'Astra studied a reference video for when the camera moves and when it holds on the listener, saved as a Codex skill',

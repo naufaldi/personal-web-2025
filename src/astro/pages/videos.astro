@@ -23,7 +23,7 @@ const total = String(pieces.length).padStart(2, '0')
     <main id="videos" tabindex="-1">
       <div class="videos-board">
         <h1 class="videos-title font-display">VIDEOS</h1>
-        <p class="videos-note font-mono text-caption"><span class="text-accent">AI VIDEO / DECEMBER 2026</span><br />Made with Codex.<br />Posted on X. <span class="videos-hint">Play a video here or open the original post.</span></p>
+        <p class="videos-note font-mono text-caption"><span class="text-accent">AI VIDEO / DECEMBER 2026</span><br />Made with Codex.<br />Posted on X. <span class="videos-hint">Press play to open the X post here, then play the video.</span></p>
         {pieces.map(({ video, placement, eager, sizes }, index) => {
           const postUrl = xPostUrl(video.postId)
           const headingId = `video-${video.id}`
@@ -37,9 +37,12 @@ const total = String(pieces.length).padStart(2, '0')
                   </div>
                   <span class="video-duration font-mono text-caption" aria-hidden="true">{video.duration}</span>
                 </a>
+                <button type="button" class="video-play" data-video-play aria-label={`Play ${video.title}: opens the X post here`} hidden>
+                  <span class="video-play-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+                  <span class="video-play-label font-mono text-caption">Play in X post</span>
+                </button>
               </div>
               <div class="video-actions font-mono text-nav">
-                <button type="button" class="video-play" data-video-play hidden>Play here</button>
                 <a href={postUrl} class="video-original">Watch on X <span class="text-accent" aria-hidden="true">↗</span></a>
               </div>
               <p class="video-status font-mono text-caption" data-video-status role="status" hidden></p>
@@ -48,7 +51,7 @@ const total = String(pieces.length).padStart(2, '0')
               <p class="video-meta font-mono text-caption"><span class="text-accent">{String(index + 1).padStart(2, '0')} / {total}</span> <span>{video.role}</span></p>
               <h2 id={headingId} class="video-heading">{video.title}</h2>
               <p class="video-facts font-mono text-caption"><time datetime={video.postedAt}>{video.postedLabel}</time> / <time datetime={video.durationIso}>{video.duration}</time> / {video.language}</p>
-              {video.role === 'Making-of' && <p class="video-link font-mono text-caption">Quotes the post for <a href="#video-ai-in-24-hours">01 AI in 24 Hours</a></p>}
+              {video.role === 'Making-of' && <p class="video-link font-mono text-caption">How <a href="#video-ai-in-24-hours">AI in 24 Hours</a> was made, step by step</p>}
               <p class="video-summary text-body">{video.summary}</p>
               <h3 class="video-subheading font-mono text-caption">{video.detailsHeading}</h3>
               <ul class="video-details text-body">{video.details.map(detail => <li>{detail}</li>)}</ul>
@@ -61,7 +64,7 @@ const total = String(pieces.length).padStart(2, '0')
           </article>
         })}
         <section class="videos-stack" aria-labelledby="videos-stack-heading">
-          <h2 id="videos-stack-heading" class="font-mono text-caption"><span class="text-accent">The stack behind 01 and 02</span> / as listed in the making-of post</h2>
+          <h2 id="videos-stack-heading" class="font-mono text-caption"><span class="text-accent">Tools behind AI in 24 Hours</span> / from the making-of</h2>
           <dl class="font-mono text-caption">{workflowStack.map(([job, tool]) => <div><dt>{job}</dt><dd>{tool}</dd></div>)}</dl>
         </section>
       </div>
