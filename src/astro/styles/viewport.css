@@ -8,14 +8,17 @@
   }
   html[data-collection-site] .collection-header { margin-bottom: 12px; gap: 8px; }
   html[data-collection-site] .collection-layout > main { min-height: 0; min-width: 0; overflow: auto; scrollbar-gutter: stable; padding-inline: 8px; scroll-padding-block: 16px; }
-  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px calc(var(--editorial-controls-height, 112px) + 24px); }
+  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px calc(var(--editorial-controls-height, 112px) + var(--control-min-size) + 49px); }
   html[data-collection-site] main:has(> :is(.collection-canvas, [data-board], .photography-grid)) { display: flex; flex-direction: column; }
   html[data-collection-site] main > :is(.editorial-controls, .editorial-index, [data-empty]) { flex: none; }
   html[data-collection-site] [data-editorial] > main > [data-board] { order: 1; }
   html[data-collection-site] [data-editorial] > main > [data-empty] { order: 2; }
   html[data-collection-site] [data-editorial] > main > [data-directory] { order: 3; }
   html[data-collection-site] [data-editorial] > main > [data-editorial-status] { order: 4; }
-  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: 0; z-index: 10; background: var(--color-page); }
+  /* Controls and footer dock together so the switch stays put whether or not the view scrolls. */
+  html[data-collection-site] [data-editorial] > main { --editorial-footer-height: calc(var(--control-min-size) + 25px); }
+  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: var(--editorial-footer-height); z-index: 10; background: var(--color-page); }
+  html[data-collection-site] [data-editorial] > main > .collection-footer { position: sticky; bottom: 0; z-index: 10; box-sizing: border-box; height: var(--editorial-footer-height); background: var(--color-page); }
   html[data-collection-site] .editorial-controls { padding-block: 8px; gap: 8px 24px; }
   html[data-collection-site] :is(.archive-filters, .community-filters) { gap: 0 20px; }
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board):not(.is-filtered) {

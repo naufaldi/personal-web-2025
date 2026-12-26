@@ -19,6 +19,14 @@ if (root) {
     if (height > 0) main.style.setProperty('--editorial-controls-height', `${height}px`)
   }
   if (controls && typeof ResizeObserver !== 'undefined') new ResizeObserver(syncControlsHeight).observe(controls)
+  main?.addEventListener('focusin', event => {
+    const target = event.target
+    if (!controls || !(target instanceof HTMLElement) || !board.classList.contains('is-filtered') || !board.contains(target)) return
+    if (!matchMedia('(min-width: 64rem)').matches) return
+    const limit = controls.getBoundingClientRect().top - 16
+    const bottom = target.getBoundingClientRect().bottom
+    if (bottom > limit) main.scrollTop += bottom - limit
+  })
   let returnTarget: HTMLElement | null = null
   let category = 'All'
   let query = ''
