@@ -14,7 +14,7 @@ const latest = writing[0]!
 const span = writingSpan(writing)
 const latestLanguage = routes.find(route => route.path === latest.href)?.titleLanguage ?? routes.find(route => route.path === latest.href)?.language
 const collection = artifacts.map(artifact => artifact.section.id === 'blog' ? { ...artifact, title: `${span.count} posts since ${span.first}` } : artifact)
-const note = { label: 'Latest writing', title: latest.title, meta: latest.meta.split(' / ')[0]!, lang: latestLanguage }
+const note = { label: 'Latest', title: latest.title, meta: latest.meta.split(' / ')[0]!, lang: latestLanguage }
 ---
 <Document route={route} collection>
   <a class="skip-link font-mono text-nav" href="#collection">Skip to collection</a>

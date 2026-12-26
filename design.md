@@ -106,7 +106,7 @@ Reserve image dimensions, provide responsive sources and meaningful alt text, lo
 
 ## Homepage composition
 
-Seven artifact positions represent About (portrait), Projects (Leaflet), Photography (DSCF1200), Community (community photo), Books (Clean Code), Manhwa (Solo Leveling), and Blog (a text note naming the newest published post with its date, captioned with the published post count and first year; derived from content at build time). Header labels and destinations come from `src/data/siteSections.ts`. Each artifact is a single anchor with one unique destination; there are no homepage preview dialogs, filters or category controls. `/#index` is an ordinary anchor to the collage.
+Seven artifact positions represent About (portrait), Projects (Leaflet), Photography (DSCF1200), Community (community photo), Books (Clean Code), Manhwa (Solo Leveling), and Blog (a text note labelled Latest naming the newest published post with its date; on desktops narrower than 80rem or shorter than 45rem the date drops so the full title stays readable, captioned with the published post count and first year; derived from content at build time). Header labels and destinations come from `src/data/siteSections.ts`. Each artifact is a single anchor with one unique destination; there are no homepage preview dialogs, filters or category controls. `/#index` is an ordinary anchor to the collage.
 
 Archivo Black has wider native letterforms than the generated reference. The desktop FALDI lockup uses `clamp(80px, min(14vw, 23vh), 210px)` to keep the complete name readable beside the software artifact; this is a composition-specific override of the reusable display role. Tablet/mobile sizes reflow without stretching the font.
 
