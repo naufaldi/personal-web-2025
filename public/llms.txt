@@ -22,6 +22,7 @@ Important notes:
 - [Photography · Faldi](https://naufaldi.com/photography): Photographs by Naufaldi Rafif Satriya. Everyday moments and Codex Meetup Jakarta, September 2026.
 - [Projects · Faldi](https://naufaldi.com/projects): A curated catalog of software projects, product systems, frontend work, backend experiments, and technical case studies by Naufaldi Rafif Satriya.
 - [Community, Speaking and Mentoring · Faldi](https://naufaldi.com/speaker): Speaking, mentoring, workshop, and community highlights from Naufaldi Rafif Satriya across software engineering and AI-assisted development.
+- [AI Videos · Faldi](https://naufaldi.com/videos): AI videos by Naufaldi Rafif Satriya, made with Codex, GPT-6.3 Astra, ElevenLabs and Muse Video, with the making-of walkthrough and links to the original X posts.
 
 ## Key facts
 

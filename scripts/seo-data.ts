@@ -118,6 +118,15 @@ const staticRoutes: SeoRoute[] = [
     kind: 'page',
   },
   {
+    path: '/videos',
+    title: 'AI Videos · Faldi',
+    description: 'AI videos by Naufaldi Rafif Satriya, made with Codex, GPT-6.3 Astra, ElevenLabs and Muse Video, with the making-of walkthrough and links to the original X posts.',
+    canonicalUrl: `${SITE_URL}/videos`,
+    priority: 0.6,
+    changefreq: 'monthly',
+    kind: 'page',
+  },
+  {
     path: '/manhwa',
     title: 'Manhwa · Faldi',
     description:
