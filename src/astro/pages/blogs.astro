@@ -1,7 +1,7 @@
 ---
 import Archive from '../layouts/Archive.astro'
 import Photo from '../components/CollectionPhoto.astro'
-import { writingEntries, featuredWriting } from '@/data/writingCollection'
+import { publishedWriting, writingSpan } from '@/data/writingCollection'
 import workspace from '@/assets/collected/workspace.jpg'
 import community from '@/assets/collected/community.jpg'
 import personal from '@/assets/collected/personal.jpg'
@@ -9,37 +9,42 @@ import portrait from '@/assets/collected/portrait.jpg'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/writing-collection.css'
 const { routes } = await buildSeoRoutes()
-const published = new Set(routes.map(route => route.path))
-const entries = writingEntries.filter(entry => entry.href && published.has(entry.href))
+const entries = publishedWriting(routes.map(route => route.path))
+const span = writingSpan(entries)
+const language = (href?: string) => { const route = routes.find(route => route.path === href); return route?.titleLanguage ?? route?.language }
 const baseCategories = ['All', 'Journey', 'Ideas', 'Technical', 'Opinions']
 const categories = [...baseCategories, ...new Set(entries.flatMap(entry => entry.categories).filter(category => !baseCategories.includes(category)))]
-// Board slots, in reading order. Each photo appears once; text-only slots carry no image.
+const pinned = ['reading-book', 'harus-ya-mahir-menuliskan-kode', 'pelajaran-yang-saya-dapatkan-saat-memberikan-mentorship-frontend', 'menulis-untuk-membuat-sejarah']
+const latest = entries.find(entry => !pinned.includes(entry.id))!
+// Board slots, in reading order. The newest post leads; each photo appears once; text-only slots carry no image.
 const slots = [
-  { id: 'menulis-untuk-membuat-sejarah', slot: 'lead' },
+  { id: latest.id, slot: 'lead', label: 'Latest' },
   { id: 'reading-book', slot: 'feature', photo: { image: personal, alt: 'Two game controllers in front of a screen', sizes: '(min-width: 1024px) 32vw, (min-width: 768px) 95vw, 90vw' } },
   { id: 'harus-ya-mahir-menuliskan-kode', slot: 'aside', photo: { image: workspace, alt: 'Monitors on Faldi’s desk', sizes: '(min-width: 1024px) 24vw, (min-width: 768px) 48vw, 90vw' } },
   { id: 'pelajaran-yang-saya-dapatkan-saat-memberikan-mentorship-frontend', slot: 'mentorship', photo: { image: community, alt: 'Friends gathered at a cafe', sizes: '(min-width: 1024px) 16vw, (min-width: 768px) 48vw, 90vw' } },
-  { id: 'state-management-in-reactjs', slot: 'note' },
+  { id: 'menulis-untuk-membuat-sejarah', slot: 'note', label: 'Why I write' },
 ] as const
 const board = slots.map(({ id, ...slot }) => {
-  const entry = featuredWriting.find(entry => entry.id === id)
+  const entry = entries.find(entry => entry.id === id)
   if (!entry) throw new Error(`Missing featured essay: ${id}`)
-  return { ...slot, entry, meta: [entry.categories.join(' / '), ...entry.meta.split(' / ')] }
+  const label = 'label' in slot ? [slot.label] : []
+  const [date, readTime] = entry.meta.split(' / ')
+  return { ...slot, entry, meta: slot.slot === 'note' ? [...label, date] : [...label, entry.categories.join(' / '), date, readTime] }
 })
 ---
 <Archive path="/blogs" title="Writing" entries={entries} categories={categories} searchable>
   <div class="archive-board writing-board" data-board>
     <h1 class="archive-title font-display">WRITING</h1>
-    <p class="archive-margin font-mono text-caption">Thoughts<br />Notes<br />Essays<br />In progress</p>
+    <p class="archive-margin font-mono text-caption">{span.count} posts<br />{span.first}–{span.last}<br />Newest first<br />In progress</p>
     {board.map(({ entry, slot, meta, ...rest }) => {
       const photo = 'photo' in rest ? rest.photo : undefined
       return <a href={entry.href} class={`archive-artifact writing-artifact writing-artifact--${slot}`} data-feature-category={entry.categories.join('|')} data-search={`${entry.title} ${entry.description ?? ''} ${entry.meta}`} aria-label={`Read ${entry.title}`}>
         {photo && <div class="writing-photo"><Photo image={photo.image} alt={photo.alt} eager={slot !== 'mentorship'} sizes={photo.sizes} /></div>}
         <div class="writing-copy">
           <p class="writing-meta font-mono text-caption">{meta.map((unit, index) => <>{index > 0 && ' / '}<span>{unit}</span></>)}</p>
-          <h2>{entry.title}</h2>
+          <h2 lang={language(entry.href)} data-reading-title>{entry.title}</h2>
           {entry.description && <p class="writing-excerpt text-body">{entry.description}</p>}
-          <span class="editorial-link font-mono text-nav">Read essay <span class="text-accent" aria-hidden="true">↗</span></span>
+          <span class="editorial-link font-mono text-nav">Read post <span class="text-accent" aria-hidden="true">↗</span></span>
         </div>
       </a>
     })}

@@ -11,28 +11,33 @@ import '../styles/motion.css'
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const modifierKeys = new Set(['Alt', 'AltGraph', 'CapsLock', 'Control', 'Fn', 'Meta', 'NumLock', 'ScrollLock', 'Shift', 'Symbol', 'SymbolLock'])
   let target = null
+  let titleSource = null
   let activeTransition = null
+  const releaseTitle = () => { if (titleSource) titleSource.style.viewTransitionName = ''; titleSource = null }
   const clear = () => { try { sessionStorage.removeItem(key) } catch {} }
   document.addEventListener('click', event => {
     target = null
+    releaseTitle()
     const link = event.target instanceof Element ? event.target.closest('a[href]') : null
     if (!link || event.defaultPrevented || event.detail === 0 || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || link.hasAttribute('download') || (link.target && link.target !== '_self') || reduced.matches) return
     const url = new URL(link.href, location.href)
     if (url.origin !== location.origin || (url.pathname === location.pathname && url.search === location.search)) return
     target = url.href
+    if (url.pathname.startsWith('/blogs/')) titleSource = link.querySelector('[data-reading-title]')
   })
   document.addEventListener('keydown', event => {
     if (modifierKeys.has(event.key)) return
-    document.documentElement.dataset.input = 'keyboard'; delete document.documentElement.dataset.collectionPending; target = null; clear(); activeTransition?.skipTransition()
+    document.documentElement.dataset.input = 'keyboard'; delete document.documentElement.dataset.collectionPending; target = null; releaseTitle(); clear(); activeTransition?.skipTransition()
   }, { capture: true })
   addEventListener('pageswap', event => {
     activeTransition = event.viewTransition
     event.viewTransition?.ready.catch(() => {})
     const next = event.activation?.entry?.url
     const allowed = target && next === target && event.activation?.navigationType === 'push' && !reduced.matches
-    if (!allowed) { clear(); event.viewTransition?.skipTransition(); return }
-    try { sessionStorage.setItem(key, JSON.stringify({ url: target, time: Date.now() })) }
-    catch { event.viewTransition?.skipTransition() }
+    if (!allowed) { clear(); releaseTitle(); event.viewTransition?.skipTransition(); return }
+    if (titleSource) titleSource.style.viewTransitionName = 'reading-title'
+    try { sessionStorage.setItem(key, JSON.stringify({ url: target, time: Date.now(), title: Boolean(titleSource) })) }
+    catch { releaseTitle(); event.viewTransition?.skipTransition() }
   })
   addEventListener('pagereveal', event => {
     activeTransition = event.viewTransition
@@ -43,6 +48,11 @@ import '../styles/motion.css'
     const navigation = performance.getEntriesByType('navigation')[0]
     const allowed = intent && intent.url === location.href && Date.now() - intent.time <= 10000 && navigation?.type === 'navigate' && !reduced.matches
     if (!allowed) { event.viewTransition?.skipTransition(); return }
+    const readingTitle = intent.title && !location.hash ? document.querySelector('.reading-intro h1') : null
+    if (readingTitle && event.viewTransition) {
+      readingTitle.style.viewTransitionName = 'reading-title'
+      event.viewTransition.finished.finally(() => { readingTitle.style.viewTransitionName = '' })
+    }
     if (!location.hash && document.querySelector('.collection-canvas, [data-board], .photography-grid')) {
       document.documentElement.dataset.collectionArrival = 'pointer'
       document.documentElement.dataset.collectionPending = ''
@@ -51,8 +61,8 @@ import '../styles/motion.css'
       document.dispatchEvent(new CustomEvent('collection:enter', { detail: event.viewTransition?.finished }))
     }
   })
-  reduced.addEventListener('change', () => { if (reduced.matches) { target = null; clear(); activeTransition?.skipTransition() } })
-  addEventListener('pageshow', event => { target = null; if (event.persisted) clear() })
+  reduced.addEventListener('change', () => { if (reduced.matches) { target = null; releaseTitle(); clear(); activeTransition?.skipTransition() } })
+  addEventListener('pageshow', event => { target = null; releaseTitle(); if (event.persisted) clear() })
 })()
 </script>
 <script>import '@/astro/scripts/motion'; import '@/astro/scripts/viewport'; import '@/astro/scripts/collection-motion'</script>

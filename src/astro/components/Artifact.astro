@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets'
 import type { CollectionArtifact } from '@/data/collected'
-interface Props { artifact: CollectionArtifact; number: number; total: number }
-const { artifact: { section, variant, visual, title }, number, total } = Astro.props
+interface Props { artifact: CollectionArtifact; number: number; total: number; note?: { label: string; title: string; meta: string; lang?: string } }
+const { artifact: { section, variant, visual, title }, number, total, note } = Astro.props
 const isPortrait = variant === 'portrait'
 const imageSizes: Record<Exclude<CollectionArtifact['variant'], 'note'>, string> = {
   // Match the portrait's grid spans and gutters rather than charging for the full viewport width.
@@ -31,7 +31,7 @@ const imageSizes: Record<Exclude<CollectionArtifact['variant'], 'note'>, string>
           style={{ objectPosition: visual.position }}
         />
         <span class="media-unavailable" hidden>Image unavailable</span>
-      </div> : <div class="personal-note"><h2>{visual.title}</h2><p>{visual.excerpt}</p></div>}
+      </div> : note && <div class="personal-note"><div><span class="personal-note-label">{note.label}</span><h2 lang={note.lang}>{note.title}</h2></div><span class="personal-note-meta">{note.meta}</span></div>}
     </div>
     <div class="artifact-caption font-mono text-caption">
       <p><strong id={`section-${section.id}`}>{section.title}</strong><br />{title}</p>

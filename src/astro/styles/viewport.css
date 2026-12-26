@@ -44,7 +44,9 @@
   html[data-collection-site] .artifact--personal { grid-area: 17 / 11 / 31 / 13; }
   html[data-collection-site] .artifact--note { grid-area: 16 / 1 / 31 / 3; }
   html[data-collection-site] .personal-note { min-height: 0; height: 100%; padding: 16px; gap: 12px; }
-  html[data-collection-site] .personal-note h2 { font-size: 20px; }
+  html[data-collection-site] .personal-note h2 { font-size: clamp(16px, min(1.4vw, 2.6vh), 20px); line-height: 1.2; -webkit-line-clamp: 4; }
+  html[data-collection-site] .personal-note-label { margin-bottom: 6px; }
+  @media (max-height: 50rem) { html[data-collection-site] .personal-note h2 { -webkit-line-clamp: 3; } }
   html[data-collection-site] .personal-note p { font-size: 14px; line-height: 1.5; }
   html[data-collection-site] .artifact--library .artifact-link { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
   html[data-collection-site] .about-portrait { grid-area: 6 / 3 / 31 / 7; }
@@ -100,7 +102,8 @@
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(120px, 40vh - 160px, 260px); }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy { flex: none; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy h2 { font-size: clamp(18px, 1.6vw, 22px); margin-block: 8px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(32px, min(3.4vw, 6vh), 52px); margin-block: 12px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(30px, min(3vw, 5.4vh), 48px); margin-block: 12px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-excerpt { font-size: 14px; margin-bottom: 8px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { font-size: 16px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy .text-caption { font-size: 11px; }

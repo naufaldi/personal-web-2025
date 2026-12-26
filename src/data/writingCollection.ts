@@ -20,14 +20,17 @@ export const writingEntries: ArchiveEntry[] = blogItems.map(blog => {
     href: `/blogs/${blog.slug}`,
   }
 })
-export const featuredWriting = [
-  'menulis-untuk-membuat-sejarah',
-  'harus-ya-mahir-menuliskan-kode',
-  'reading-book',
-  'state-management-in-reactjs',
-  'pelajaran-yang-saya-dapatkan-saat-memberikan-mentorship-frontend',
-].map(id => {
-  const entry = writingEntries.find(entry => entry.id === id)
-  if (!entry) throw new Error(`Missing featured essay: ${id}`)
-  return entry
-})
+export const publishedWriting = (publishedPaths: Iterable<string>) => {
+  const published = new Set(publishedPaths)
+  return writingEntries.filter(entry => entry.href && published.has(entry.href))
+}
+export const writingSpan = (entries: ArchiveEntry[]) => {
+  const ids = new Set(entries.map(entry => entry.id))
+  const years = blogItems.filter(blog => ids.has(blog.slug)).map(blog => new Date(blog.date).getUTCFullYear()).filter(year => !Number.isNaN(year))
+  return { count: entries.length, first: Math.min(...years), last: Math.max(...years) }
+}
+export const adjacentWriting = (entries: ArchiveEntry[], id: string) => {
+  const index = entries.findIndex(entry => entry.id === id)
+  if (index < 0) return { newer: undefined, older: undefined }
+  return { newer: entries[index - 1], older: entries[index + 1] }
+}
