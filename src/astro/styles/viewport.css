@@ -102,11 +102,11 @@
   html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--mentorship { grid-area: 3 / 1 / 4 / 6; align-self: end; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
   html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--note { grid-area: 3 / 10 / 4 / 13; align-self: end; display: block; }
   html[data-collection-site] .writing-board:not(.is-filtered) > :is(.writing-artifact--lead, .writing-artifact--mentorship, .writing-artifact--note) { min-height: auto; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(120px, 40vh - 160px, 260px); }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(80px, 40vh - 220px, 260px); }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy { flex: none; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy h2 { font-size: clamp(18px, 1.6vw, 22px); margin-block: 8px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(30px, min(3vw, 5.4vh), 48px); margin-block: 12px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(26px, min(3vw, 4.2vh), 48px); margin-block: 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: none; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-excerpt { font-size: 14px; margin-bottom: 8px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { font-size: 16px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy .text-caption { font-size: 11px; }
