@@ -8,14 +8,17 @@
   }
   html[data-collection-site] .collection-header { margin-bottom: 12px; gap: 8px; }
   html[data-collection-site] .collection-layout > main { min-height: 0; min-width: 0; overflow: auto; scrollbar-gutter: stable; padding-inline: 8px; scroll-padding-block: 16px; }
-  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px calc(var(--editorial-controls-height, 112px) + 24px); }
+  html[data-collection-site] [data-editorial] > main { scroll-padding-block: 16px calc(var(--editorial-controls-height, 112px) + var(--control-min-size) + 49px); }
   html[data-collection-site] main:has(> :is(.collection-canvas, [data-board], .photography-grid)) { display: flex; flex-direction: column; }
   html[data-collection-site] main > :is(.editorial-controls, .editorial-index, [data-empty]) { flex: none; }
   html[data-collection-site] [data-editorial] > main > [data-board] { order: 1; }
   html[data-collection-site] [data-editorial] > main > [data-empty] { order: 2; }
   html[data-collection-site] [data-editorial] > main > [data-directory] { order: 3; }
   html[data-collection-site] [data-editorial] > main > [data-editorial-status] { order: 4; }
-  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: 0; z-index: 10; background: var(--color-page); }
+  /* Controls and footer dock together so the switch stays put whether or not the view scrolls. */
+  html[data-collection-site] [data-editorial] > main { --editorial-footer-height: calc(var(--control-min-size) + 25px); }
+  html[data-collection-site] [data-editorial] > main > .editorial-controls { order: 5; margin-top: auto; position: sticky; bottom: var(--editorial-footer-height); z-index: 10; background: var(--color-page); }
+  html[data-collection-site] [data-editorial] > main > .collection-footer { position: sticky; bottom: 0; z-index: 10; box-sizing: border-box; height: var(--editorial-footer-height); background: var(--color-page); }
   html[data-collection-site] .editorial-controls { padding-block: 8px; gap: 8px 24px; }
   html[data-collection-site] :is(.archive-filters, .community-filters) { gap: 0 20px; }
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board):not(.is-filtered) {
@@ -44,7 +47,10 @@
   html[data-collection-site] .artifact--personal { grid-area: 17 / 11 / 31 / 13; }
   html[data-collection-site] .artifact--note { grid-area: 16 / 1 / 31 / 3; }
   html[data-collection-site] .personal-note { min-height: 0; height: 100%; padding: 16px; gap: 12px; }
-  html[data-collection-site] .personal-note h2 { font-size: 20px; }
+  html[data-collection-site] .personal-note h2 { font-size: clamp(16px, min(1.4vw, 2.6vh), 20px); line-height: 1.2; -webkit-line-clamp: 5; }
+  html[data-collection-site] .personal-note-label { margin-bottom: 6px; }
+  @media (max-width: 79.999rem) { html[data-collection-site] .personal-note h2 { -webkit-line-clamp: 6; } html[data-collection-site] .personal-note-meta { display: none; } }
+  @media (max-height: 45rem) { html[data-collection-site] .personal-note-meta { display: none; } }
   html[data-collection-site] .personal-note p { font-size: 14px; line-height: 1.5; }
   html[data-collection-site] .artifact--library .artifact-link { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; }
   html[data-collection-site] .about-portrait { grid-area: 6 / 3 / 31 / 7; }
@@ -97,10 +103,16 @@
   html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--mentorship { grid-area: 3 / 1 / 4 / 6; align-self: end; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; }
   html[data-collection-site] .writing-board:not(.is-filtered) > .writing-artifact--note { grid-area: 3 / 10 / 4 / 13; align-self: end; display: block; }
   html[data-collection-site] .writing-board:not(.is-filtered) > :is(.writing-artifact--lead, .writing-artifact--mentorship, .writing-artifact--note) { min-height: auto; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(120px, 40vh - 160px, 260px); }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--mentorship .writing-photo { min-height: clamp(80px, 40vh - 220px, 260px); }
+  @media (max-height: 50rem) { html[data-collection-site] .writing-board:not(.is-filtered) > :not(.writing-artifact--lead) .editorial-link { display: none; } }
+  @media (max-width: 79.999rem) and (max-height: 48rem) {
+    html[data-collection-site] main > .writing-board:not(.is-filtered) { row-gap: 8px; }
+    html[data-collection-site] .writing-board:not(.is-filtered) > :is(.writing-artifact--mentorship, .writing-artifact--note) .writing-meta { display: none; }
+  }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy { flex: none; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy h2 { font-size: clamp(18px, 1.6vw, 22px); margin-block: 8px; }
-  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(32px, min(3.4vw, 6vh), 52px); margin-block: 12px; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-copy h2 { font-size: clamp(26px, min(3vw, 4.2vh), 48px); line-height: 1.1; margin-block: 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { display: none; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-excerpt { font-size: 14px; margin-bottom: 8px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-artifact--lead .writing-excerpt { font-size: 16px; }
   html[data-collection-site] .writing-board:not(.is-filtered) .writing-copy .text-caption { font-size: 11px; }
