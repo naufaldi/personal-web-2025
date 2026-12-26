@@ -29,6 +29,11 @@
   .photograph:nth-of-type(4) figcaption, .photograph:nth-of-type(6) figcaption { justify-content: flex-end; text-align: right; }
 
 }
+@media (min-width: 64rem) and (max-height: 53rem) {
+  .photograph:nth-of-type(1) { grid-area: 5 / 13 / 25 / 19; }
+  .photograph:nth-of-type(2) { grid-area: 18 / 1 / 38 / 5; }
+  .photograph:nth-of-type(7) { grid-area: 40 / 1 / 61 / 5; }
+}
 html:has(.photo-dialog:modal) { overflow: hidden; }
 .photo-dialog { border: 0; margin: auto; padding: 20px; width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); background: var(--color-page); color: var(--color-text); }
 .photo-dialog::backdrop { background: rgb(17 17 17 / 65%); }

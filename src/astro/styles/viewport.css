@@ -171,6 +171,15 @@
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board):not(.is-filtered),
   html[data-collection-site] .photography-grid { flex-basis: 0; min-height: 0; }
 }
+/* Short desktops: give the Community papers and the Projects note the rows their copy needs. */
+@media (min-width: 64rem) and (max-height: 49.5rem) {
+  html[data-collection-site] .company-board:not(.is-filtered) .company-notes { grid-area: 15 / 1 / 31 / 4; }
+  html[data-collection-site] .company-board:not(.is-filtered) .company-workshop { grid-area: 14 / 8 / 31 / 11; }
+  html[data-collection-site] .company-board:not(.is-filtered) .company-paper { padding: 10px 12px; gap: 4px; }
+  html[data-collection-site] .company-board:not(.is-filtered) .company-paper h2 { font-size: 18px; line-height: 1.1; }
+  html[data-collection-site] .projects-board:not(.is-filtered) .project-note { padding: 10px; gap: 6px; }
+  html[data-collection-site] .projects-board:not(.is-filtered) .project-note .text-heading { line-height: 1.1; }
+}
 @media print {
   html[data-collection-site], html[data-collection-site] body, html[data-collection-site] .collection-layout, html[data-collection-site] .collection-layout > main { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board, .photography-grid) { display: block; height: auto; min-height: 0; }
