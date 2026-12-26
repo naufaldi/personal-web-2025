@@ -141,7 +141,7 @@ Isi skill-nya bisa kamu mulai dari aturan yang udah kepakai di atas. Referensi h
 
 Coba pakai satu klip kamu dulu, terus dengerin jedanya masih sama atau nggak. Bahkan video making-of itu juga aku bikin pakai workflow yang sama.
 
-Ini dua video aslinya kalau mau nonton langsung:
+Ini link-nya kalau mau nonton langsung:
 
 - [AI in 24 Hours](https://x.com/naufaldi/status/2135315514872447446), hasil akhirnya
 - [Making-of 5 menit](https://x.com/naufaldi/status/2135933956512235627), step by step versi video
