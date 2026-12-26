@@ -38,7 +38,8 @@ if (main) {
     if (!(event.target === document.body || event.target === document.documentElement || event.target === main)) return
     if (document.querySelector('dialog[open]')) return
     const direction = event.key === 'PageUp' || (event.key === ' ' && event.shiftKey) ? -1 : 1
-    const distance = Math.max(120, main.clientHeight - 48)
+    const docked = [...main.querySelectorAll<HTMLElement>(':scope > :is(.editorial-controls, .collection-footer)')].filter(element => getComputedStyle(element).position === 'sticky')
+    const distance = Math.max(120, main.clientHeight - 48 - docked.reduce((total, element) => total + element.offsetHeight, 0))
     event.preventDefault()
     main.scrollTop += direction * distance
   })

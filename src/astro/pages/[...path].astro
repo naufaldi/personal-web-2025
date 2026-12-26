@@ -3,12 +3,22 @@ import Reading from '../layouts/Reading.astro'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import { projectCover } from '@/data/projectCollection'
 import { portfolioItems } from '@/data/portfolio'
-import { writingEntries } from '@/data/writingCollection'
+import { adjacentWriting, publishedWriting, writingEntries } from '@/data/writingCollection'
+import type { SeoRoute } from '@/lib/seo'
 export async function getStaticPaths() {
   const { routes } = await buildSeoRoutes()
-  return routes.filter(route => route.kind === 'project' || route.kind === 'blog').map(route => ({ params: { path: route.path.slice(1) }, props: { route } }))
+  const published = publishedWriting(routes.map(route => route.path))
+  const languages = new Map(routes.map(route => [route.path, route.titleLanguage ?? route.language]))
+  return routes.filter(route => route.kind === 'project' || route.kind === 'blog').map(route => {
+    const { newer, older } = route.kind === 'blog' ? adjacentWriting(published, route.path.split('/').slice(-1)[0]!) : { newer: undefined, older: undefined }
+    const adjacent = ([['newer', newer], ['older', older]] as const).flatMap(([direction, entry]) => entry?.href
+      ? [{ direction, title: entry.title, href: entry.href, meta: entry.meta.split(' / ')[0]!, lang: languages.get(entry.href) }]
+      : [])
+    return { params: { path: route.path.slice(1) }, props: { route, adjacent } }
+  })
 }
-const { route } = Astro.props
+interface Props { route: SeoRoute; adjacent: { direction: 'newer' | 'older'; title: string; href: string; meta: string; lang?: 'en' | 'id' }[] }
+const { route, adjacent } = Astro.props
 const slug = route.path.split('/').slice(-1)[0]!
 const project = route.kind === 'project' ? portfolioItems.find(item => item.slug === slug) : undefined
 const cover = project ? projectCover(slug) : undefined
@@ -17,4 +27,4 @@ const title = project?.title ?? writing?.title ?? route.title.replace(/ · Faldi
 const meta = project ? project.techStack.join(' / ') : `${writing?.categories.join(' / ') ?? 'Writing'} / ${writing?.meta ?? route.date}`
 const links = project ? [{ title: 'View project', href: project.liveUrl }, { title: 'Source code', href: project.githubUrl }].filter((link): link is {title: string; href: string} => Boolean(link.href && /^https?:\/\//.test(link.href))) : []
 ---
-<Reading route={route} title={title} meta={meta} summary={project?.description} cover={cover?.image} coverKind={cover?.kind} links={links} />
+<Reading route={route} title={title} meta={meta} summary={project?.description} cover={cover?.image} coverKind={cover?.kind} links={links} adjacent={adjacent} />

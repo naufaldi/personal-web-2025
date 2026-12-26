@@ -14,8 +14,9 @@ import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 interface Props {
   route: SeoRoute; title: string; meta: string; summary?: string; cover?: ImageMetadata; coverKind?: 'screenshot' | 'illustration';
   links?: { title: string; href: string }[];
+  adjacent?: { direction: 'newer' | 'older'; title: string; href: string; meta: string; lang?: string }[];
 }
-const { route, title, meta, summary, cover, coverKind, links = [] } = Astro.props
+const { route, title, meta, summary, cover, coverKind, links = [], adjacent = [] } = Astro.props
 const project = route.kind === 'project'
 const back = project ? '/projects' : '/blogs'
 const { html, headings } = await renderReading(route.content ?? '')
@@ -49,6 +50,13 @@ const readingRoute = socialImage ? { ...route, image: socialImage.src } : route
         })()
       </script>
       <article id="reading-content" class="reading-prose" tabindex="-1" lang={route.language} set:html={html} />
+      {adjacent.length > 0 && <nav class="reading-next" aria-label="Keep reading">
+        <h2 class="font-mono text-caption">Keep reading</h2>
+        {adjacent.map(post => <a class:list={['reading-next-link', `reading-next-link--${post.direction}`]} data-direction={post.direction} href={post.href}>
+          <span class="font-mono text-caption">{post.direction === 'newer' && <span class="reading-next-arrow" aria-hidden="true">← </span>}{post.direction === 'newer' ? 'Newer' : 'Older'} / {post.meta}{post.direction === 'older' && <span class="reading-next-arrow" aria-hidden="true"> →</span>}</span>
+          <span class="reading-next-title" lang={post.lang} data-reading-title>{post.title}</span>
+        </a>)}
+      </nav>}
       <nav class="reading-end font-mono text-nav" aria-label="Reading navigation"><a class="editorial-link" href={back}>← All {project ? 'projects' : 'writing'}</a><a class="editorial-link" href="#">Back to top ↑</a></nav>
       <CollectionFooter />
     </main>

@@ -5,10 +5,9 @@ import project from '@/assets/collected/project.png'
 import cleanCode from '@/assets/shelves/book-clean.jpg'
 import soloLeveling from '@/assets/shelves/manhwa-solo.jpg'
 import { photographs } from '@/data/photography'
-import { featuredWriting } from '@/data/writingCollection'
 import { siteSections, type SiteSection } from '@/data/siteSections'
 
-type Visual = { kind: 'image'; image: ImageMetadata; alt: string; position?: string } | { kind: 'note'; title: string; excerpt: string }
+type Visual = { kind: 'image'; image: ImageMetadata; alt: string; position?: string } | { kind: 'note' }
 export interface CollectionArtifact {
   section: SiteSection
   variant: 'portrait' | 'software' | 'album' | 'community' | 'library' | 'personal' | 'note'
@@ -23,5 +22,5 @@ export const artifacts: CollectionArtifact[] = [
   { section: section('community'), variant: 'community', title: 'Learning together', visual: { kind: 'image', image: community, alt: 'Community members together around a table in a cafe', position: '50% 58%' } },
   { section: section('books'), variant: 'library', title: 'On my bookshelf', visual: { kind: 'image', image: cleanCode, alt: 'Clean Code book cover' } },
   { section: section('manhwa'), variant: 'personal', title: 'Stories I follow', visual: { kind: 'image', image: soloLeveling, alt: 'Solo Leveling cover' } },
-  { section: section('blog'), variant: 'note', title: 'Notes and ideas', visual: { kind: 'note', title: featuredWriting[0].title, excerpt: featuredWriting[0].description ?? '' } },
+  { section: section('blog'), variant: 'note', title: 'Notes and ideas', visual: { kind: 'note' } },
 ]

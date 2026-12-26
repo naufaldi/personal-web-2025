@@ -3,11 +3,18 @@ import Document from '../layouts/Document.astro'
 import Artifact from '../components/Artifact.astro'
 import CollectionHeader from '@/astro/components/CollectionHeader.astro'
 import { artifacts } from '@/data/collected'
+import { publishedWriting, writingSpan } from '@/data/writingCollection'
 import { buildSeoRoutes } from '../../../scripts/seo-data'
 import '../styles/collected.css'
 import CollectionFooter from '@/astro/components/CollectionFooter.astro'
 const { routes } = await buildSeoRoutes()
 const route = routes.find(route => route.path === '/')!
+const writing = publishedWriting(routes.map(route => route.path))
+const latest = writing[0]!
+const span = writingSpan(writing)
+const latestLanguage = routes.find(route => route.path === latest.href)?.titleLanguage ?? routes.find(route => route.path === latest.href)?.language
+const collection = artifacts.map(artifact => artifact.section.id === 'blog' ? { ...artifact, title: `${span.count} posts since ${span.first}` } : artifact)
+const note = { label: 'Latest', title: latest.title, meta: latest.meta.split(' / ')[0]!, lang: latestLanguage }
 ---
 <Document route={route} collection>
   <a class="skip-link font-mono text-nav" href="#collection">Skip to collection</a>
@@ -17,7 +24,7 @@ const route = routes.find(route => route.path === '/')!
       <div id="index" class="collection-canvas" data-canvas>
         <div class="collection-title"><p class="font-mono">COLLECTED<br />BY</p><h1 class="font-display text-display">FALDI<span class="sr-only">: work, people, and everyday moments</span></h1></div>
         <p class="margin-note font-mono text-caption"><span class="text-accent">01</span><br />People<br />Places<br />Ideas<br />In progress</p>
-        {artifacts.map((artifact, i) => <Artifact artifact={artifact} number={i + 1} total={artifacts.length} />)}
+        {collection.map((artifact, i) => <Artifact artifact={artifact} number={i + 1} total={collection.length} note={artifact.visual.kind === 'note' ? note : undefined} />)}
       </div>
       <CollectionFooter />
     </main>

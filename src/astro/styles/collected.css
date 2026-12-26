@@ -240,6 +240,7 @@ button, input, a { touch-action: manipulation; }
 .artifact--album .media-frame { aspect-ratio: 3 / 2; }
 .artifact--library .media-frame { aspect-ratio: 2 / 3; }
 .artifact--library img, .artifact--personal img { object-fit: contain; }
-.personal-note h2 { font: 600 clamp(18px, 1.5vw, 24px)/1.25 var(--font-body); letter-spacing: -.025em; }
+.personal-note h2 { font: 600 clamp(18px, 1.5vw, 24px)/1.25 var(--font-body); letter-spacing: -.025em; overflow-wrap: anywhere; text-wrap: balance; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.personal-note-label { display: block; margin-bottom: 12px; }
 .personal-note p { font-size: 16px; }
 html { scrollbar-gutter: stable; }
