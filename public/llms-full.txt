@@ -185,6 +185,14 @@ This portfolio documents Faldi’s software projects, engineering experience, wr
 
 ## Recent blog writing
 
+### Cara Aku Bikin Video AI in 24 Hours dengan Codex dan ElevenLabs
+
+- URL: https://naufaldi.com/blogs/cara-bikin-video-ai-dengan-codex-dan-elevenlabs
+- Category: Technical writer
+- Published: 2026-12-26
+- Description: Walkthrough di balik video AI in 24 Hours, dari ngechat Codex, nyambungin ElevenCreative MCP, cek suara dan kredit, sampai Voice Changer yang bikin suara...
+- Summary: Tanggal 22 Desember kemarin aku upload video 2 menit, AI in 24 Hours. Isinya rangkuman 6 update model AI yang muncul dalam 24 jam, dari Claude Opus 5.6 dan Sonnet 5.6 sampai GPT Ada. Video itu dibuat pakai AI. Orkestrasi dan motion pakai GPT 6.3 Astra di Codex, suara pakai Eleve…
+
 ### Postmortem: The Disguised Crypto Miner on My VPS
 
 - URL: https://naufaldi.com/blogs/crypto-miner-systemguard-incident-postmortem
@@ -376,14 +384,6 @@ This portfolio documents Faldi’s software projects, engineering experience, wr
 - Published: 2024-01-16
 - Description: After posting about how to add leafleat in NextJS, in this tutorial we will learn how to adding coordinate with GEOJSON. GEOJSON is format for geospatial...
 - Summary: After posting about how to add leafleat in NextJS, in this tutorial we will learn how to adding coordinate with GEOJSON. GEOJSON is format for geospatial data structure. GeoJSON is a geospatial data interchange format based on JavaScript Object Notation (JSON). It defines severa…
-
-### Technical Guide : Setup NextJS with Leaflet
-
-- URL: https://naufaldi.com/blogs/technical-guide-setup-nextjs-with-leaflet
-- Category: Technical writer
-- Published: 2024-01-04
-- Description: you can create next js with create-next-js-app
-- Summary: Setup NextJS you can create next js with create next js app or use template like starter nextjs tailwindcss Navigate to project Setup Leaflet Because leaflet its not reactjs, we need dependencies for reactjs with react leaflet . Docs about react leaflet can read here if you're u…
 
 ## Speaking and mentoring
 
