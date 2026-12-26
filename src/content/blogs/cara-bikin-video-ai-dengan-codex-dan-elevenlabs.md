@@ -91,7 +91,7 @@ Kalau suaranya belum muncul, cek tiga hal ini dulu:
 
 ## 5. Text to Speech buat bagian narasi
 
-Di bagian yang host-nya nggak muncul, aku tinggal kasih naskahnya, terus minta Codex pakai Text to Speech dengan suara Flavyn. Contohnya kalimat pembuka ini, "Dalam 24 jam terakhir aja, perkembangan AI udah sejauh ini." Di node-nya kelihatan model yang dipakai Eleven v4.
+Di bagian yang host-nya nggak muncul, aku tinggal kasih naskahnya, terus minta Codex pakai Text to Speech dengan suara Flavyn. Contohnya kalimat narasi ini, "Dalam 24 jam terakhir aja, perkembangan AI udah sejauh ini." Di node-nya kelihatan model yang dipakai Eleven v4.
 
 Sebelum bikin suaranya, biasanya aku tanya dulu, "Ini habis berapa kredit?"
 
@@ -99,7 +99,7 @@ Buat kalimat tadi, waktu aku cek lewat MCP, estimasi dua take-nya 59 kredit. Sta
 
 ## 6. Voice Changer biar suara tetap pas sama gerak bibir
 
-Masalahnya ada di bagian host ngomong. Bibirnya udah gerak di footage Muse Video, jadi suara baru dari TTS nggak bakal pas sama mulutnya.
+Masalahnya ada di bagian host ngomong. Bibirnya udah gerak di footage Muse Video. Gimana caranya biar suaranya tetap pas?
 
 Caranya ada tiga step:
 
@@ -127,7 +127,7 @@ Tapi tetap, aku cek lagi hasilnya. Waktu bikin video AI Slop, aku ngasih feedbac
 
 > Loh? knapa jadi 60 detik? buakn terkait durasinya duarasi 2 menit gpp tapi make sure smua bagus, konekting dot
 
-Maksudku, 2 menit juga nggak apa-apa. Yang penting, antaradegan nyambung. Kalau keburu dipotong, jeda yang aku mau malah nggak kedengeran.
+Maksudku, 2 menit juga nggak apa-apa. Yang penting, antaradegan nyambung. Di adegan itu, di akhir take pertama masih ada "Mas" lagi. Kalau keburu dipotong, ya nggak kedengeran.
 
 ## Coba di satu klip dulu
 
