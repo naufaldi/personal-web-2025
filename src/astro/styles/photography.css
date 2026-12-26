@@ -34,6 +34,13 @@
   .photograph:nth-of-type(2) { grid-area: 18 / 1 / 38 / 5; }
   .photograph:nth-of-type(7) { grid-area: 40 / 1 / 61 / 5; }
 }
+@media (min-width: 64rem) and (max-width: 89.999rem) and (max-height: 48rem) {
+  .photograph:nth-of-type(1) { grid-area: 2 / 13 / 21 / 19; margin-right: 0; }
+  .photograph:nth-of-type(2) { grid-area: 17 / 1 / 38 / 5; }
+  .photograph:nth-of-type(5) { grid-area: 22 / 13 / 41 / 19; }
+  .photograph:nth-of-type(8) { grid-area: 42 / 13 / 61 / 19; margin-right: 0; }
+  .photograph:nth-of-type(7) { grid-area: 39 / 1 / 61 / 5; }
+}
 html:has(.photo-dialog:modal) { overflow: hidden; }
 .photo-dialog { border: 0; margin: auto; padding: 20px; width: min(1200px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); background: var(--color-page); color: var(--color-text); }
 .photo-dialog::backdrop { background: rgb(17 17 17 / 65%); }

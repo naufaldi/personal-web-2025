@@ -180,6 +180,10 @@
   html[data-collection-site] .projects-board:not(.is-filtered) .project-note { padding: 10px; gap: 6px; }
   html[data-collection-site] .projects-board:not(.is-filtered) .project-note .text-heading { line-height: 1.1; }
 }
+@media (min-width: 64rem) and (max-width: 79.999rem) and (max-height: 48rem) {
+  html[data-collection-site] .projects-board:not(.is-filtered) .project-workspace { grid-area: 7 / 1 / 16 / 3; }
+  html[data-collection-site] .projects-board:not(.is-filtered) .project-note { grid-area: 17 / 1 / 31 / 3; }
+}
 @media print {
   html[data-collection-site], html[data-collection-site] body, html[data-collection-site] .collection-layout, html[data-collection-site] .collection-layout > main { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; }
   html[data-collection-site] :is(.collection-canvas, .editorial-board, .archive-board, .photography-grid) { display: block; height: auto; min-height: 0; }
