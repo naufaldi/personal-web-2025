@@ -61,7 +61,8 @@ function setUpPiece(piece: HTMLElement) {
       settled = true
       piece.classList.add('is-ready')
       requestAnimationFrame(() => {
-        if (frame.getBoundingClientRect().bottom > window.innerHeight) frame.scrollIntoView({ block: 'end' })
+        const rect = frame.getBoundingClientRect()
+        if (rect.bottom > window.innerHeight) frame.scrollIntoView({ block: rect.height > window.innerHeight ? 'center' : 'end' })
       })
       window.clearTimeout(timer)
       status.hidden = true
