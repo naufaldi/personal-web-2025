@@ -17,6 +17,8 @@ Video itu dibuat pakai AI. Orkestrasi dan motion pakai GPT-6.3 Astra di Codex, s
 
 Dua hari kemudian aku share [video making-of 5 menit](https://x.com/naufaldi/status/2135933956512235627). Isinya gimana aku bikin voice over, ganti suara di video, sampai revisi audio cuma dengan ngechat Codex. Tulisan ini versi tertulisnya, biar kamu bisa ikutin pelan-pelan dan balik lagi ke step yang kamu butuh.
 
+Dua video itu juga aku kumpulin di [halaman Videos](/videos), lengkap dengan link ke post aslinya di X.
+
 ## Yang aku pakai
 
 Ini tech stack di video itu:
@@ -143,3 +145,4 @@ Ini dua video aslinya kalau mau nonton langsung:
 
 - [AI in 24 Hours](https://x.com/naufaldi/status/2135315514872447446), hasil akhirnya
 - [Making-of 5 menit](https://x.com/naufaldi/status/2135933956512235627), step by step versi video
+- [Halaman Videos](/videos), dua-duanya dalam satu tempat di website ini
