@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets'
+import Document from '@/astro/layouts/Document.astro'
+import CollectionHeader from '@/astro/components/CollectionHeader.astro'
+import CollectionFooter from '@/astro/components/CollectionFooter.astro'
+import { featuredVideos, moreVideos, workflowStack, writtenTutorialPath, xPostUrl, type AiVideo } from '@/data/aiVideos'
+import { buildSeoRoutes } from '../../../scripts/seo-data'
+import '@/astro/styles/collected.css'
+import '@/astro/styles/videos.css'
+const { routes } = await buildSeoRoutes()
+const route = routes.find(route => route.path === '/videos')!
+const writtenTutorial = routes.find(route => route.path === writtenTutorialPath)
+const pieces: { video: AiVideo; placement: string; eager: boolean; sizes: string }[] = [
+  ...featuredVideos.map((video, index) => ({ video, placement: `video-piece--featured video-piece--${index + 1}`, eager: true, sizes: '(min-width: 1024px) 15vw, (min-width: 768px) 30vw, 70vw' })),
+  ...moreVideos.map(video => ({ video, placement: 'video-piece--more', eager: false, sizes: '(min-width: 1024px) 45vw, 100vw' })),
+]
+const total = String(pieces.length).padStart(2, '0')
+---
+<Document route={route} collection>
+  <a class="skip-link font-mono text-nav" href="#videos">Skip to videos</a>
+  <div class="collection-layout videos-layout">
+    <CollectionHeader />
+    <main id="videos" tabindex="-1">
+      <div class="videos-board">
+        <h1 class="videos-title font-display">VIDEOS</h1>
+        <p class="videos-note font-mono text-caption"><span class="text-accent">AI VIDEO / DECEMBER 2026</span><br />Made with Codex.<br />Posted on X. <span class="videos-hint">Play a video here or open the original post.</span></p>
+        {pieces.map(({ video, placement, eager, sizes }, index) => {
+          const postUrl = xPostUrl(video.postId)
+          const headingId = `video-${video.id}`
+          return <article class={`video-piece video-piece--${video.orientation} ${placement}`} data-video={video.id} data-post-id={video.postId} data-title={video.title} aria-labelledby={headingId}>
+            <div class="video-stage">
+              <div class="video-media" data-video-media>
+                <a href={postUrl} class="video-poster" data-video-poster aria-label={`Watch ${video.title} on X`}>
+                  <div class="media-frame">
+                    <Image src={video.poster} widths={video.orientation === 'portrait' ? [320, 480, 675] : [480, 800, 1200]} sizes={sizes} format="webp" quality={80} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={video.posterAlt} />
+                    <span class="media-unavailable" hidden>Poster unavailable</span>
+                  </div>
+                  <span class="video-duration font-mono text-caption" aria-hidden="true">{video.duration}</span>
+                </a>
+              </div>
+              <div class="video-actions font-mono text-nav">
+                <button type="button" class="video-play" data-video-play hidden>Play here</button>
+                <a href={postUrl} class="video-original">Watch on X <span class="text-accent" aria-hidden="true">↗</span></a>
+              </div>
+              <p class="video-status font-mono text-caption" data-video-status role="status" hidden></p>
+            </div>
+            <div class="video-copy">
+              <p class="video-meta font-mono text-caption"><span class="text-accent">{String(index + 1).padStart(2, '0')} / {total}</span> <span>{video.role}</span></p>
+              <h2 id={headingId} class="video-heading">{video.title}</h2>
+              <p class="video-facts font-mono text-caption"><time datetime={video.postedAt}>{video.postedLabel}</time> / <time datetime={video.durationIso}>{video.duration}</time> / {video.language}</p>
+              {video.role === 'Making-of' && <p class="video-link font-mono text-caption">Quotes the post for <a href="#video-ai-in-24-hours">01 AI in 24 Hours</a></p>}
+              <p class="video-summary text-body">{video.summary}</p>
+              <h3 class="video-subheading font-mono text-caption">{video.detailsHeading}</h3>
+              <ul class="video-details text-body">{video.details.map(detail => <li>{detail}</li>)}</ul>
+              {'moments' in video && video.moments && <>
+                <h3 class="video-subheading font-mono text-caption">Watch for</h3>
+                <ol class="video-moments text-body">{video.moments.map(moment => <li><time class="font-mono text-caption text-accent" datetime={`PT${moment.seconds}S`}>{moment.at}</time> {moment.label}</li>)}</ol>
+              </>}
+              {video.role === 'Making-of' && writtenTutorial && <a class="video-tutorial font-mono text-nav" href={writtenTutorial.path}>Read the written tutorial <span class="text-accent" aria-hidden="true">↗</span></a>}
+            </div>
+          </article>
+        })}
+        <section class="videos-stack" aria-labelledby="videos-stack-heading">
+          <h2 id="videos-stack-heading" class="font-mono text-caption"><span class="text-accent">The stack behind 01 and 02</span> / as listed in the making-of post</h2>
+          <dl class="font-mono text-caption">{workflowStack.map(([job, tool]) => <div><dt>{job}</dt><dd>{tool}</dd></div>)}</dl>
+        </section>
+      </div>
+      <CollectionFooter />
+    </main>
+  </div>
+  <script>import '@/astro/scripts/videos'</script>
+</Document>
