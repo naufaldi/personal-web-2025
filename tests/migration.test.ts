@@ -201,6 +201,31 @@ describe('Astro static migration contract', () => {
     expect(home).not.toContain('href="/shorts"')
   })
 
+  test('AI videos page links each published work to its original X post without autoplay', async () => {
+    const html = await readFile('dist/videos/index.html', 'utf8')
+    for (const route of routes.filter(route => !route.content)) {
+      const page = await readFile(`dist${route.path === '/' ? '' : route.path}/index.html`, 'utf8')
+      expect(page).toContain('href="/videos"')
+    }
+    expect(html).toMatch(/<a href="\/videos" aria-current="page">/)
+    const posts = ['2135315514872447446', '2135933956512235627', '2134144367594295524']
+    const positions = posts.map(id => html.indexOf(`href="https://x.com/naufaldi/status/${id}"`))
+    for (const position of positions) expect(position).toBeGreaterThan(-1)
+    expect(positions).toEqual([...positions].sort((a, b) => a - b))
+    expect(html.match(/data-video-poster/g)).toHaveLength(3)
+    expect(html.match(/<button[^>]*data-video-play[^>]*hidden/g)).toHaveLength(3)
+    expect(html).toContain('AI in 24 Hours')
+    expect(html).toContain('Besok Pagi')
+    expect(html).not.toContain('<iframe')
+    expect(html).not.toContain('<video')
+    expect(html).not.toMatch(/autoplay/i)
+    expect(html).not.toContain('platform.twitter.com')
+    expect(html).not.toContain('twimg.com')
+    expect(await readFile('dist/sitemap.xml', 'utf8')).toContain('<loc>https://naufaldi.com/videos</loc>')
+    const tutorial = '/blogs/cara-bikin-video-ai-dengan-codex-dan-elevenlabs'
+    expect(html.includes(`href="${tutorial}"`)).toBe(routes.some(route => route.path === tutorial))
+  })
+
   test('article language applies to prose and headings without changing the site navigation language', async () => {
     const indonesian = await readFile('dist/blogs/harus-ya-mahir-menuliskan-kode/index.html', 'utf8')
     const english = await readFile('dist/blogs/compiler-vs-transpiler/index.html', 'utf8')

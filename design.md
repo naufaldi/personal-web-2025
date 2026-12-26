@@ -118,11 +118,15 @@ Photography is a single asymmetric desktop board matching the collection-page co
 
 Images link to optimized larger files without scripting. A named native dialog enhances those links with Close, Escape, contained focus and focus restoration; opening and closing are immediate, including under reduced motion.
 
+## Videos board
+
+`/videos` presents Faldi's AI videos as a board under oversized VIDEOS type: the finished result and its making-of sit side by side on desktop with staggered offsets, the stack named in the making-of post and a further result below. Every piece keeps its native proportion (9:16 or 16:9) from tablet down. Each poster is a local still that links to the original X post, so the page works without scripting and before any third-party request. A play control on each poster, labelled "Play in X post" because X offers no video-only player, loads the official X post embed for that post in the same space only on click, sizes it from the player's own resize message, moves focus to it and scrolls so the video sits in view; if the player has not rendered within 10 seconds the poster returns with a status line linking to X. A plain Watch on X link stays under every poster. Videos stay hosted on X; no autoplay, hover-only control or rehosted video. Only published, sourced work appears, with the result-to-process match taken from Faldi's own posts.
+
 ## Components
 
 | Component | Shared styling and behavior |
 | --- | --- |
-| Navigation | Transparent on paper with the required 1px line under the header; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has an accent underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. Seven items exceed the shared limit of four because the site is a set of collections and each needs a direct link. |
+| Navigation | Transparent on paper with the required 1px line under the header; identity in Manrope 500 and Contact on the first row; a left-aligned second row exposes Projects, Blog, Community, Books, Manhwa, Photography, Videos and About in `font-mono text-nav`. Links wrap naturally on mobile with 44px targets. Current section has an accent underline; exact destinations use `aria-current="page"`, detail-page parent sections use `aria-current="location"`. This is the single global menu; local archive indexes remain collection-specific. Eight items exceed the shared limit of four because the site is a set of collections and each needs a direct link. |
 | Artifact and caption | Flat image, `rounded-artifact`, caption 8px below in `font-mono text-caption`; homepage artifacts are single anchors with a primary section caption and one unique destination |
 | Archive filter | Bare text, 44px hit area, slash separators decorative; selected item has an accent underline and `aria-pressed`; focus remains on activation |
 | Search | Visible label, ink text, secondary-ink boundary, `rounded-control`; clear/reset and honest empty results |
